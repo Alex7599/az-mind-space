@@ -128,19 +128,20 @@ async function handleCounsel(request, env) {
   const project = env.FIREBASE_PROJECT || 'happy-c79ff';
   let uid;
   try { uid = await verifyToken((request.headers.get('Authorization') || '').replace(/^Bearer\s+/i, ''), project); }
-  catch (e) { return json({ error: 'unauthorized' }, 401); }
+  catch (e) { return json({ error: 'unauthorized', detail: 'token: ' + String(e.message || e).slice(0, 60) }, 401); }
   if (limited(uid)) return json({ error: 'rate-limited' }, 429);
   let body; try { body = await request.json(); } catch (e) { return json({ error: 'bad-json' }, 400); }
   const msgs = normalizeMessages(body.messages); if (!msgs.length) return json({ error: 'no-messages' }, 400);
   const sys = systemPrompt(body.gender, body.topic);
+  const fails = [];
   for (const p of order) {
     try {
       const reply = clean(await PROVIDERS[p](env, sys, msgs));
       if (reply && hasAm(reply)) return json({ reply, provider: p });
-      console.log(p, 'reply without Amharic, trying next');
-    } catch (e) { console.log('provider failed', String(e).slice(0, 300)); }
+      fails.push(p + ': reply not Amharic');
+    } catch (e) { console.log('provider failed', String(e).slice(0, 300)); fails.push(String(e.message || e).slice(0, 220)); }
   }
-  return json({ error: 'upstream' }, 502);
+  return json({ error: 'upstream', detail: fails.join(' | ') }, 502);
 }
 
 async function handleHealth(env) {

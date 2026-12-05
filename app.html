@@ -2785,7 +2785,7 @@ const CS_STORY_TOPIC = {
 <script>
 /* ===== አማካሪ: ከአባሉ ጋር የሚደረግ ውይይት ===== */
 const CS_KEY = 'mindspace_v6_counsel2', CS_GK = 'mindspace_v6_cs_gender';
-const CS_AI_URL = '/api/counsel'; /* Cloudflare Pages Function (functions/api/counsel.js) — የ AI ቁልፎች በ Cloudflare ውስጥ ብቻ ይቀመጣሉ */
+const CS_AI_URL = ''; /* አማራጭ፦ የ Cloud Function አድራሻ (README ይመልከቱ)። ባዶ ከሆነ ውስጣዊው ሞተር ይሠራል */
 const csNewSt = () => ({topic:null, mood:null, turns:0, tries:0, seen:[], used:{}, advised:0, offered:false, g: store.get(CS_GK, null)});
 let cs = {log:[], st:csNewSt()}, csBusy = false;
 const csGen = () => (cs.st && cs.st.g) || 'm';
@@ -2967,8 +2967,9 @@ async function csAiRequest(extra){
       const tok = (window.FB && FB.idToken) ? await FB.idToken() : '';
       const r = await withTimeout(fetch(CS_AI_URL, {method:'POST', headers:{'Content-Type':'application/json', 'Authorization':'Bearer ' + tok}, body: JSON.stringify({messages: hist, gender: csGen(), topic: (cs.st && cs.st.topic) || ''})}), 30000);
       if(r.ok){ const j = await r.json(); if(j.reply && csHasAm(j.reply)) return String(j.reply).trim(); }
-      else console.warn('custom AI status', r.status);
-    }catch(e){ console.warn('custom AI', e); }
+      else { let d = ''; try{ const j = await r.json(); d = (j.error || '') + (j.detail ? ' · ' + j.detail : ''); }catch(_){} window.csAiErr = r.status + ' ' + d; console.warn('custom AI status', window.csAiErr); }
+      if(r.ok && !window.csAiErr) window.csAiErr = 'reply-not-amharic';
+    }catch(e){ window.csAiErr = 'network: ' + String(e && e.message || e).slice(0, 80); console.warn('custom AI', e); }
     throw new Error('ai-unavailable');   /* የራስህ አገልጋይ ሲኖር ወደ ነፃው ውጫዊ አገልግሎት አይወርድም */
   }
   for(const url of CS_AI_FREE){
@@ -3030,7 +3031,7 @@ async function csHandle(text, id){
       await csReply(mt, m); return; }
     if(csAiOn() && !(st.turns === 0 && text.length < 3)){
       if(await csAiTurn(text)) return;
-      if(!st.aiFailNote){ st.aiFailNote = true; await csSay('(የ AI አገልግሎት አሁን አልተገኘም፤ ለጊዜው በውስጣዊ ሁነታ እየመለስኩ ነው።)', 300); }
+      if(!st.aiFailNote){ st.aiFailNote = true; await csSay('(የ AI አገልግሎት አሁን አልተገኘም፤ ለጊዜው በውስጣዊ ሁነታ እየመለስኩ ነው።' + (window.csAiErr ? ' ምክንያት፦ ' + String(window.csAiErr).slice(0, 260) : '') + ')', 300); }
     }
     await csReply(text);
   } finally { csBusy = false; }
