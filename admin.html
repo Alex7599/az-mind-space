@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="author" content="AZ Web Studio">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>የአስተዳዳሪ ገጽ — Mind-Space</title>
+<style>
+:root{--primary:var(--lapis);--primary-light:var(--lapis-2);--accent:var(--accent);--success:var(--success);--danger:#ef4444;
+--bg:linear-gradient(135deg,#f8fafc 0%,#e2e8f0 100%);--card:#fff;--soft:#f8fafc;--soft2:#f1f5f9;--border:#e2e8f0;--border2:#cbd5e1;
+--text:#1e293b;--muted:#64748b;--radius-lg:16px;--radius-md:12px;--shadow:0 10px 15px -3px rgba(0,0,0,.08),0 4px 6px -2px rgba(0,0,0,.04);--navbg:rgba(255,255,255,.95);--input:#fff}
+[data-theme=dark]{--bg:linear-gradient(135deg,#0b1120 0%,#111827 100%);--card:#1e293b;--soft:#162032;--soft2:var(--night);--border:#334155;--border2:#475569;
+--text:#e2e8f0;--muted:#94a3b8;--primary:#93c5fd;--navbg:rgba(15,23,42,.95);--input:var(--night);--shadow:0 10px 15px -3px rgba(0,0,0,.4)}
+.card{background:var(--card);border-radius:var(--radius-lg);padding:22px;margin-bottom:22px;box-shadow:var(--shadow);border:1px solid var(--border)}
+.btn{background:linear-gradient(135deg,var(--lapis) 0%,var(--lapis-2) 100%);color:#fff;border:none;padding:11px 18px;border-radius:var(--radius-md);cursor:pointer;font-weight:600;transition:all .2s;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:.95rem}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 10px rgba(59,130,246,.3)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-secondary{background:#64748b}
+.btn-danger{background:#b91c1c}
+.btn-success{background:var(--success)}
+.btn-sm{padding:7px 12px;font-size:.85rem}
+.quote-actions-row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
+input[type=text],input[type=search],textarea{background:var(--input);color:var(--text)}
+.search-box{width:100%;padding:12px 14px;border:2px solid var(--border2);border-radius:var(--radius-md);outline:none;font-size:1rem;margin-bottom:16px}
+.search-box:focus,.diary-input:focus{border-color:var(--primary-light)}
+.quote-box-wrapper{margin-bottom:26px;background:var(--soft);border:1px solid var(--border);border-radius:var(--radius-md);padding:16px}
+.quote-box-title{font-size:1.05rem;font-weight:700;color:var(--primary);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.quote-box-title small{color:var(--muted);font-weight:600}
+.quotes-display-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:12px}
+@media(max-width:700px){.quotes-display-grid{grid-template-columns:1fr}}
+.quote-holder{background:var(--card);padding:15px;border-radius:var(--radius-md);border-left:4px solid var(--accent);box-shadow:0 2px 4px rgba(0,0,0,.03);display:flex;flex-direction:column;justify-content:space-between;min-height:120px;gap:8px}
+.quote-text{font-style:italic;font-size:.95rem;line-height:1.6}
+.quote-foot{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.quote-author{font-weight:700;color:var(--accent);font-size:.85rem}
+.quote-tools button{background:none;border:none;cursor:pointer;font-size:1.1rem;padding:2px 5px;filter:grayscale(.6)}
+.quote-tools button.on,.quote-tools button:hover{filter:none}
+.empty{color:var(--muted);text-align:center;padding:14px}
+.score-banner{background:var(--night);color:#fff;padding:16px 18px;border-radius:var(--radius-md);display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.score-val{color:#fbbf24;font-size:1.6rem;font-weight:800}
+.progress-container{background:var(--border);border-radius:10px;height:12px;margin-bottom:20px;overflow:hidden}
+.progress-bar{background:linear-gradient(90deg,var(--success) 0%,var(--success) 100%);height:100%;width:0%;transition:width .4s ease}
+.selector-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.level-btn{padding:12px;border-radius:var(--radius-md);border:2px solid var(--border2);background:var(--card);color:var(--text);font-weight:700;cursor:pointer;text-align:center}
+.level-btn.active{border-color:var(--lapis);background:var(--lapis);color:#fff}
+.subgroup-cluster{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;padding:10px;background:var(--soft2);border-radius:var(--radius-md)}
+.subgroup-btn{background:var(--card);color:var(--text);border:1px solid var(--border2);padding:8px 14px;border-radius:8px;cursor:pointer;font-weight:600}
+.subgroup-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.subgroup-btn.locked{background:var(--border);color:var(--muted);cursor:not-allowed}
+.arena-card{text-align:center;padding:28px;border-top:5px solid var(--lapis)}
+.quest-counter{font-size:.85rem;color:var(--muted);font-weight:700;margin-bottom:10px}
+.quest-text{font-size:1.3rem;font-weight:600;margin-bottom:20px;color:var(--primary);min-height:60px;display:flex;align-items:center;justify-content:center;line-height:1.5}
+.game-input-group{display:flex;max-width:450px;margin:0 auto 16px;border-radius:var(--radius-md);overflow:hidden;box-shadow:0 2px 4px rgba(0,0,0,.05)}
+.game-input-group input{flex:1;min-width:0;padding:12px;border:2px solid var(--border2);border-right:none;outline:none;font-size:1rem}
+.game-input-group button{border-radius:0}
+.arena-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.feedback-banner{margin-top:16px;font-size:1.05rem;font-weight:700;min-height:25px;padding:8px;border-radius:6px}
+.hint-pane{margin-top:10px;font-weight:700;color:var(--accent);letter-spacing:2px;min-height:22px}
+.reveal-pane{margin-top:12px;padding:12px;background:#fffbeb;border-radius:var(--radius-md);border:2px dashed #f59e0b;color:#92400e;font-weight:600;display:none}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.diary-input{width:100%;padding:12px;border:2px solid var(--border2);border-radius:var(--radius-md);outline:none;font-size:1rem;margin-bottom:10px;resize:vertical}
+.diary-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;color:var(--muted);font-size:.85rem}
+.note-card{background:var(--soft);border-left:5px solid var(--success);padding:15px;border-radius:var(--radius-md);margin-bottom:12px}
+.note-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.note-time{font-size:.8rem;color:var(--muted)}
+.note-text{font-size:1.05rem;white-space:pre-wrap;line-height:1.6;word-break:break-word}
+.note-del{background:none;border:none;cursor:pointer;font-size:1rem}
+#toast-box{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:3000;display:flex;flex-direction:column;gap:8px;align-items:center;width:90%;max-width:420px}
+.toast{background:var(--night);color:#fff;padding:12px 18px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.3);font-weight:600;animation:slideUp .3s;border-left:4px solid var(--primary-light);width:100%}
+.toast.ok{border-color:var(--success)}
+.toast.err{border-color:var(--danger)}
+.toast.warn{border-color:var(--accent)}
+#modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:4000;padding:16px}
+#modal-bg.show{display:flex}
+.modal{background:var(--card);color:var(--text);border-radius:var(--radius-lg);padding:24px;max-width:400px;width:100%;box-shadow:var(--shadow);animation:slideUp .25s}
+.modal h3{color:var(--primary);margin-bottom:10px}
+.modal p{line-height:1.6;margin-bottom:18px}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end}
+.src-chip{display:inline-block;font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--soft2);border:1px solid var(--border2);color:var(--muted);margin-bottom:12px}
+.src-chip.cloud{color:#047857;border-color:var(--success)}
+.topic-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.topic-chip{background:var(--card);color:var(--text);border:1px solid var(--border2);border-radius:999px;padding:7px 14px;font-weight:600;cursor:pointer;font-size:.9rem}
+.topic-chip:hover,.topic-chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.wq{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--primary-light);border-radius:var(--radius-md);padding:16px;margin-bottom:12px}
+.wq .en{font-size:1.02rem;line-height:1.6;font-style:italic}
+.wq .am{margin-top:6px;line-height:1.6;color:var(--muted)}
+.wq .who{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;flex-wrap:wrap}
+.wq .who b{color:var(--accent)}
+.wq .who small{color:var(--muted)}
+.badge{font-size:.72rem;background:var(--soft2);border:1px solid var(--border2);border-radius:6px;padding:2px 6px;margin-left:6px;color:var(--muted)}
+.relax-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+@media(max-width:760px){.relax-grid{grid-template-columns:1fr}}
+.relax-grid .card{margin-bottom:0}
+.mood-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+@media(max-width:560px){.mood-row{grid-template-columns:repeat(2,1fr)}}
+.mood-btn{background:var(--card);color:var(--text);border:2px solid var(--border2);border-radius:var(--radius-md);padding:12px 6px;cursor:pointer;font-weight:700;font-size:.9rem}
+.mood-btn .em{display:block;font-size:1.7rem;margin-bottom:4px}
+.mood-btn.on{border-color:var(--primary-light);background:var(--soft)}
+.mood-out{background:var(--soft);border-radius:var(--radius-md);padding:14px;line-height:1.7;display:none}
+.mood-out .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.care-note{font-size:.85rem;color:var(--muted);margin-top:12px;line-height:1.6}
+.breath-wrap{display:flex;flex-direction:column;align-items:center;gap:14px;padding:10px 0}
+.breath-circle{width:130px;height:130px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#93c5fd,var(--lapis-2) 60%,var(--lapis));box-shadow:0 0 30px rgba(59,130,246,.45);transform:scale(.6);transition:transform 4s ease-in-out}
+.breath-text{font-weight:800;font-size:1.1rem;color:var(--primary);min-height:28px}
+.sound-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.sound-btn.on{background:var(--success)}
+.vol{width:100%}
+.bubble-area{position:relative;height:240px;border-radius:var(--radius-md);background:linear-gradient(180deg,#dbeafe,#e0e7ff);overflow:hidden;border:1px solid var(--border);margin-bottom:10px;touch-action:manipulation}
+[data-theme=dark] .bubble-area{background:linear-gradient(180deg,#172554,#1e1b4b)}
+.bubble{position:absolute;bottom:-60px;border-radius:50%;border:2px solid rgba(255,255,255,.8);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(147,197,253,.35));cursor:pointer;animation:floatUp linear forwards}
+@keyframes floatUp{to{transform:translateY(-330px)}}
+.pop{animation:popA .2s forwards!important}
+@keyframes popA{to{transform:scale(1.5);opacity:0}}
+.ground-step{font-size:1.1rem;line-height:1.7;min-height:60px;margin-bottom:12px}
+.grat-item{background:var(--soft);border-left:4px solid var(--success);border-radius:10px;padding:8px 12px;margin-top:8px;font-size:.95rem}
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+@media(max-width:640px){.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--soft);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px}
+.kpi small{display:block;color:var(--muted);font-weight:600;margin-bottom:4px}
+.kpi b{font-size:1.7rem;color:var(--text)}
+.kpi span{display:block;font-size:.75rem;color:var(--muted);margin-top:2px}
+.rep-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:16px}
+@media(max-width:760px){.rep-grid{grid-template-columns:1fr}}
+.rep-card{background:var(--soft);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px}
+.rep-card h3{font-size:1rem;color:var(--primary);margin-bottom:10px}
+.hbar{display:grid;grid-template-columns:110px 1fr 36px;align-items:center;gap:8px;margin-bottom:6px;font-size:.85rem}
+.hbar .track{height:10px;background:var(--border);border-radius:5px;overflow:hidden}
+.hbar .fill{height:100%;background:var(--primary-light);border-radius:0 5px 5px 0}
+.hbar .num{text-align:right;font-weight:700}
+.vbars{display:flex;align-items:flex-end;gap:4px;height:120px;padding-top:6px;border-bottom:1px solid var(--border2)}
+.vbars .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.vbars .col i{display:block;width:100%;max-width:22px;background:var(--primary-light);border-radius:4px 4px 0 0;min-height:2px}
+.vbars .col em{font-style:normal;font-size:.65rem;color:var(--muted);margin-bottom:2px}
+.vlabels{display:flex;gap:4px;font-size:.62rem;color:var(--muted);margin-top:4px}
+.vlabels span{flex:1;text-align:center}
+.utable{width:100%;border-collapse:collapse;font-size:.85rem}
+.utable th,.utable td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--border)}
+.utable th{color:var(--muted);font-weight:700}
+.utable-wrap{overflow-x:auto}
+.admin-form{display:grid;grid-template-columns:140px 110px 1fr auto;gap:8px;margin-top:10px}
+@media(max-width:700px){.admin-form{grid-template-columns:1fr 1fr}.admin-form input[type=text]{grid-column:1/-1}}
+.admin-form select,.admin-form input{padding:10px;border:2px solid var(--border2);border-radius:10px;background:var(--input);color:var(--text);font-size:.9rem}
+.tip-card{background:var(--card);border-left:4px solid var(--primary-light);border-radius:10px;padding:10px 12px;margin-bottom:8px;line-height:1.6}
+.task-row{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;background:var(--card);border:1px solid var(--border);border-radius:10px;margin-bottom:6px;cursor:pointer;line-height:1.5}
+.task-row input{margin-top:4px}
+.task-row.done span{text-decoration:line-through;color:var(--muted)}
+.mood-sec{margin-top:14px}
+.mood-sec h4{color:var(--primary);margin-bottom:8px}
+.fb-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.mood-row{grid-template-columns:repeat(auto-fill,minmax(110px,1fr))!important}
+/* ===== Mind-Space design system ===== */
+:root{
+  --lapis:#2B3A8C; --lapis-2:#4A5BB5; --night:#141A3A; --saffron:#E8A317; --madder:#B23A48; --highland:#2E7D5B;
+  --primary:#2B3A8C; --primary-light:#4A5BB5; --accent:#8F6200; --success:#2E7D5B; --danger:#B23A48;
+  --bg:#EEF2EE; --card:#FFFFFF; --soft:#F5F8F5; --soft2:#E4EBE5; --border:#D9E1DA; --border2:#BFCBC1;
+  --text:#1B2340; --muted:#566074; --input:#FFFFFF; --navbg:rgba(238,242,238,.92);
+  --radius-lg:18px; --radius-md:12px; --shadow:none;
+  --f-display:"Noto Serif Ethiopic","Abyssinica SIL","Nyala","Kefa",Georgia,serif;
+  --f-body:"Noto Sans Ethiopic","Nyala","Kefa","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+[data-theme=dark]{
+  --lapis:#5766D8; --lapis-2:#7585EE; --night:#0A0E22; --saffron:#F0B545; --madder:#E0677A; --highland:#4CB085;
+  --primary:#AEB9FF; --primary-light:#8C9BF5; --accent:#F0B545; --success:#4CB085; --danger:#E0677A;
+  --bg:#0F1426; --card:#171F3D; --soft:#131A33; --soft2:#1D2749; --border:#2A3560; --border2:#3A4777;
+  --text:#E6E9F5; --muted:#9AA3C2; --input:#0F1426; --navbg:rgba(15,20,38,.92);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--f-body);background:var(--bg);color:var(--text);line-height:1.75;min-height:100vh;transition:background .25s,color .25s;-webkit-text-size-adjust:100%}
+a{color:inherit}
+img,svg{max-width:100%}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:2px;border-radius:6px}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.35;font-weight:700}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.muted{color:var(--muted)}
+.hide{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* buttons + fields */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--lapis);color:#fff;border:2px solid var(--lapis);padding:10px 22px;border-radius:999px;font-family:inherit;font-size:.95rem;font-weight:700;cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s;line-height:1.4}
+.btn:hover{background:var(--lapis-2);border-color:var(--lapis-2);transform:none;box-shadow:none}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--border2)}
+.btn-ghost:hover{background:var(--soft2);border-color:var(--border2)}
+.btn-secondary{background:var(--soft2);color:var(--text);border-color:var(--border)}
+.btn-secondary:hover{background:var(--border);border-color:var(--border2)}
+.btn-success{background:var(--success);border-color:var(--success);color:#fff}
+.btn-danger{background:var(--danger);border-color:var(--danger);color:#fff}
+.btn-saffron{background:var(--saffron);border-color:var(--saffron);color:#1B2340}
+.btn-saffron:hover{background:#F2B93D;border-color:#F2B93D}
+.btn-sm{padding:6px 14px;font-size:.85rem}
+.icon-btn{background:transparent;border:2px solid var(--border2);color:var(--text);width:40px;height:40px;border-radius:50%;cursor:pointer;font-size:1.05rem;line-height:1}
+.icon-btn:hover{background:var(--soft2)}
+input[type=text],input[type=search],input[type=password],input[type=email],textarea,select{font-family:inherit;color:var(--text);background:var(--input)}
+.field{width:100%;padding:12px 14px;border:2px solid var(--border2);border-radius:var(--radius-md);font-size:1rem;margin-bottom:12px;outline:none}
+.field:focus{border-color:var(--lapis-2)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:22px;margin-bottom:22px;box-shadow:none}
+h2.section-title{font-size:1.25rem;color:var(--primary);margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+
+/* tibeb: woven border band, used once per page */
+.tibeb{height:10px;background-color:var(--night);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='10'%3E%3Cpath d='M0 10L5 0L10 10Z' fill='%23E8A317'/%3E%3Cpath d='M10 10L15 0L20 10Z' fill='%232E7D5B'/%3E%3Cpath d='M20 10L25 0L30 10Z' fill='%23B23A48'/%3E%3Cpath d='M30 10L35 0L40 10Z' fill='%23E8A317'/%3E%3C/svg%3E");background-size:40px 10px;background-repeat:repeat-x}
+
+/* brand */
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+.brand-mark{width:42px;height:42px;border-radius:12px;background:var(--lapis);color:#fff;display:grid;place-items:center;font-family:var(--f-display);font-size:1.4rem;font-weight:700;flex:none}
+.brand b{display:block;font-family:var(--f-display);font-size:1.05rem;line-height:1.2}
+.brand small{display:block;color:var(--muted);font-size:.78rem;line-height:1.3}
+
+/* public navbar */
+.pnav{position:sticky;top:0;z-index:100;background:var(--navbg);backdrop-filter:blur(8px)}
+.pnav-in{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:20px}
+.plinks{display:flex;gap:4px;margin-left:12px;flex:1}
+.plinks a{padding:8px 14px;border-radius:999px;text-decoration:none;font-weight:600;color:var(--muted)}
+.plinks a:hover{background:var(--soft2);color:var(--text)}
+.plinks a.on{color:var(--primary);background:var(--soft2)}
+.pnav-right{display:flex;align-items:center;gap:8px;margin-left:auto}
+#nav-auth{display:flex;gap:8px;align-items:center}
+@media(max-width:760px){
+  .pnav-in{flex-wrap:wrap;gap:8px 10px;padding:10px 14px}
+  .brand small{display:none}
+  .plinks{order:3;width:100%;margin-left:0;overflow-x:auto;flex:none}
+  .plinks a{white-space:nowrap}
+}
+
+/* landing */
+.hero{padding:64px 0 72px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.1rem,5vw,3.5rem);margin-bottom:20px;letter-spacing:-.01em}
+.hero p.lead{font-size:1.15rem;color:var(--muted);max-width:34em;margin-bottom:28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.breath-stage{position:relative;aspect-ratio:1;max-width:400px;width:100%;margin:0 auto;display:grid;place-items:center}
+.ring{position:absolute;border-radius:50%;border:2px solid var(--lapis-2);opacity:.28}
+.ring.r1{inset:0}.ring.r2{inset:11%}.ring.r3{inset:22%}
+.orb{width:56%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F8D98A,var(--saffron) 55%,#B7791F);transform:scale(.62);transition:transform 4s ease-in-out;display:grid;place-items:center;text-align:center;color:#1B2340;font-family:var(--f-display);font-weight:700;font-size:1.25rem;line-height:1.3;padding:8px}
+.breath-ctl{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:6px}
+.breath-ctl .count{font-size:.9rem;color:var(--muted);min-height:1.5em}
+.section{padding:64px 0}
+.section.tint{background:var(--soft2)}
+.section h2{font-size:clamp(1.5rem,3vw,2.1rem);margin-bottom:10px}
+.section .sub{color:var(--muted);max-width:38em;margin-bottom:28px}
+.mood-list{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.mood-item{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 4px;border-bottom:1px solid var(--border2);text-decoration:none}
+.mood-item:hover{background:var(--card)}
+.mood-item b{font-family:var(--f-display);font-size:1.15rem}
+.mood-item span{color:var(--muted);font-size:.9rem;text-align:right}
+.quote-feature{display:grid;grid-template-columns:1.4fr .6fr;gap:40px;align-items:start}
+.big-quote{font-family:var(--f-display);font-size:clamp(1.4rem,3vw,2.1rem);line-height:1.55;margin-bottom:14px}
+.big-quote-am{color:var(--muted);font-size:1.05rem;margin-bottom:12px;max-width:34em}
+.quote-by{font-weight:700}
+.quote-by small{display:block;color:var(--muted);font-weight:400}
+.quote-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.step-n{font-family:var(--f-display);font-size:2.6rem;line-height:1;color:var(--lapis);margin-bottom:10px;display:block}
+.step h3{font-size:1.15rem;margin-bottom:6px}
+.step p{color:var(--muted)}
+.feature{display:grid;grid-template-columns:240px 1fr;gap:28px;padding:22px 0;border-top:1px solid var(--border2)}
+.feature:last-child{border-bottom:1px solid var(--border2)}
+.feature h3{font-size:1.2rem}
+.feature p{color:var(--muted);max-width:40em}
+.band{background:var(--night);color:#E6E9F5;padding:56px 0}
+.band h2{color:#fff}
+.band p{color:#B9C0DE;max-width:34em;margin:10px 0 22px}
+.footer{background:var(--night);color:#B9C0DE;padding:36px 0 28px;font-size:.9rem}
+.footer .wrap{display:flex;flex-wrap:wrap;gap:20px 48px;justify-content:space-between}
+.footer a{color:#E6E9F5;text-decoration:none}
+.footer a:hover{text-decoration:underline}
+.footer .links{display:flex;gap:18px;flex-wrap:wrap}
+.footer .note{width:100%;border-top:1px solid #2A3560;padding-top:16px;font-size:.82rem;line-height:1.7}
+.page-head{padding:44px 0 24px}
+.page-head h1{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:8px}
+.page-head p{color:var(--muted);max-width:38em}
+.prose{max-width:46em}
+.prose h2{font-size:1.4rem;margin:34px 0 8px}
+.prose p,.prose li{margin-bottom:10px}
+.prose ul{padding-left:1.3em}
+@media(max-width:860px){
+  .hero{padding:36px 0 44px}.hero-grid{grid-template-columns:1fr;gap:28px}
+  .mood-list{grid-template-columns:1fr}.quote-feature{grid-template-columns:1fr;gap:18px}
+  .steps{grid-template-columns:1fr;gap:22px}.feature{grid-template-columns:1fr;gap:6px}
+  .section{padding:44px 0}
+}
+
+/* auth page: form sits on the right */
+.auth-page{display:grid;grid-template-columns:1fr minmax(380px,540px);min-height:100vh}
+.auth-aside{background:var(--night);color:#E6E9F5;padding:40px 48px;display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.auth-aside .brand{color:#fff}.auth-aside .brand small{color:#B9C0DE}
+.auth-aside blockquote{font-family:var(--f-display);font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.6}
+.auth-aside cite{display:block;margin-top:12px;font-style:normal;color:#B9C0DE;font-size:.95rem}
+.auth-aside .tibeb{margin:0 -48px -40px}
+.auth-main{display:flex;flex-direction:column;justify-content:center;padding:32px;background:var(--bg)}
+.auth-box{width:100%;max-width:400px;margin:0 auto}
+.auth-box h1{font-size:1.7rem;margin-bottom:6px}
+.auth-box .sub{color:var(--muted);margin-bottom:18px}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:16px}
+.auth-tabs button{padding:10px;border-radius:999px;border:2px solid var(--border2);background:transparent;color:var(--text);font-family:inherit;font-weight:700;cursor:pointer}
+.auth-tabs button.on{border-color:var(--lapis);background:var(--lapis);color:#fff}
+.auth-err{color:var(--danger);font-weight:600;font-size:.9rem;min-height:22px;margin-bottom:8px;line-height:1.6}
+.auth-warn{color:var(--danger);font-weight:600;font-size:.88rem;margin-bottom:10px;display:none;line-height:1.6}
+.auth-link{background:none;border:none;color:var(--lapis-2);cursor:pointer;font-weight:600;margin-top:10px;display:block;width:100%;text-align:center;font-family:inherit}
+.auth-or{text-align:center;color:var(--muted);margin:12px 0;font-size:.85rem}
+.auth-note{font-size:.8rem;color:var(--muted);line-height:1.7;margin-top:18px}
+.back-link{display:inline-block;margin-bottom:22px;color:var(--muted);text-decoration:none;font-weight:600}
+@media(max-width:860px){
+  .auth-page{grid-template-columns:1fr}
+  .auth-aside{padding:20px 20px 0;gap:14px}.auth-aside blockquote,.auth-aside cite{display:none}
+  .auth-aside .tibeb{margin:0 -20px}
+}
+
+/* app + admin shell: data-tab sidebar (collapses to a top strip on mobile, no drawer) */
+.shell{display:grid;grid-template-columns:252px 1fr;min-height:100vh}
+.side{background:var(--card);border-right:1px solid var(--border);padding:18px 14px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.side-nav{display:flex;flex-direction:column;gap:2px}
+.side-nav button{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border-radius:10px;border:none;background:none;color:var(--muted);font-family:inherit;font-size:.95rem;font-weight:600;cursor:pointer}
+.side-nav button:hover{background:var(--soft2);color:var(--text)}
+.side-nav button.on{background:var(--soft2);color:var(--primary);box-shadow:inset 3px 0 0 var(--saffron)}
+.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.main{min-width:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 28px;border-bottom:1px solid var(--border);background:var(--navbg);position:sticky;top:0;z-index:20;backdrop-filter:blur(8px)}
+.topbar h1{font-size:1.25rem}
+.topbar-right{display:flex;align-items:center;gap:10px}
+.user-chip{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 6px;border:1px solid var(--border2);border-radius:999px;font-weight:600;font-size:.9rem}
+.user-chip i{width:28px;height:28px;border-radius:50%;background:var(--lapis);color:#fff;display:grid;place-items:center;font-style:normal;font-family:var(--f-display)}
+.content{max-width:1020px;padding:24px 28px 64px}
+.page-section{display:none}.page-section.active{display:block}
+@media(max-width:860px){
+  .shell{grid-template-columns:1fr}
+  .side{position:sticky;top:0;z-index:30;height:auto;flex-direction:row;align-items:center;padding:8px 10px;gap:10px;overflow-x:auto;border-right:none;border-bottom:1px solid var(--border)}
+  .side .brand small,.side .brand b,.side-foot{display:none}
+  .side-nav{flex-direction:row;gap:2px}
+  .side-nav button{white-space:nowrap;padding:8px 12px}
+  .topbar{position:static;padding:12px 16px}.content{padding:18px 14px 56px}
+  .user-chip span{display:none}.user-chip{padding:5px}
+}
+
+/* member dashboard */
+.greet h2{font-size:1.7rem;margin-bottom:4px}
+.greet p{color:var(--muted)}
+.dash-qotd{border-left:4px solid var(--saffron);padding:6px 0 6px 18px;margin:22px 0}
+.dash-qotd .qt{font-family:var(--f-display);font-size:1.25rem;line-height:1.6}
+.dash-qotd .qa{margin-top:6px;font-weight:700;color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 26px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 16px}
+.stat small{display:block;color:var(--muted);font-weight:600}
+.stat b{font-family:var(--f-display);font-size:1.7rem}
+.quick{display:flex;gap:10px;flex-wrap:wrap}
+.profile-row{display:grid;grid-template-columns:150px 1fr;gap:6px 16px;padding:10px 0;border-bottom:1px solid var(--border)}
+.profile-row b{color:var(--muted);font-weight:600}
+.badge-role{display:inline-block;padding:2px 12px;border-radius:999px;background:var(--soft2);border:1px solid var(--border2);font-size:.8rem;font-weight:700}
+
+/* boot / fatal screen */
+.boot{position:fixed;inset:0;z-index:9000;display:grid;place-items:center;background:var(--bg);padding:20px;text-align:center}
+.boot-box{max-width:420px}
+.boot-box p{margin:10px 0 18px;color:var(--muted)}
+.boot .dots{font-family:var(--f-display);font-size:1.2rem;color:var(--muted)}
+
+/* quote of the day box reused by components */
+.qotd{display:none}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .orb{transition:none}
+  *{animation-duration:.01ms!important}
+}
+
+/* ===== admin ===== */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:22px}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;border-top:3px solid var(--saffron)}
+.kpi small{display:block;color:var(--muted);font-weight:600}.kpi b{font-family:var(--f-display);font-size:2rem;line-height:1.2}
+.kpi.live{border-top-color:var(--highland)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar-row{display:grid;grid-template-columns:130px 1fr 44px;align-items:center;gap:10px;font-size:.92rem}
+.bar-row .track{height:12px;background:var(--soft2);border-radius:99px;overflow:hidden}
+.bar-row .fill{display:block;height:100%;background:var(--lapis);border-radius:99px}
+.bar-row b{text-align:right}
+.spark{display:flex;align-items:flex-end;gap:4px;height:110px;padding-top:8px}
+.spark i{flex:1;background:var(--lapis);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.spark i span{position:absolute;top:-17px;left:0;right:0;text-align:center;font-size:.7rem;font-style:normal;color:var(--muted)}
+.spark-x{display:flex;gap:4px;font-size:.68rem;color:var(--muted)}.spark-x span{flex:1;text-align:center}
+.tbl-wrap{overflow-x:auto}
+table.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
+.tbl th,.tbl td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--border);white-space:nowrap}
+.tbl th{color:var(--muted);font-weight:600}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--soft2);font-size:.8rem;font-weight:700}
+.pill.adm{background:var(--saffron);color:#1a1200}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--border2);margin-right:6px}.dot.on{background:var(--highland)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.toolbar .field{margin:0;max-width:260px}
+.form-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px}.form-row .field{margin:0;flex:1;min-width:160px}
+#adm-err:empty{display:none}
+
+/* ---- hero calligraphy art ---- */
+.calli{position:relative;display:grid;place-items:center;padding:10px}
+.calli-glow{position:absolute;inset:6% 4%;border-radius:50%;background:radial-gradient(closest-side,rgba(232,163,23,.30),rgba(178,58,72,.14) 55%,transparent 75%);filter:blur(18px);animation:calliPulse 7s ease-in-out infinite}
+.calli-frame{position:relative;width:100%;max-width:440px;text-align:center;padding:34px 22px 28px;border-radius:28px;background:linear-gradient(160deg,color-mix(in srgb,var(--card) 88%,transparent),color-mix(in srgb,var(--card) 70%,transparent));border:1px solid var(--border);box-shadow:0 18px 50px -20px rgba(20,26,58,.45);backdrop-filter:blur(4px)}
+.calli-frame::before{content:"";position:absolute;inset:9px;border-radius:20px;border:1px dashed color-mix(in srgb,var(--saffron) 55%,transparent);pointer-events:none}
+.cn{position:absolute;width:16px;height:16px;border:2px solid var(--saffron);opacity:.9}
+.cn.tl{top:16px;left:16px;border-right:0;border-bottom:0;border-top-left-radius:8px}.cn.tr{top:16px;right:16px;border-left:0;border-bottom:0;border-top-right-radius:8px}
+.cn.bl{bottom:16px;left:16px;border-right:0;border-top:0;border-bottom-left-radius:8px}.cn.br{bottom:16px;right:16px;border-left:0;border-top:0;border-bottom-right-radius:8px}
+.calli-top{display:block;font-family:var(--f-display);font-size:.95rem;letter-spacing:.35em;color:var(--muted);margin-bottom:6px}
+.calli-big{font-family:"Noto Serif Ethiopic","Abyssinica SIL","Nyala",serif;font-weight:900;font-size:clamp(4.6rem,15vw,8.2rem);line-height:1.08;letter-spacing:.02em;background:linear-gradient(100deg,var(--saffron) 0%,var(--madder) 30%,var(--lapis-2) 62%,var(--saffron) 100%);background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;filter:drop-shadow(0 6px 14px rgba(178,58,72,.28));animation:calliFlow 9s ease-in-out infinite alternate}
+.calli-orn{display:flex;align-items:center;justify-content:center;gap:12px;margin:4px 0 10px;color:var(--saffron)}
+.calli-orn i{height:2px;width:72px;background:linear-gradient(90deg,transparent,var(--saffron))}.calli-orn i:last-child{transform:scaleX(-1)}
+.calli-words{height:2.3rem;overflow:hidden}
+.calli-words span{display:inline-block;font-family:var(--f-display);font-weight:800;font-size:1.65rem;color:var(--lapis);transition:opacity .6s,transform .6s}
+.calli-words span.out{opacity:0;transform:translateY(10px)}
+.calli-verse{margin:8px 0 0;font-family:var(--f-display);font-style:italic;color:var(--muted);font-size:1rem}
+@keyframes calliFlow{to{background-position:100% 0}}
+@keyframes calliPulse{50%{transform:scale(1.08);opacity:.8}}
+@media(prefers-reduced-motion:reduce){.calli-big,.calli-glow{animation:none}.calli-words span{transition:none}}
+/* ---- social ---- */
+.social{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start}
+.soc{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid #2A3560;color:#E6E9F5;text-decoration:none;font-size:.88rem;transition:transform .15s,background .15s}
+.soc:hover{transform:translateY(-2px);text-decoration:none!important}
+.soc.yt:hover{background:#c4302b}.soc.tt:hover{background:#000}.soc.tg:hover{background:#229ED9}.soc.ml:hover{background:var(--saffron);color:#1B2340}
+.social-light .soc{border-color:var(--border);color:var(--text)}
+
+
+/* =====================================================================
+   የአስተዳዳሪ ገጽ — የተሻሻለ ዲዛይን (admin-pro)
+   ===================================================================== */
+body{background:var(--bg);background-attachment:fixed}
+.shell{grid-template-columns:268px 1fr}
+.side{background:linear-gradient(180deg,#141A3A 0%,#1b2352 55%,#232d66 100%);border-right:0;color:#e6e9f5;padding:20px 14px;box-shadow:6px 0 30px -12px rgba(10,14,34,.55)}
+.side .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff;padding:4px 6px 14px;border-bottom:1px solid rgba(255,255,255,.12)}
+.side .brand b{display:block;font-family:var(--f-display);font-size:1.15rem;letter-spacing:.01em}
+.side .brand small{display:block;color:var(--saffron);font-weight:700;letter-spacing:.14em;font-size:.7rem;text-transform:uppercase}
+.side .brand-mark{background:linear-gradient(135deg,var(--saffron),#f6c75c);color:#141A3A;box-shadow:0 6px 16px -4px rgba(232,163,23,.6)}
+.side-nav{gap:4px;margin-top:6px}
+.side-nav button{color:#b9c0e0;border-radius:12px;padding:11px 14px;position:relative;transition:background .18s,color .18s,transform .18s}
+.side-nav button:hover{background:rgba(255,255,255,.08);color:#fff;transform:translateX(2px)}
+.side-nav button.on{background:linear-gradient(90deg,rgba(232,163,23,.22),rgba(232,163,23,.05));color:#fff;box-shadow:inset 3px 0 0 var(--saffron)}
+.side-foot .btn-secondary{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);box-shadow:none}
+.side-foot .btn-ghost{color:#cfd5f0;border-color:rgba(255,255,255,.2)}
+.topbar{background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:16px 30px}
+.topbar h1{font-family:var(--f-display);font-size:1.45rem;letter-spacing:.005em}
+.content{max-width:1120px}
+.card{border-radius:20px;padding:24px;border:1px solid var(--border);box-shadow:0 1px 2px rgba(20,26,58,.04),0 12px 30px -16px rgba(20,26,58,.22);transition:box-shadow .2s,transform .2s}
+.card:hover{box-shadow:0 1px 2px rgba(20,26,58,.05),0 18px 38px -16px rgba(20,26,58,.28)}
+h2.section-title{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:1.2rem;color:var(--text);border-bottom:0;padding-bottom:0;margin-bottom:16px}
+h2.section-title::before{content:"";width:5px;height:1.2em;border-radius:4px;background:linear-gradient(180deg,var(--saffron),var(--madder))}
+.btn{border-radius:12px;letter-spacing:.005em;box-shadow:0 6px 14px -8px rgba(43,58,140,.6)}
+.btn:hover{box-shadow:0 10px 20px -10px rgba(43,58,140,.7)}
+.btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border2);box-shadow:none}
+.btn-ghost:hover{background:var(--soft2);box-shadow:none}
+.btn:focus-visible,.field:focus-visible,.imp-chip:focus-visible{outline:3px solid color-mix(in srgb,var(--saffron) 70%,transparent);outline-offset:2px}
+.field{border:1.5px solid var(--border2);background:var(--input);color:var(--text);transition:border-color .15s,box-shadow .15s}
+.field:focus{border-color:var(--lapis-2);box-shadow:0 0 0 4px color-mix(in srgb,var(--lapis-2) 18%,transparent)}
+/* KPIs */
+.kpis{grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.kpi{position:relative;overflow:hidden;border:1px solid var(--border);border-top:0;border-radius:18px;padding:18px 18px 16px;background:linear-gradient(160deg,var(--card),var(--soft))}
+.kpi::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--saffron),var(--madder))}
+.kpi::after{content:attr(data-i);position:absolute;right:12px;top:10px;font-size:1.6rem;opacity:.2}
+.kpi.live::before{background:linear-gradient(90deg,var(--highland),#6fd2a5)}
+.kpi small{font-size:.8rem;text-transform:none}
+.kpi b{font-size:2.3rem;letter-spacing:-.01em}
+/* charts & tables */
+.bar-row .track{height:10px;background:var(--soft2)}
+.bar-row .fill{background:linear-gradient(90deg,var(--lapis),var(--lapis-2))}
+.spark i{background:linear-gradient(180deg,var(--lapis-2),var(--lapis));border-radius:6px 6px 0 0}
+.tbl th{position:sticky;top:0;background:var(--card);text-transform:none;font-size:.78rem;letter-spacing:.06em;color:var(--muted);border-bottom:2px solid var(--border)}
+.tbl tbody tr{transition:background .12s}
+.tbl tbody tr:nth-child(even){background:color-mix(in srgb,var(--soft) 70%,transparent)}
+.tbl tbody tr:hover{background:var(--soft2)}
+.pill{background:var(--soft2);border:1px solid var(--border);color:var(--text)}
+.pill.adm{background:linear-gradient(135deg,var(--saffron),#f6c75c);border-color:transparent;color:#2a1c00}
+.care-note{color:var(--muted);font-size:.88rem;line-height:1.7}
+.toolbar .field,.form-row .field{margin-bottom:0}
+/* ---- JSON አስገቢ ---- */
+.imp-hero{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap;justify-content:space-between}
+.imp-hero p{margin:0;max-width:62ch}
+.imp-drop{position:relative;display:grid;place-items:center;text-align:center;gap:6px;padding:34px 20px;border:2px dashed var(--border2);border-radius:20px;background:linear-gradient(160deg,var(--soft),var(--card));cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.imp-drop:hover,.imp-drop.over{border-color:var(--saffron);background:color-mix(in srgb,var(--saffron) 10%,var(--card));transform:translateY(-1px)}
+.imp-drop .ic{font-size:2.4rem;line-height:1}
+.imp-drop b{font-family:var(--f-display);font-size:1.15rem}
+.imp-drop input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
+.imp-or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.85rem;margin:16px 0}
+.imp-or::before,.imp-or::after{content:"";flex:1;height:1px;background:var(--border)}
+.imp-paste{width:100%;min-height:120px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85rem;resize:vertical}
+.imp-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.imp-warn{background:color-mix(in srgb,var(--danger) 10%,var(--card));border:1px solid color-mix(in srgb,var(--danger) 35%,var(--border));border-radius:12px;padding:10px 14px;margin-top:10px;font-size:.9rem}
+.imp-summary{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.imp-chip{border:1.5px solid var(--border2);background:var(--card);color:var(--text);border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit;font-size:.88rem;font-weight:600;transition:all .15s}
+.imp-chip b{margin-left:4px;background:var(--soft2);border-radius:99px;padding:1px 8px}
+.imp-chip:hover{border-color:var(--lapis-2)}
+.imp-chip.on{background:var(--lapis);border-color:var(--lapis);color:#fff}.imp-chip.on b{background:rgba(255,255,255,.22)}
+.imp-bar-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:12px}
+.imp-bar-row .left{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.imp-tbl td{vertical-align:top;white-space:normal}
+.imp-tbl .imp-cell{min-width:240px;max-width:520px}
+.imp-text{line-height:1.6}
+.imp-sel{margin:0;padding:7px 10px;font-size:.88rem;min-width:118px}
+.imp-r.bad{background:color-mix(in srgb,var(--danger) 7%,transparent)!important}
+.imp-r.dup{opacity:.6}
+.imp-r.review{background:color-mix(in srgb,var(--saffron) 10%,transparent)!important}
+.imp-b{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.78rem;font-weight:700;white-space:nowrap}
+.imp-b.ok{background:color-mix(in srgb,var(--highland) 18%,var(--card));color:var(--highland)}
+.imp-b.dup{background:var(--soft2);color:var(--muted)}
+.imp-b.bad{background:color-mix(in srgb,var(--danger) 16%,var(--card));color:var(--danger)}
+.imp-b.rev{background:color-mix(in srgb,var(--saffron) 24%,var(--card));color:#8a5a00}
+[data-theme=dark] .imp-b.rev{color:var(--saffron)}
+.imp-notes{display:flex;flex-direction:column;gap:2px;margin-top:5px;color:var(--muted)}
+.imp-prog{display:none;margin:14px 0 4px}
+.imp-prog .track{height:12px;border-radius:99px;background:var(--soft2);overflow:hidden}
+.imp-prog .fill{height:100%;width:0;background:linear-gradient(90deg,var(--saffron),var(--madder));border-radius:99px;transition:width .25s}
+.imp-prog small{display:block;margin-top:6px;color:var(--muted)}
+.imp-done{padding:14px 16px;border-radius:14px;font-weight:600;margin-top:12px}
+.imp-done.ok{background:color-mix(in srgb,var(--highland) 16%,var(--card));border:1px solid color-mix(in srgb,var(--highland) 40%,var(--border))}
+.imp-done.warn{background:color-mix(in srgb,var(--saffron) 18%,var(--card));border:1px solid var(--saffron)}
+.imp-guide{margin-top:16px;border:1px solid var(--border);border-radius:14px;padding:4px 16px;background:var(--soft)}
+.imp-guide summary{cursor:pointer;font-weight:700;padding:10px 0}
+.imp-guide pre{background:var(--night);color:#e6e9f5;padding:14px;border-radius:12px;overflow:auto;font-size:.8rem;line-height:1.55;margin:8px 0 14px}
+.imp-guide li{margin:4px 0}
+@media(max-width:860px){
+  .side{background:linear-gradient(90deg,#141A3A,#232d66);box-shadow:0 4px 18px -8px rgba(10,14,34,.6)}
+  .side-nav button{color:#cfd5f0}.side-nav button:hover{transform:none}
+  .side-nav button.on{box-shadow:inset 0 -3px 0 var(--saffron)}
+  .topbar{padding:12px 16px}.card{padding:18px;border-radius:16px}
+  .imp-tbl .imp-cell{min-width:200px}
+}
+
+@media(max-width:860px){
+  .topbar{flex-wrap:wrap;gap:8px}.topbar h1{font-size:1.15rem}.topbar-right{margin-left:auto;gap:6px;flex-wrap:wrap}
+  .topbar-right .btn-sm{padding:6px 10px}
+  .imp-guide code{word-break:break-all}.imp-guide ul{padding-left:18px}.imp-drop{padding:26px 14px}
+  .imp-bar-row .btn,.imp-bar-row .left{width:100%}.imp-bar-row .left .btn{flex:1 1 auto}
+}
+.imp-guide{overflow:hidden}
+.imp-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;overflow-wrap:anywhere}#imp-split{display:inline-flex;gap:6px;flex-wrap:wrap}
+@media(max-width:860px){
+  .shell{grid-template-columns:1fr}
+  .side{padding:8px 10px;gap:10px}
+  .side .brand{border-bottom:0;padding:0}
+  .side-nav{margin-top:0}
+}
+</style>
+</head>
+<body>
+<div class="boot" id="boot"><div class="boot-box"><div class="brand-mark" style="margin:0 auto 12px">ማ</div><div class="dots">በመጫን ላይ…</div></div></div>
+<div class="shell" id="shell" style="visibility:hidden">
+  <aside class="side">
+    <a class="brand" href="index.html"><span class="brand-mark">ማ</span><span><b>Mind-Space</b><small>አስተዳዳሪ</small></span></a>
+    <nav class="side-nav" aria-label="የአስተዳዳሪ ማውጫ">
+      <button type="button" data-tab="overview" class="on">📊 ሪፖርት</button>
+      <button type="button" data-tab="users">👥 ተጠቃሚዎች</button>
+      <button type="button" data-tab="content">🗂 ይዘት</button>
+      <button type="button" data-tab="activity">🕒 እንቅስቃሴ</button>
+      <button type="button" data-tab="import">📥 JSON አስገባ</button>
+      <button type="button" data-tab="feedback">💬 ሐሳቦች</button>
+    </nav>
+    <div class="side-foot">
+      <small style="color:var(--muted);text-align:center">AZ Web Studio</small>
+      <a class="btn btn-secondary btn-sm" href="app.html">ወደ አባላት ገጽ</a>
+      <button class="btn btn-ghost btn-sm" type="button" onclick="doLogout()">ውጣ</button>
+    </div>
+  </aside>
+  <div class="main">
+    <div class="topbar">
+      <h1 id="tab-title">ሪፖርት</h1>
+      <div class="topbar-right">
+        <button class="btn btn-secondary btn-sm" type="button" onclick="loadAll()">🔄 አድስ</button>
+        <button class="icon-btn theme-btn" type="button" onclick="toggleTheme()" aria-label="ገጽታ ቀይር">🌙</button>
+        <span class="user-chip"><i>🛡</i><span id="chip-name"></span></span>
+      </div>
+    </div>
+    <div class="content">
+      <div class="auth-err" id="adm-err" role="alert"></div>
+      <div id="section-overview" class="page-section active">
+        <div class="kpis">
+          <div class="kpi" data-i="👥"><small>ጠቅላላ ተጠቃሚዎች</small><b id="k-total">…</b></div>
+          <div class="kpi live" data-i="🟢"><small>አሁን ንቁ (ባለፉት 3 ደቂቃ)</small><b id="k-active">…</b></div>
+          <div class="kpi" data-i="☀️"><small>ዛሬ (24 ሰዓት)</small><b id="k-dau">…</b></div>
+          <div class="kpi" data-i="📆"><small>በሳምንት ውስጥ</small><b id="k-wau">…</b></div>
+          <div class="kpi" data-i="✨"><small>አዲስ (7 ቀን)</small><b id="k-new">…</b></div>
+          <div class="kpi" data-i="💚"><small>"ተሻለኝ" ድምፅ</small><b id="k-better">…</b></div>
+        </div>
+        <div class="card"><h2 class="section-title">አዲስ ተመዝጋቢዎች — ባለፉት 14 ቀናት</h2><div class="spark" id="spark"></div><div class="spark-x" id="spark-x"></div></div>
+        <div class="grid2">
+          <div class="card"><h2 class="section-title">የተመረጡ ስሜቶች (30 ቀን)</h2><div class="bars" id="bars-mood"></div></div>
+          <div class="card"><h2 class="section-title">ጥቅም ላይ የዋሉ መሣሪያዎች</h2><div class="bars" id="bars-tool"></div></div>
+          <div class="card"><h2 class="section-title">የተፈለጉ ርዕሶች</h2><div class="bars" id="bars-search"></div></div>
+          <div class="card"><h2 class="section-title">ጠቅላላ እንቅስቃሴ</h2><div class="bars" id="bars-type"></div><p class="care-note" id="capped"></p></div>
+        </div>
+      </div>
+      <div id="section-users" class="page-section">
+        <div class="card">
+          <div class="toolbar"><input class="field" id="u-q" placeholder="በስም ወይም ኢሜይል ፈልግ" oninput="renderUsers()" aria-label="ፈልግ"><span class="care-note" id="u-count" style="margin:0"></span></div>
+          <div class="tbl-wrap"><table class="tbl"><thead><tr><th></th><th>ስም</th><th>ኢሜይል</th><th>ሚና</th><th>የተመዘገበው</th><th>መጨረሻ የነበረው</th></tr></thead><tbody id="u-body"></tbody></table></div>
+          <p class="care-note">አንድን ሰው አስተዳዳሪ ለማድረግ በ Firebase Console → Firestore → users → የሰውየው ሰነድ ውስጥ <code>role</code> ን <code>admin</code> አድርግ።</p>
+        </div>
+      </div>
+      <div id="section-content" class="page-section">
+        <div class="card">
+          <h2 class="section-title">የመጀመሪያ ይዘት ጫን</h2>
+          <p class="care-note" style="margin-top:0">አብሮ የተሰጡትን ምክሮችና የዓለም ጥቅሶች ወደ Firestore ይጭናል (ያሉትን በተመሳሳይ ቁልፍ ይተካል)።</p>
+          <div class="quick"><button class="btn" type="button" onclick="seed('advice')">ምክሮችን ጫን</button><button class="btn" type="button" onclick="seed('worldQuotes')">የዓለም ጥቅሶችን ጫን</button></div>
+        </div>
+        <div class="card">
+          <h2 class="section-title">ምክር / ሥራ ጨምር</h2>
+          <div class="form-row"><select class="field" id="a-mood" aria-label="ስሜት"></select><select class="field" id="a-kind" aria-label="ዓይነት"><option value="tip">ምክር</option><option value="task">ትንሽ ሥራ</option></select></div>
+          <div class="form-row"><input class="field" id="a-text" placeholder="ጽሑፍ" aria-label="ጽሑፍ"><button class="btn" type="button" onclick="addAdvice()">ጨምር</button></div>
+          <div class="toolbar"><select class="field" id="a-filter" onchange="renderAdvice()" aria-label="ማጣሪያ"></select></div>
+          <div class="tbl-wrap"><table class="tbl"><tbody id="a-body"></tbody></table></div>
+        </div>
+        <div class="card">
+          <h2 class="section-title">የዓለም ጥቅስ ጨምር</h2>
+          <div class="form-row"><input class="field" id="w-author" placeholder="ደራሲ / ተናጋሪ" aria-label="ደራሲ"><input class="field" id="w-country" placeholder="ሀገር" aria-label="ሀገር"></div>
+          <div class="form-row"><input class="field" id="w-text" placeholder="ጥቅሱ (በእንግሊዝኛ ወይም በዋናው ቋንቋ)" aria-label="ጥቅስ"></div>
+          <div class="form-row"><input class="field" id="w-am" placeholder="የአማርኛ ትርጉም" aria-label="ትርጉም"></div>
+          <div class="form-row"><select class="field" id="w-topics" multiple size="6" aria-label="ርዕሶች"></select><button class="btn" type="button" onclick="addWorld()" style="align-self:flex-start">ጨምር</button></div>
+          <p class="care-note">ብዙ ርዕስ ለመምረጥ Ctrl (ወይም ⌘) ይዘህ ጠቅ አድርግ።</p>
+          <div class="toolbar"><input class="field" id="w-q" placeholder="ፈልግ" oninput="renderWorldList()" aria-label="ፈልግ"><span class="care-note" id="w-count" style="margin:0"></span></div>
+          <div class="tbl-wrap"><table class="tbl"><tbody id="w-body"></tbody></table></div>
+        </div>
+      </div>
+      <div id="section-import" class="page-section">
+        <div class="card">
+          <div class="imp-hero">
+            <div>
+              <h2 class="section-title">JSON ፋይል አስገባ</h2>
+              <p class="care-note" style="margin-top:0">JSON ፋይል ስትጭን ገጹ ራሱ ያነበዋል፤ ምን እንደሆነ ይለያል (ምክር፣ ትንሽ ሥራ ወይስ የዓለም ጥቅስ)፣ ያጸዳል፣ የተደገሙትንና ልክ ያልሆኑትን ያጣራል፤ አንተ አረጋግጠህ ወደ ትክክለኛው ምድብ ታስገባለህ።</p>
+            </div>
+            <div class="quick">
+              <button class="btn btn-ghost btn-sm" type="button" onclick="impSample()">📄 ናሙና አውርድ</button>
+              <button class="btn btn-ghost btn-sm" type="button" onclick="impBackup()">💾 ያለውን ይዘት አውርድ</button>
+            </div>
+          </div>
+          <label class="imp-drop" id="imp-drop" style="margin-top:18px">
+            <span class="ic">📥</span>
+            <b>JSON ፋይል እዚህ ጣል ወይም ጠቅ አድርገህ ምረጥ</b>
+            <small class="muted">.json · .jsonl · እስከ 5MB · ብዙ ፋይል በአንድ ጊዜ ይቻላል</small>
+            <input type="file" id="imp-file" accept=".json,.jsonl,.ndjson,.txt,application/json,text/plain" multiple aria-label="JSON ፋይል ምረጥ">
+          </label>
+          <div class="imp-or">ወይም JSON ጽሑፍ ለጥፍ</div>
+          <textarea class="field imp-paste" id="imp-paste" placeholder='[ { "quote": "…", "author": "…" }, { "mood": "sad", "tip": "…" } ]' aria-label="JSON ጽሑፍ"></textarea>
+          <div class="imp-actions"><button class="btn btn-secondary btn-sm" type="button" onclick="impParsePasted()">🔍 ተንትን</button></div>
+          <div id="imp-msgs"></div>
+          <details class="imp-guide">
+            <summary>የሚደገፉ የ JSON ቅርጾች</summary>
+            <ul class="care-note">
+              <li><b>ምክር / ሥራ፦</b> <code>mood</code> (stress, sad, angry, bored, lonely, tired, fear ወይም የአማርኛ ስሙ) + <code>text</code> (ወይም <code>tip</code> / <code>task</code>) + አማራጭ <code>kind</code>።</li>
+              <li><b>የዓለም ጥቅስ፦</b> <code>text</code> (ወይም <code>quote</code>) + <code>author</code> + አማራጭ <code>country</code>፣ <code>am</code> (የአማርኛ ትርጉም)፣ <code>topics</code> / <code>tags</code>።</li>
+              <li>ድብልቅ ፋይል ቢሆንም ችግር የለውም፤ እያንዳንዱ መዝገብ በራሱ ይመደባል። <code>{"advice":[…],"quotes":[…]}</code>፣ በስሜት የተከፋፈለ <code>{"stress":{"tips":[…],"tasks":[…]}}</code>፣ ወይም ተራ ዝርዝር ሁሉም ይሠራሉ።</li>
+              <li>ስሜት ወይም ርዕስ ካልተጻፈ ከይዘቱ ይገመታል፤ መገመት ካልተቻለ «✏️ ማረም» ተብሎ ምርጫ ይጠብቃል።</li>
+            </ul>
+<pre>{
+  "advice": [
+    { "mood": "stress", "kind": "tip",  "text": "ትልቁን ችግር ወደ ትናንሽ ክፍሎች ከፋፍለው።" },
+    { "mood": "tired",  "kind": "task", "text": "አንድ ብርጭቆ ውሃ ጠጣ" }
+  ],
+  "quotes": [
+    { "author": "Socrates", "country": "Greece",
+      "text": "The unexamined life is not worth living.",
+      "am": "ያልተመረመረ ሕይወት ሊኖሩት አይገባም።", "topics": ["life","wisdom"] }
+  ]
+}</pre>
+          </details>
+        </div>
+        <div class="card" id="imp-preview" style="display:none">
+          <h2 class="section-title">ቅድመ እይታና ማረጋገጫ</h2>
+          <div class="imp-summary" id="imp-summary"></div>
+          <p class="care-note imp-meta"><span id="imp-files"></span> <span id="imp-split"></span></p>
+          <div class="imp-bar-row">
+            <div class="left">
+              <button class="btn btn-ghost btn-sm" type="button" onclick="impSelectAll(true)">ሁሉንም ምረጥ</button>
+              <button class="btn btn-ghost btn-sm" type="button" onclick="impSelectAll(false)">ምርጫ አጥፋ</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="imp-bad-dl" onclick="impBadDl()">❌ ውድቅ የሆኑትን አውርድ</button>
+              <button class="btn btn-ghost btn-sm" type="button" onclick="impReset()">🗑 አጽዳ</button>
+            </div>
+            <button class="btn" type="button" id="imp-go" onclick="impGo()" disabled>✅ የተመረጡትን አስገባ (0)</button>
+          </div>
+          <div class="imp-prog" id="imp-prog"><div class="track"><div class="fill" id="imp-bar"></div></div><small id="imp-prog-t"></small></div>
+          <div id="imp-result"></div>
+          <div class="tbl-wrap"><table class="tbl imp-tbl"><thead><tr><th></th><th>ምድብ</th><th>ይዘት</th><th>ስሜት / ርዕስ</th><th>ሁኔታ</th></tr></thead><tbody id="imp-body"></tbody></table></div>
+          <div class="imp-actions" style="justify-content:center"><button class="btn btn-ghost btn-sm" type="button" id="imp-more" onclick="impMore()" style="display:none"></button></div>
+        </div>
+      </div>
+      <div id="section-feedback" class="page-section">
+        <div class="card"><h2 class="section-title">የተላኩ ሐሳቦች <small id="fbk-count" class="muted"></small></h2><div id="fbk-list"></div></div>
+      </div>
+      <div id="section-activity" class="page-section">
+        <div class="card"><h2 class="section-title">የቅርብ እንቅስቃሴ</h2><div class="tbl-wrap"><table class="tbl"><thead><tr><th>ሰዓት</th><th>ዓይነት</th><th>ዋጋ</th><th>ተጠቃሚ</th></tr></thead><tbody id="e-body"></tbody></table></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast-box" aria-live="polite"></div><div id="modal-bg" role="dialog" aria-modal="true"><div class="modal"><h3 id="modal-title"></h3><p id="modal-msg"></p><div class="modal-actions" id="modal-actions"></div></div></div>
+<script>
+/* ===== shared helpers (inlined in every page) ===== */
+let NS = '';
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const K = {score:'mindspace_v6_score',groups:'mindspace_v6_groups',done:'mindspace_v6_done',revealed:'mindspace_v6_revealed',
+  pos:'mindspace_v6_pos',streak:'mindspace_v6_streak',fav:'mindspace_v6_fav',notes:'mindspace_v6_notes',draft:'mindspace_v6_draft',theme:'mindspace_v6_theme'};
+const nk = k => (k === K.theme || !NS) ? k : NS + ':' + k;
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem(nk(k)); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(nk(k), JSON.stringify(v)); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(nk(k)); }catch(e){} }
+};
+
+function toast(msg, type = '', ms = 2800){
+  const box = $('toast-box'); if(!box) return;
+  const t = document.createElement('div'); t.className = 'toast ' + type; t.textContent = msg; t.setAttribute('role', 'status');
+  box.appendChild(t); setTimeout(() => t.remove(), ms);
+}
+function showModal({title, msg, confirmText = 'እሺ', cancelText = null, danger = false}){
+  return new Promise(res => {
+    $('modal-title').textContent = title; $('modal-msg').textContent = msg;
+    const box = $('modal-actions'); box.innerHTML = '';
+    const close = v => { $('modal-bg').classList.remove('show'); res(v); };
+    if(cancelText){ const c = document.createElement('button'); c.className = 'btn btn-secondary btn-sm'; c.textContent = cancelText; c.onclick = () => close(false); box.appendChild(c); }
+    const ok = document.createElement('button'); ok.className = 'btn btn-sm' + (danger ? ' btn-danger' : ''); ok.textContent = confirmText; ok.onclick = () => close(true); box.appendChild(ok);
+    $('modal-bg').classList.add('show'); ok.focus();
+  });
+}
+if($('modal-bg')) $('modal-bg').addEventListener('click', e => { if(e.target.id === 'modal-bg' && $('modal-actions').firstChild) $('modal-actions').firstChild.click(); });
+
+function applyTheme(t){
+  if(t === 'dark') document.documentElement.setAttribute('data-theme', 'dark'); else document.documentElement.removeAttribute('data-theme');
+  document.querySelectorAll('.theme-btn').forEach(b => { b.textContent = t === 'dark' ? '☀️' : '🌙'; b.setAttribute('aria-label', t === 'dark' ? 'ብሩህ ገጽታ' : 'ጨለማ ገጽታ'); });
+}
+function toggleTheme(){
+  const dark = document.documentElement.getAttribute('data-theme') !== 'dark';
+  applyTheme(dark ? 'dark' : 'light'); store.set(K.theme, dark ? 'dark' : 'light');
+}
+function initTheme(){
+  applyTheme(store.get(K.theme, window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+}
+const fmtDate = ms => { if(!ms) return '—'; try{ return new Date(ms).toLocaleString('am-ET', {dateStyle:'short', timeStyle:'short'}); }catch(e){ return new Date(ms).toLocaleString(); } };
+
+/* remembered account on this device (so the login page and navbar can welcome the visitor back) */
+const REMEMBER_KEY = 'mindspace_v6_last';
+function rememberUser(o){ try{ localStorage.setItem(REMEMBER_KEY, JSON.stringify({email:o.email||'', name:o.name||'', t:Date.now()})); }catch(e){} }
+function getRemembered(){ try{ return JSON.parse(localStorage.getItem(REMEMBER_KEY) || 'null'); }catch(e){ return null; } }
+function forgetRemembered(){ try{ localStorage.removeItem(REMEMBER_KEY); }catch(e){} }
+
+</script>
+<script>
+/* ===== session + role guard ===== */
+const track = (t, v) => { try{ if(window.FB && FB.ok) FB.log(t, v); }catch(e){} };
+const withTimeout = (p, ms) => Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), ms))]);
+const Session = {
+  state: { user: null, role: null, profile: null, error: null },
+  listeners: [], started: false,
+  on(fn){ this.listeners.push(fn); if(this.started) fn(this.state); }
+};
+Session.ready = new Promise(res => { Session._resolve = res; });
+function publishSession(st){
+  if(st.user){ try{ rememberUser({email: st.user.email, name: displayName(st)}); }catch(e){} }
+  Session.state = st; Session.started = true; Session._resolve(st);
+  Session.listeners.forEach(fn => { try{ fn(st); }catch(e){ console.error(e); } });
+}
+async function initSession(){
+  if(!window.FB){ publishSession({ user: null, role: null, profile: null, error: new Error('no-firebase') }); return; }
+  await FB.ready;
+  if(!FB.ok){ publishSession({ user: null, role: null, profile: null, error: FB.err || new Error('firebase-failed') }); return; }
+  FB.onAuth(async u => {
+    let role = null, profile = null, dbError = null, profileError = null;
+    if(u){
+      try{ await withTimeout(FB.touchUser(u), 20000); }catch(e){ dbError = e.code || e.message || 'error'; console.warn('touchUser', e); }
+      try{ profile = await withTimeout(FB.getProfile(u.uid), 20000); }catch(e){ profileError = e.code || e.message || 'error'; console.warn('getProfile', e); }
+      role = (profile && profile.role) || 'user';
+    }
+    publishSession({ user: u, role, profile, error: null, dbError, profileError });
+  });
+}
+/* module scripts (Firebase) run just before DOMContentLoaded, so start then */
+document.addEventListener('DOMContentLoaded', initSession);
+
+function showFatal(msg){
+  const d = document.createElement('div'); d.className = 'boot';
+  d.innerHTML = '<div class="boot-box"><b>ገጹን መክፈት አልተቻለም</b><p>' + esc(msg) + '</p><a class="btn" href="index.html">ወደ መነሻ ገጽ</a></div>';
+  document.body.appendChild(d);
+}
+/* role: 'user' (any signed-in member) or 'admin'. Resolves to the session state, or false after redirecting. */
+async function requireRole(role){
+  const s = await Session.ready;
+  if(s.error){ showFatal('ከ Firebase ጋር መገናኘት አልተቻለም። ኢንተርኔትህን አረጋግጥና ገጹን አድስ። ' + ((s.error && (s.error.code || s.error.message)) || '')); return false; }
+  if(!s.user){ location.replace('login.html?next=' + encodeURIComponent((location.pathname.split('/').pop() || 'app.html') + location.hash)); return false; }
+  if(role === 'admin' && s.role !== 'admin'){ showAdminDiag(s); return false; }
+  return s;
+}
+const displayName = s => (s.profile && s.profile.name) || (s.user && (s.user.displayName || (s.user.email || '').split('@')[0])) || 'ተጠቃሚ';
+
+function showAdminDiag(s){
+  const d = document.createElement('div'); d.className = 'boot';
+  const found = s.profile ? 'አለ (role = "' + esc(String(s.profile.role)) + '")' : 'የለም';
+  d.innerHTML = '<div class="boot-box" style="text-align:left;max-width:560px"><b>ወደ አስተዳዳሪ ገጽ መግባት አልተቻለም</b>' +
+    '<p>ይህ መለያ አስተዳዳሪ ሆኖ አልታወቀም። ምክንያቱን ከታች ተመልከት፦</p>' +
+    '<p>📧 ኢሜይል፦ <code>' + esc(s.user.email || '') + '</code><br>' +
+    '🆔 የዚህ መለያ UID፦ <code style="user-select:all;word-break:break-all">' + esc(s.user.uid) + '</code><br>' +
+    '📄 users/UID ሰነድ፦ ' + found + '<br>' +
+    '👤 የተነበበ role፦ <code>' + esc(String(s.role)) + '</code>' +
+    (s.profileError ? '<br>⚠️ የንባብ ስህተት፦ <code>' + esc(String(s.profileError)) + '</code> (Rules አልታተሙም ወይም Firestore Database አልተፈጠረም)' : '') +
+    (s.dbError ? '<br>⚠️ የጽሕፈት ስህተት፦ <code>' + esc(String(s.dbError)) + '</code>' : '') + '</p>' +
+    '<p>መፍትሄ፦ Firebase Console → Firestore → users ውስጥ <b>Document ID</b> ከላይ ካለው UID ጋር በትክክል አንድ መሆኑንና <code>role</code> = <code>admin</code> (ትናንሽ ፊደላት፣ string) መሆኑን አረጋግጥ። ከዚያ ውጣና እንደገና ግባ።</p>' +
+    '<a class="btn" href="app.html">ወደ መተግበሪያው</a></div>';
+  document.body.appendChild(d);
+}
+
+</script>
+<script>
+/* ===== world wisdom (Firestore: collection "worldQuotes") ===== */
+const WORLD_SEED = [
+ {id:"socrates-1",author:"Socrates",country:"Greece",text:"The unexamined life is not worth living.",am:"ያልተመረመረ ሕይወት ሊኖሩት አይገባም።",topics:["life","wisdom"]},
+ {id:"aristotle-1",author:"Aristotle",country:"Greece",text:"Happiness depends upon ourselves.",am:"ደስታ በራሳችን ላይ የተመሠረተ ነው።",topics:["happiness","life"]},
+ {id:"marcus-1",author:"Marcus Aurelius",country:"Rome",text:"Waste no more time arguing about what a good man should be. Be one.",am:"ጥሩ ሰው ምን መሆን እንዳለበት በመከራከር ጊዜህን አታባክን፤ ራስህ ጥሩ ሰው ሁን።",topics:["wisdom","life"]},
+ {id:"seneca-1",author:"Seneca",country:"Rome",text:"It is not that we have a short time to live, but that we waste a lot of it.",am:"የምንኖርበት ጊዜ አጭር ሆኖ አይደለም፤ ብዙውን የምናባክነው እኛ ነን።",topics:["time","life"]},
+ {id:"seneca-2",author:"Seneca",country:"Rome",text:"We suffer more often in imagination than in reality.",am:"ከእውነታው ይልቅ በአእምሮ ሥዕላችን የምንሰቃየው ይበዛል።",topics:["stress","fear","wisdom"]},
+ {id:"laotzu-1",author:"Lao Tzu",country:"China",text:"A journey of a thousand miles begins with a single step.",am:"የሺህ ማይል ጉዞ በአንድ እርምጃ ይጀምራል።",topics:["courage","life","hope"]},
+ {id:"confucius-1",author:"Confucius",country:"China",text:"It does not matter how slowly you go as long as you do not stop.",am:"እስካላቆምክ ድረስ ቀስ ብለህ መሄድህ ችግር የለውም።",topics:["hope","courage"],attributed:true},
+ {id:"epictetus-1",author:"Epictetus",country:"Greece",text:"It's not what happens to you, but how you react to it that matters.",am:"ዋናው የሚደርስብህ ነገር ሳይሆን የምትሰጠው ምላሽ ነው።",topics:["stress","wisdom"],attributed:true},
+ {id:"plato-1",author:"Plato",country:"Greece",text:"The beginning is the most important part of the work.",am:"የሥራ ሁሉ ዋናው ክፍል መጀመሪያው ነው።",topics:["courage","wisdom"]},
+ {id:"kierkegaard-1",author:"Søren Kierkegaard",country:"Denmark",text:"Life can only be understood backwards; but it must be lived forwards.",am:"ሕይወት የሚገባው ወደ ኋላ ሲታይ ነው፤ መኖር ግን ወደ ፊት ነው።",topics:["life","time"]},
+ {id:"sartre-1",author:"Jean-Paul Sartre",country:"France",text:"Man is condemned to be free.",am:"ሰው ነፃ እንዲሆን ተፈርዶበታል።",topics:["freedom","life"]},
+ {id:"nietzsche-1",author:"Friedrich Nietzsche",country:"Germany",text:"He who has a why to live can bear almost any how.",am:"ለመኖር ምክንያት ያለው ሰው ማንኛውንም መከራ መሸከም ይችላል።",topics:["hope","stress","life"]},
+ {id:"frankl-1",author:"Viktor Frankl",country:"Austria",text:"Everything can be taken from a man but one thing: the last of the human freedoms — to choose one's attitude in any given set of circumstances.",am:"ከሰው ሁሉም ነገር ሊወሰድ ይችላል፤ በማንኛውም ሁኔታ አመለካከቱን የመምረጥ ነፃነቱ ግን አይወሰድም።",topics:["hope","stress","freedom"]},
+ {id:"shakespeare-1",author:"William Shakespeare",country:"England",text:"All the world's a stage, and all the men and women merely players.",am:"ዓለም ሁሉ መድረክ ነው፤ ወንዶችና ሴቶችም ሁሉ ተዋንያን ናቸው።",topics:["life"]},
+ {id:"wilde-1",author:"Oscar Wilde",country:"Ireland",text:"To live is the rarest thing in the world. Most people exist, that is all.",am:"መኖር በዓለም ላይ እጅግ ብርቅ ነው፤ አብዛኛው ሰው ዝም ብሎ አለ እንጂ አይኖርም።",topics:["life"]},
+ {id:"emerson-1",author:"Ralph Waldo Emerson",country:"USA",text:"Nothing great was ever achieved without enthusiasm.",am:"ያለ ጉጉት የተገኘ ታላቅ ነገር የለም።",topics:["success","courage"]},
+ {id:"thoreau-1",author:"Henry David Thoreau",country:"USA",text:"Go confidently in the direction of your dreams. Live the life you have imagined.",am:"በልበ ሙሉነት ወደ ሕልምህ ሂድ፤ ያሰብከውን ሕይወት ኑር።",topics:["hope","life"]},
+ {id:"twain-1",author:"Mark Twain",country:"USA",text:"Courage is resistance to fear, mastery of fear — not absence of fear.",am:"ድፍረት ፍርሃት አለመኖር ሳይሆን ፍርሃትን መቋቋምና ማሸነፍ ነው።",topics:["courage","fear"]},
+ {id:"eleanor-1",author:"Eleanor Roosevelt",country:"USA",text:"You must do the thing you think you cannot do.",am:"ማድረግ አልችልም ብለህ የምታስበውን ነገር ማድረግ አለብህ።",topics:["courage","fear"]},
+ {id:"jobs-1",author:"Steve Jobs",country:"USA",text:"Your time is limited, so don't waste it living someone else's life.",am:"ጊዜህ ውስን ነው፤ የሌላ ሰው ሕይወት በመኖር አታባክነው።",topics:["time","life"]},
+ {id:"einstein-1",author:"Albert Einstein",country:"Germany",text:"Life is like riding a bicycle. To keep your balance, you must keep moving.",am:"ሕይወት ብስክሌት መንዳት ትመስላለች፤ ሚዛንህን ለመጠበቅ መንቀሳቀስ አለብህ።",topics:["life","hope"]},
+ {id:"einstein-2",author:"Albert Einstein",country:"Germany",text:"Imagination is more important than knowledge.",am:"ምናብ ከእውቀት ይበልጣል።",topics:["wisdom","success"]},
+ {id:"keller-1",author:"Helen Keller",country:"USA",text:"Life is either a daring adventure or nothing at all.",am:"ሕይወት ወይ ደፋር ጀብዱ ናት፣ ወይም ምንም አይደለችም።",topics:["life","courage"]},
+ {id:"mlk-1",author:"Martin Luther King Jr.",country:"USA",text:"Darkness cannot drive out darkness; only light can do that.",am:"ጨለማ ጨለማን ሊያባርር አይችልም፤ ብርሃን ብቻ ነው ሊያባርረው የሚችለው።",topics:["hope","love","sadness"]},
+ {id:"angelou-1",author:"Maya Angelou",country:"USA",text:"If you don't like something, change it. If you can't change it, change your attitude.",am:"የማትወደውን ነገር ቀይረው፤ መለወጥ ካልቻልክ አመለካከትህን ቀይር።",topics:["stress","happiness"]},
+ {id:"maathai-1",author:"Wangari Maathai",country:"Kenya",text:"It's the little things citizens do. That's what will make the difference. My little thing is planting trees.",am:"ልዩነት የሚያመጡት ዜጎች የሚያደርጓቸው ትናንሽ ነገሮች ናቸው፤ የእኔ ትንሽ ነገር ዛፍ መትከል ነው።",topics:["hope","success"]},
+ {id:"mandela-1",author:"Nelson Mandela",country:"South Africa",text:"It always seems impossible until it's done.",am:"እስኪደረግ ድረስ ሁሌም የማይቻል ይመስላል።",topics:["courage","hope"],attributed:true},
+ {id:"frank-1",author:"Anne Frank",country:"Germany / Netherlands",text:"How wonderful it is that nobody need wait a single moment before starting to improve the world.",am:"ዓለምን ማሻሻል ለመጀመር አንድ ቅጽበት እንኳ መጠበቅ አለመኖሩ እንዴት ድንቅ ነው።",topics:["hope","love"]},
+ {id:"rumi-1",author:"Rumi",country:"Persia",text:"The wound is the place where the Light enters you.",am:"ቁስሉ ብርሃን ወደ አንተ የሚገባበት ቦታ ነው።",topics:["hope","sadness"],attributed:true},
+ {id:"tagore-1",author:"Rabindranath Tagore",country:"India",text:"You can't cross the sea merely by standing and staring at the water.",am:"ውሃውን እያዩ በመቆም ብቻ ባሕሩን መሻገር አይቻልም።",topics:["courage","success"],attributed:true},
+ {id:"dalai-1",author:"Dalai Lama",country:"Tibet",text:"Happiness is not something ready made. It comes from your own actions.",am:"ደስታ ተዘጋጅቶ የሚሰጥ ነገር አይደለም፤ ከራስህ ድርጊት ይመጣል።",topics:["happiness"],attributed:true},
+ {id:"buddha-1",author:"Buddha",country:"India",text:"The mind is everything. What you think you become.",am:"አእምሮ ሁሉም ነገር ነው፤ የምታስበው ትሆናለህ።",topics:["wisdom","stress"],attributed:true},
+ {id:"gandhi-1",author:"Mahatma Gandhi",country:"India",text:"The best way to find yourself is to lose yourself in the service of others.",am:"ራስህን ለማግኘት ምርጡ መንገድ ለሌሎች በማገልገል ራስህን መርሳት ነው።",topics:["love","happiness"],attributed:true},
+ {id:"teresa-1",author:"Mother Teresa",country:"Albania / India",text:"Peace begins with a smile.",am:"ሰላም በፈገግታ ይጀምራል።",topics:["happiness","love"],attributed:true},
+ {id:"eth-1",author:"የኢትዮጵያ ምሳሌ",country:"Ethiopia",text:"Slowly, slowly, the egg will walk on legs. (Ethiopian proverb)",am:"ቀስ በቀስ እንቁላል በእግሩ ይሄዳል።",topics:["hope","courage"]},
+ {id:"eth-2",author:"የኢትዮጵያ ምሳሌ",country:"Ethiopia",text:"When spider webs unite, they can tie up a lion. (Ethiopian proverb)",am:"ድር ቢያብር አንበሳ ያስር።",topics:["friendship","hope","success"]},
+ {id:"laotzu-w2",author:"Lao Tzu",country:"China",text:"A journey of a thousand miles begins with a single step.",am:"የሺህ ማይል ጉዞ በአንድ እርምጃ ይጀምራል።",topics:["courage", "hope", "success"]},
+ {id:"laotzu-w3",author:"Lao Tzu",country:"China",text:"Nature does not hurry, yet everything is accomplished.",am:"ተፈጥሮ አትቸኩልም፤ ሆኖም ሁሉም ነገር ይፈጸማል።",topics:["stress", "time"],attributed:true},
+ {id:"confucius-w2",author:"Confucius",country:"China",text:"It does not matter how slowly you go as long as you do not stop.",am:"ሳታቋርጥ እስከቀጠልክ ድረስ ምን ያህል በዝግታ እንደምትሄድ ምንም አይደለም።",topics:["success", "hope"],attributed:true},
+ {id:"rumi-w1",author:"Rumi",country:"Persia",text:"The wound is the place where the Light enters you.",am:"ቁስሉ ብርሃን ወደ አንተ የሚገባበት ቦታ ነው።",topics:["sadness", "hope"],attributed:true},
+ {id:"shakespeare-w1",author:"William Shakespeare",country:"England",text:"There is nothing either good or bad, but thinking makes it so.",am:"በራሱ መልካምም ክፉም የሆነ ነገር የለም፤ አስተሳሰብ ነው እንደዚያ የሚያደርገው።",topics:["stress", "wisdom"]},
+ {id:"keller-w1",author:"Helen Keller",country:"USA",text:"Although the world is full of suffering, it is full also of the overcoming of it.",am:"ዓለም በመከራ የተሞላች ብትሆንም መከራን በማሸነፍም የተሞላች ናት።",topics:["hope", "sadness", "courage"]},
+ {id:"annefrank-w1",author:"Anne Frank",country:"Netherlands",text:"How wonderful it is that nobody need wait a single moment before starting to improve the world.",am:"ዓለምን ማሻሻል ለመጀመር አንድ አፍታ እንኳ መጠበቅ አለመኖሩ እንዴት ድንቅ ነው!",topics:["hope", "life"]},
+ {id:"buddha-w1",author:"Buddha (Dhammapada)",country:"India",text:"Hatred does not cease by hatred, but only by love; this is the eternal rule.",am:"ጥላቻ በጥላቻ አይወገድም፤ በፍቅር ብቻ ይወገዳል፤ ይህ የዘላለም ሕግ ነው።",topics:["love", "wisdom"]},
+ {id:"mandela-w1",author:"Nelson Mandela",country:"South Africa",text:"It always seems impossible until it's done.",am:"እስኪደረግ ድረስ ሁሌም የማይቻል ይመስላል።",topics:["courage", "success"],attributed:true},
+ {id:"mandela-w2",author:"Nelson Mandela",country:"South Africa",text:"The greatest glory in living lies not in never falling, but in rising every time we fall.",am:"የሕይወት ታላቅ ክብር ፈጽሞ አለመውደቅ ሳይሆን በወደቅን ቁጥር መነሣት ነው።",topics:["courage", "hope"],attributed:true},
+ {id:"marcus-w2",author:"Marcus Aurelius",country:"Rome",text:"The happiness of your life depends upon the quality of your thoughts.",am:"የሕይወትህ ደስታ በአስተሳሰብህ ጥራት ላይ የተመሠረተ ነው።",topics:["happiness", "stress"],attributed:true},
+ {id:"epictetus-w1",author:"Epictetus",country:"Greece",text:"It's not what happens to you, but how you react to it that matters.",am:"ዋናው ነገር የሚደርስብህ ሳይሆን የምትሰጠው ምላሽ ነው።",topics:["stress", "wisdom"],attributed:true},
+ {id:"emerson-w1",author:"Ralph Waldo Emerson",country:"USA",text:"What lies behind us and what lies before us are tiny matters compared to what lies within us.",am:"ከኋላችንና ከፊታችን ያለው ነገር በውስጣችን ካለው ጋር ሲነጻጸር ትንሽ ነው።",topics:["courage", "life"],attributed:true},
+ {id:"aristotle-w2",author:"Aristotle",country:"Greece",text:"We are what we repeatedly do. Excellence, then, is not an act, but a habit.",am:"እኛ የምንደጋግመው ነገር ውጤት ነን፤ ብቃት አንድ ተግባር ሳይሆን ልማድ ነው።",topics:["success", "wisdom"],attributed:true},
+ {id:"twain-w1",author:"Mark Twain",country:"USA",text:"The two most important days in your life are the day you are born and the day you find out why.",am:"በሕይወትህ በጣም አስፈላጊዎቹ ሁለት ቀናት የተወለድክበት ቀንና ለምን እንደተወለድክ ያወቅህበት ቀን ናቸው።",topics:["life"],attributed:true},
+ {id:"einstein-w1",author:"Albert Einstein",country:"Germany",text:"In the middle of difficulty lies opportunity.",am:"በችግር መካከል ዕድል አለ።",topics:["hope", "success"],attributed:true},
+ {id:"churchill-w1",author:"Winston Churchill",country:"England",text:"If you're going through hell, keep going.",am:"በሲኦል እያለፍክ ከሆነ መሄድህን አታቋርጥ።",topics:["courage", "stress"],attributed:true},
+ {id:"gandhi-w1",author:"Mahatma Gandhi",country:"India",text:"Be the change that you wish to see in the world.",am:"በዓለም ላይ ማየት የምትፈልገው ለውጥ ራስህ ሁን።",topics:["wisdom", "freedom"],attributed:true},
+ {id:"wilde-w1",author:"Oscar Wilde",country:"Ireland",text:"Be yourself; everyone else is already taken.",am:"ራስህ ሁን፤ ሌላው ሁሉ ቀድሞ ተይዟል።",topics:["happiness", "freedom"],attributed:true},
+ {id:"hugo-w1",author:"Victor Hugo",country:"France",text:"Even the darkest night will end and the sun will rise.",am:"እጅግ የጨለመ ሌሊትም ያልቃል፤ ፀሐይም ትወጣለች።",topics:["hope", "sadness", "fear"],attributed:true},
+ {id:"gibran-w1",author:"Kahlil Gibran",country:"Lebanon",text:"Your pain is the breaking of the shell that encloses your understanding.",am:"ሕመምህ ማስተዋልህን የከበበው ቅርፊት መሰበር ነው።",topics:["sadness", "wisdom"]},
+ {id:"tagore-w1",author:"Rabindranath Tagore",country:"India",text:"You can't cross the sea merely by standing and staring at the water.",am:"ውሃውን ቆሞ በመመልከት ብቻ ባሕሩን ማቋረጥ አይቻልም።",topics:["courage", "success"],attributed:true},
+ {id:"camus-w1",author:"Albert Camus",country:"France",text:"In the midst of winter, I found there was, within me, an invincible summer.",am:"በክረምቱ መካከል በውስጤ የማይሸነፍ በጋ እንዳለ አገኘሁ።",topics:["hope", "courage"]},
+ {id:"tolstoy-w1",author:"Leo Tolstoy",country:"Russia",text:"The two most powerful warriors are patience and time.",am:"ሁለቱ እጅግ ኃያል ተዋጊዎች ትዕግሥትና ጊዜ ናቸው።",topics:["time", "stress"]},
+ {id:"dostoevsky-w1",author:"Fyodor Dostoevsky",country:"Russia",text:"The mystery of human existence lies not in just staying alive, but in finding something to live for.",am:"የሰው ሕልውና ምስጢር በሕይወት መቆየት ብቻ ሳይሆን የሚኖሩለትን ነገር ማግኘት ነው።",topics:["life", "hope"]},
+ {id:"chinese-w1",author:"Chinese proverb",country:"China",text:"The best time to plant a tree was 20 years ago. The second best time is now.",am:"ዛፍ ለመትከል ምርጡ ጊዜ ከ20 ዓመት በፊት ነበር፤ ሁለተኛው ምርጥ ጊዜ አሁን ነው።",topics:["time", "hope", "success"]},
+ {id:"african-w1",author:"African proverb",country:"Africa",text:"If you want to go fast, go alone. If you want to go far, go together.",am:"ፈጥነህ መሄድ ከፈለግህ ብቻህን ሂድ፤ ሩቅ መሄድ ከፈለግህ አብራችሁ ሂዱ።",topics:["friendship", "success"]},
+ {id:"ethio-w1",author:"የኢትዮጵያ ምሳሌ",country:"Ethiopia",text:"When spider webs unite, they can tie up a lion.",am:"ድር ቢያብር አንበሳ ያስር።",topics:["friendship", "hope", "success"]},
+ {id:"dickinson-w1",author:"Emily Dickinson",country:"USA",text:"Hope is the thing with feathers that perches in the soul.",am:"ተስፋ በነፍስ ላይ የምታርፍ ላባ ያላት ነገር ናት።",topics:["hope"]},
+ {id:"whitman-w1",author:"Walt Whitman",country:"USA",text:"Keep your face always toward the sunshine—and shadows will fall behind you.",am:"ፊትህን ሁሌም ወደ ፀሐይ አዙር፤ ጥላዎች ከኋላህ ይወድቃሉ።",topics:["happiness", "hope"],attributed:true}
+];
+const TOPICS = [
+ ["life","ሕይወት"],["happiness","ደስታ"],["hope","ተስፋ"],["courage","ድፍረት"],["stress","ጭንቀት"],["sadness","ሐዘን"],["fear","ፍርሃት"],
+ ["time","ጊዜ"],["love","ፍቅር"],["wisdom","ጥበብ"],["success","ስኬት"],["friendship","ጓደኝነት"],["freedom","ነፃነት"]
+];
+const TOPIC_ALIASES = {"ሕይወት":"life","ህይወት":"life","ደስታ":"happiness","ተስፋ":"hope","ድፍረት":"courage","ጭንቀት":"stress","ሐዘን":"sadness","ሀዘን":"sadness","ሃዘን":"sadness","መደበር":"sadness","ፍርሃት":"fear","ጊዜ":"time","ፍቅር":"love","ጥበብ":"wisdom","ስኬት":"success","ጓደኝነት":"friendship","ወዳጅነት":"friendship","ነፃነት":"freedom","ነጻነት":"freedom","ድል":"success"};
+
+</script>
+<script>
+/* ===== moods: advice + busy tasks ===== */
+const MOODS = {
+  stress:{em:'😰',label:'ተጨንቄያለሁ',msg:'ጭንቀት ሲኖር አእምሮ ሁሉንም ነገር በአንድ ጊዜ ለመፍታት ይሞክራል። አሁን አንድ ትንሽ እርምጃ ብቻ ምረጥ።',topics:['stress','fear'],tools:[['🫁 ትንፋሽ','tool-breath'],['🖐 5-4-3-2-1','tool-ground'],['🎧 ድምፅ','tool-sound']]},
+  sad:{em:'😔',label:'ደብሮኛል',msg:'ሐዘንህ ትክክለኛ ስሜት ነው፤ መቸኮል አያስፈልግም። ራስህን በቀስታ ተንከባከብ።',topics:['hope','sadness'],tools:[['🎧 ድምፅ','tool-sound'],['🙏 ምስጋና','tool-grat'],['😂 ሳቅ','tool-laugh']]},
+  angry:{em:'😤',label:'ተናድጃለሁ',msg:'ቁጣ ሲኖር ከመወሰን በፊት ሰውነትን ማዘግየት ይረዳል። መጀመሪያ ሰውነትህን አረጋጋ።',topics:['wisdom','stress'],tools:[['🫁 ትንፋሽ','tool-breath'],['🫧 አረፋ','tool-bubbles'],['🎧 ድምፅ','tool-sound']]},
+  bored:{em:'🥱',label:'ሰልችቶኛል',msg:'መሰልቸት አእምሮ ለአዲስ ነገር ዝግጁ መሆኑን ያሳያል። ትንሽ ነገር ጀምር።',topics:['life','courage'],tools:[['🫧 አረፋ','tool-bubbles'],['😂 ሳቅ','tool-laugh'],['🌍 የዓለም ጥበብ','__world']]},
+  lonely:{em:'🫂',label:'ብቸኝነት ይሰማኛል',msg:'ብቸኝነት ተፈጥሯዊ ስሜት ነው፤ አንድ ትንሽ ግንኙነት ብዙ ይቀይራል።',topics:['love','friendship','hope'],tools:[['🙏 ምስጋና','tool-grat'],['🌍 የዓለም ጥበብ','__world'],['🎧 ድምፅ','tool-sound']]},
+  tired:{em:'😴',label:'ደክሞኛል',msg:'እረፍት የሥራ አካል ነው። ዛሬ ባነሰ ኃይል ምን ማድረግ እንደምትችል ብቻ አስብ።',topics:['hope','time'],tools:[['🎧 ድምፅ','tool-sound'],['🫁 ትንፋሽ','tool-breath']]},
+  fear:{em:'😨',label:'ፍርሃት ይሰማኛል',msg:'ፍርሃት ለአደጋ የሚያዘጋጅ ምልክት ነው፤ ግን ሁልጊዜ እውነት አይናገርም። ቀስ ብለህ እውነታውን ተመልከት።',topics:['courage','fear'],tools:[['🫁 ትንፋሽ','tool-breath'],['🖐 5-4-3-2-1','tool-ground'],['🌍 የዓለም ጥበብ','__world']]}
+};
+const ADVICE_SEED = {
+  stress:{tips:['ትልቁን ችግር ወደ ትናንሽ ክፍሎች ከፋፍለው፤ ዛሬ የምትችለውን አንድ ብቻ ምረጥ።','የምትጨነቅበትን ነገር በወረቀት ላይ ጻፍ። ከአእምሮ ወደ ወረቀት ሲወጣ ክብደቱ ይቀንሳል።','ልትቆጣጠረው የምትችለውንና የማትችለውን ለይ፤ ኃይልህን በመጀመሪያው ላይ ብቻ አውል።','ለ10 ደቂቃ መራመድ ብዙ ጊዜ አእምሮን ያረጋጋል።','ውሃ ጠጣ፣ ፊትህን እጠብ፣ ትከሻህን አላላ — ሰውነት ሲረጋጋ አእምሮ ይከተላል።'],
+    tasks:['ሦስት ጥልቅ ትንፋሽ ውሰድ','የሚያስጨንቀውን ነገር በአንድ ዓረፍተ ነገር ጻፍ','ለዛሬ አንድ ትንሽ ሥራ ምረጥና 10 ደቂቃ ብቻ ሥራ','ጠረጴዛህን ወይም ክፍልህን ለ5 ደቂቃ አስተካክል','ወጥተህ 10 ደቂቃ ተራመድ']},
+  sad:{tips:['ሐዘን ስሜት እንጂ ስህተት አይደለም፤ ራስህን አትውቀስ።','ከምትወደው ሰው ጋር ለአንድ ደቂቃ እንኳ ደውል ወይም መልእክት ላክ።','በፀሐይ ብርሃን ውስጥ ለ10 ደቂቃ ቁም ወይም ተቀመጥ።','ዛሬ ያደረግካትን አንዲት ትንሽ ጥሩ ነገር አስብ።','ብቻህን መሸከም የለብህም፤ ጉዳዩ ከባድ ከሆነ ለምታምነው ሰው ተናገር።'],
+    tasks:['ሞቅ ያለ መጠጥ (ሻይ ወይም ቡና) አዘጋጅ','የምትወደውን አንድ ዘፈን ስማ','ሦስት የምታመሰግንባቸውን ነገሮች ጻፍ','ፊትህን ታጠብና ንጹህ ልብስ ልበስ','ለአንድ ሰው "እንዴት ነህ?" ብለህ ላክ']},
+  angry:{tips:['ከመናገርህ ወይም ከመጻፍህ በፊት እስከ 10 ቁጠር፤ ከፈጣን ምላሽ ቆይታ ይሻላል።','ቁጣ ብዙ ጊዜ ሌላ ስሜት (ጉዳት፣ ፍርሃት) ይደብቃል፤ ከስር ምን እንዳለ ራስህን ጠይቅ።','ሰውነትን አንቀሳቅስ — ፈጣን መራመድ ወይም መለጠጥ የቁጣን ኃይል ያወጣል።','የተናደድክበትን ደብዳቤ ጻፍ፤ ግን አትላከው።','ውይይቱ ከተረጋጋህ በኋላ ሲሆን ይሻላል፤ ዛሬውኑ መፍታት የግድ አይደለም።'],
+    tasks:['ቀስ ብለህ 5 ዑደት የትንፋሽ ልምምድ አድርግ','ቀዝቃዛ ውሃ ጠጣ ወይም ፊትህን ታጠብ','እጅህንና ትከሻህን አጥብቀህ ለ5 ሰከንድ ያዝና ልቀቅ','የአረፋ ፍነዳ ጨዋታ ተጫወት','ቁጣህን በወረቀት ላይ ጽፈህ ቅደደው']},
+  bored:{tips:['መሰልቸት አእምሮ አዲስ ነገር እንደሚፈልግ ምልክት ነው።','ለራስህ የ15 ደቂቃ ፈተና ስጥ — አንድ አዲስ ነገር ተማር።','ስልክህን ትተህ እጆችህን የሚያሠራ ነገር (መሳል፣ ማብሰል) ሞክር።','ትንሽ ግብ አውጣ፣ ለምሳሌ "ዛሬ 5 አዳዲስ ቃላት"።','ለድሮ ወዳጅ መልእክት ላክ።'],
+    tasks:['የእንቆቅልሽ ክፍሉን አንድ ግሩፕ ተጫወት','ከዓለም ጥበብ አንድ ጥቅስ አንብብ','ለነገ ሦስት ትናንሽ ሥራዎች ዘርዝር','ክፍልህ ውስጥ አንድ ነገር ቦታ ቀይር','አንድ አዲስ ነገር ተማር (ቃል፣ እውነታ)']},
+  lonely:{tips:['ብቸኝነት ግንኙነት የመፈለግ ስሜት ነው፤ ተፈጥሯዊ ነው።','አንድ ትንሽ ግንኙነት ጀምር — ሰላምታ ወይም አጭር መልእክት።','ቤተ እምነት፣ ክበብ ወይም በጎ ፈቃድ መቀላቀል ዘላቂ ግንኙነት ይፈጥራል።','ራስህን እንደ ጓደኛ አስተናግድ፤ የሚያስደስትህን ነገር አድርግ።','ለሌላ ሰው ደግነት ማድረግ ብቸኝነትን ሊያቀልል ይችላል።'],
+    tasks:['ለአንድ ሰው የሚያመሰግን መልእክት ላክ','ለረጅም ጊዜ ያልሰማኸውን ሰው "እንዴት ነህ?" በለው','ለአንድ ሰው ትንሽ ደግነት አድርግ','የምትወደውን ዘፈን ከፍተህ አብረህ ዘምር']},
+  tired:{tips:['ድካም ሲበዛ እረፍት ድክመት አይደለም፤ የሥራው አካል ነው።','አጭር የ10-20 ደቂቃ እረፍት ብዙ ጊዜ ይረዳል።','ውሃ ጠጣ፤ ድካም አንዳንዴ ከውሃ እጥረት ይመጣል።','ዛሬ አንድ ነገር ብቻ ቅድሚያ ስጥ፣ ቀሪውን ተወው።','ከመተኛት በፊት ስልክን ማራቅ እንቅልፍን ይረዳል።'],
+    tasks:['አንድ ብርጭቆ ውሃ ጠጣ','ዓይንህን ለ2 ደቂቃ ዝጋ','ትከሻህንና አንገትህን ዘርጋ','የሚያረጋጋ ድምፅ ከፍተህ ለ10 ደቂቃ አርፍ']},
+  fear:{tips:['ፍርሃት ብዙ ጊዜ ከማታውቀው ነገር ይመጣል፤ የምታውቀውን በወረቀት ጻፍ።','ከሚያስፈራህ ነገር ትንሹን እርምጃ ብቻ ወስደህ ተመልከት።','"ምን ቢሆን?" ሲል ሃሳብህ "ቢሳካስ?" ብለህ ተቃራኒውንም አስብ።','ድፍረት ፍርሃት አለመኖር ሳይሆን ከፍርሃት ጋር መራመድ ነው።','የምታምነውን ሰው ምክር ጠይቅ።'],
+    tasks:['የሚያስፈራህን ነገር በአንድ ዓረፍተ ነገር ጻፍ','ለዚያ ነገር የሚሆን ትንሹን እርምጃ ጻፍ','3 ዑደት የትንፋሽ ልምምድ አድርግ','ስለ ድፍረት አንድ ጥቅስ ከዓለም ጥበብ አንብብ']}
+};
+
+/* ተጨማሪ ምክሮችና ሥራዎች — ለልዩነት (ሲመረጥ በየጊዜው የተለያዩ ይታያሉ) */
+const ADVICE_EXTRA = {
+  stress:{tips:['ዛሬ ያልተጠናቀቀ ሥራ ሁሉ ነገ እንደሚጠብቅ አስታውስ፤ ዕረፍትም ሥራ ነው።','"አይሆንም" ማለት መማር የጭንቀትን ግማሽ ያስወግዳል።'],tasks:['ለ5 ደቂቃ ዓይንህን ጨፍነህ ድምፆችን ብቻ አዳምጥ','ዛሬ ማድረግ የሌለብህን አንድ ነገር ከዝርዝርህ ሰርዝ','እግርህን ታጥበህ ወይም ሞቅ ባለ ውሃ እጅህን አርጥብ']},
+  sad:{tips:['ዛሬ ትንሽ ብቻ ማድረግ ከቻልክ እሱ ራሱ በቂ ነው።','ሐዘን ማዕበል ነው — ይመጣል፣ ከፍ ይላል፣ ይወርዳልም።'],tasks:['መስኮት ከፍተህ ንጹህ አየር ሦስት ጊዜ ተንፍስ','የድሮ ደስ የሚል ፎቶ ተመልከት','አንድ ጥቅስ ከዓለም ጥበብ ክፍል አንብብና ወድ ብለህ ምረጥ']},
+  angry:{tips:['ቁጣህ ትክክለኛ ምክንያት ሊኖረው ይችላል፤ ምላሽህ ግን ምርጫህ ነው።','ከተናደድክ በኋላ ውሃ መጠጣትና መቀመጥ ምላሽን ያዘገያል።'],tasks:['ከተቀመጥክበት ተነስተህ ክፍሉን አንድ ዙር ዞር','ሁለት እጆችህን ለ30 ሰከንድ አራግፍ','የሚያረጋጋ ድምፅ (ዝናብ ወይም ወንዝ) ለ3 ደቂቃ ስማ']},
+  bored:{tips:['መሰልቸት የፈጠራ በር ነው፤ ስልክህን ትንሽ ዘግተህ ምን እንደሚመጣ ተመልከት።','ትንሽ ውድድር ለራስህ አዘጋጅ — ለምሳሌ ክፍልህን በ10 ደቂቃ ማስተካከል።'],tasks:['5 የአማርኛ ምሳሌያዊ አነጋገሮችን ጻፍ','ለአንድ ሰው የምስጋና መልእክት ላክ','ከሚወዱት ምግብ የሚሆን ቀላል ነገር አዘጋጅ']},
+  lonely:{tips:['ብቸኝነትህን ለአንድ ታማኝ ሰው መናገር ግማሹን ያቀልለዋል።','የቆየ ጓደኛህን ዛሬ ከማሰብ ይልቅ አንድ ቃል ላክለት።'],tasks:['ለአንድ ቤተሰብ አባል ደውል ወይም መልእክት ላክ','ዛሬ ለጎረቤት ወይም ለሥራ ባልደረባ ሰላምታ ስጥ','ከዓለም ጥበብ ክፍል ስለ ወዳጅነት የሚናገር ጥቅስ ፈልግ']},
+  tired:{tips:['ድካም ዕረፍት እንደሚያስፈልግ ሰውነት የሚሰጠው መልእክት ነው፤ ስሙት።','ለ20 ደቂቃ አጭር ዕረፍት ከሰዓታት ከተጣጣረ ሥራ ይበልጣል።'],tasks:['ውሃ ጠጣና ለ5 ደቂቃ ዓይንህን ጨፍን','ትከሻህንና አንገትህን ቀስ ብለህ አዙር','ዛሬ ከሚሠሩት ሥራዎች አንዱን ለነገ አሳልፍ']},
+  fear:{tips:['ፍርሃት ብዙ ጊዜ የወደፊቱን ያጋንናል፤ አሁን ያለውን ብቻ ተመልከት።','ፍርሃት ሲኖር ድፍረት ማለት ፍርሃት አለመኖር ሳይሆን ከፍርሃት ጋር መራመድ ነው።'],tasks:['የምትፈራውን ነገር ከሁሉ የከፋ ውጤት እስከ ተሻለው በወረቀት ጻፍ','አምስት ነገሮችን እያየህ ስማቸውን ጥራ (መሬት ላይ የመቆሚያ ልምምድ)','ለምታምነው ሰው ስለሚፈራህ ነገር አንድ ዓረፍተ ነገር ንገረው']}
+};
+Object.keys(ADVICE_EXTRA).forEach(m => { if(ADVICE_SEED[m]){ ADVICE_SEED[m].tips.push(...ADVICE_EXTRA[m].tips); ADVICE_SEED[m].tasks.push(...ADVICE_EXTRA[m].tasks); } });
+const ADVICE_FLAT = Object.entries(ADVICE_SEED).flatMap(([mood, o]) => [
+  ...o.tips.map((text,i) => ({id:`${mood}-tip-${i+1}`, mood, kind:'tip', text})),
+  ...o.tasks.map((text,i) => ({id:`${mood}-task-${i+1}`, mood, kind:'task', text}))
+]);
+
+</script>
+<script>
+/* ===== admin ===== */
+const ADM_TABS = {overview:'ሪፖርት', users:'ተጠቃሚዎች', content:'ይዘት', activity:'እንቅስቃሴ', import:'JSON አስገባ', feedback:'ሐሳቦች'};
+const TOOL_LABEL = {breath:'ትንፋሽ', sound:'ድምፅ', bubbles:'አረፋ', ground:'5-4-3-2-1', laugh:'ሳቅ', gratitude:'ምስጋና', breathing:'ትንፋሽ', love:'የፍቅር መልእክት', condolence:'የኃዘን መግለጫ', grounding:'5-4-3-2-1'};
+let rep = null, users = [], advice = [], worldRows = [];
+const TYPE_LABEL = {login:'መግቢያ', mood:'ስሜት', task:'ሥራ', tool:'መሣሪያ', search:'ፍለጋ', feedback:'አስተያየት'};
+const MOOD_LABEL = k => (MOODS[k] ? MOODS[k].em + ' ' + MOODS[k].label : k);
+const TOPIC_LABEL = k => { const t = TOPICS.find(x => x[0] === k); return t ? t[1] : k; };
+function showTab(name){
+  if(!ADM_TABS[name]) name = 'overview';
+  document.querySelectorAll('.page-section').forEach(s => s.classList.toggle('active', s.id === 'section-' + name));
+  document.querySelectorAll('.side-nav [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
+  $('tab-title').textContent = ADM_TABS[name]; window.scrollTo(0, 0);
+}
+function tally(events, type){ const m = {}; events.filter(e => e.type === type).forEach(e => { m[e.value] = (m[e.value] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1]); }
+function bars(id, rows, label){
+  const el = $(id), max = Math.max(1, ...rows.map(r => r[1]));
+  el.innerHTML = rows.length ? rows.slice(0, 10).map(([k, n]) => `<div class="bar-row"><span>${esc(label(k))}</span><span class="track"><span class="fill" style="width:${Math.round(n / max * 100)}%"></span></span><b>${n}</b></div>`).join('') : '<div class="empty">ገና መረጃ የለም</div>';
+}
+function renderReport(){
+  const r = rep; if(!r) return;
+  $('k-total').textContent = r.total; $('k-active').textContent = r.active; $('k-dau').textContent = r.dau; $('k-wau').textContent = r.wau; $('k-new').textContent = r.new7;
+  $('k-better').textContent = r.events.filter(e => e.type === 'feedback' && e.value === 'better').length;
+  const days = [], today = new Date(); today.setHours(0, 0, 0, 0);
+  for(let i = 13; i >= 0; i--){ const d = new Date(today); d.setDate(d.getDate() - i); days.push({d, n: 0}); }
+  r.signups.forEach(ms => { const t = new Date(ms); t.setHours(0, 0, 0, 0); const x = days.find(y => y.d.getTime() === t.getTime()); if(x) x.n++; });
+  const mx = Math.max(1, ...days.map(x => x.n));
+  $('spark').innerHTML = days.map(x => `<i style="height:${Math.max(2, x.n / mx * 100)}%" title="${x.d.toLocaleDateString()}: ${x.n}"><span>${x.n || ''}</span></i>`).join('');
+  $('spark-x').innerHTML = days.map(x => `<span>${x.d.getDate()}</span>`).join('');
+  bars('bars-mood', tally(r.events, 'mood'), MOOD_LABEL);
+  bars('bars-tool', tally(r.events, 'tool'), k => TOOL_LABEL[k] || k);
+  bars('bars-search', tally(r.events, 'search'), TOPIC_LABEL);
+  const types = {}; r.events.forEach(e => { types[e.type] = (types[e.type] || 0) + 1; });
+  bars('bars-type', Object.entries(types).sort((a, b) => b[1] - a[1]), k => TYPE_LABEL[k] || k);
+  $('capped').textContent = r.eventsCapped ? 'ማስታወሻ: ከ5000 በላይ እንቅስቃሴ ስላለ የቅርብዎቹ ብቻ ተቆጥረዋል።' : '';
+  $('e-body').innerHTML = r.events.slice(0, 150).map(e => {
+    const u = users.find(x => x.uid === e.uid), v = e.type === 'mood' ? MOOD_LABEL(e.value) : e.type === 'search' ? TOPIC_LABEL(e.value) : e.type === 'tool' ? (TOOL_LABEL[e.value] || e.value) : e.value;
+    return `<tr><td>${fmtDate(e.ts)}</td><td>${esc(TYPE_LABEL[e.type] || e.type)}</td><td>${esc(v)}</td><td>${esc(u ? (u.name || u.email) : (e.uid || '').slice(0, 6))}</td></tr>`;
+  }).join('') || '<tr><td colspan="4">ገና እንቅስቃሴ የለም</td></tr>';
+}
+function renderUsers(){
+  const q = $('u-q').value.trim().toLowerCase(), now = Date.now();
+  const rows = users.filter(u => !q || (u.name + ' ' + u.email).toLowerCase().includes(q));
+  $('u-count').textContent = rows.length + ' ተጠቃሚዎች';
+  $('u-body').innerHTML = rows.map(u => `<tr><td><span class="dot ${now - u.lastActive < 180000 ? 'on' : ''}" title="ንቁ"></span></td><td>${esc(u.name || '—')}</td><td>${esc(u.email)}</td><td><span class="pill ${u.role === 'admin' ? 'adm' : ''}">${u.role === 'admin' ? 'አስተዳዳሪ' : 'አባል'}</span></td><td>${fmtDate(u.createdAt)}</td><td>${fmtDate(u.lastActive)}</td></tr>`).join('') || '<tr><td colspan="6">ተጠቃሚ አልተገኘም</td></tr>';
+}
+function renderAdvice(){
+  const f = $('a-filter').value, rows = advice.filter(a => !f || a.mood === f);
+  $('a-body').innerHTML = rows.map(a => `<tr><td>${esc(MOOD_LABEL(a.mood))}</td><td><span class="pill">${a.kind === 'task' ? 'ሥራ' : 'ምክር'}</span></td><td style="white-space:normal">${esc(a.text)}</td><td><button class="btn btn-ghost btn-sm" type="button" onclick="delDoc('advice','${esc(a.id)}')">🗑</button></td></tr>`).join('') || '<tr><td>ምንም የለም — "ምክሮችን ጫን" ን ተጠቀም</td></tr>';
+}
+function renderWorldList(){
+  const q = $('w-q').value.trim().toLowerCase(), rows = worldRows.filter(w => !q || (w.author + ' ' + w.text + ' ' + (w.am || '')).toLowerCase().includes(q));
+  $('w-count').textContent = worldRows.length + ' ጥቅሶች';
+  $('w-body').innerHTML = rows.slice(0, 200).map(w => `<tr><td>${esc(w.author)}</td><td style="white-space:normal">${esc(w.am || w.text)}</td><td><button class="btn btn-ghost btn-sm" type="button" onclick="delDoc('worldQuotes','${esc(w.id)}')">🗑</button></td></tr>`).join('') || '<tr><td>ምንም የለም — "የዓለም ጥቅሶችን ጫን" ን ተጠቀም</td></tr>';
+}
+async function loadAll(){
+  $('adm-err').textContent = '';
+  try{
+    [users, advice, worldRows] = await Promise.all([FB.adminUsers(500), FB.adviceLoad(), FB.worldLoad()]);
+    rep = await FB.adminReport();
+    renderReport(); renderUsers(); renderAdvice(); renderWorldList(); loadFeedback();
+  }catch(e){
+    console.warn(e);
+    $('adm-err').textContent = 'ሪፖርቱን መጫን አልተቻለም: ' + (e.code || e.message) + (/index/i.test(e.message || '') ? ' — Firestore index ያስፈልጋል፤ በ Console ውስጥ ያለውን ሊንክ ተከተል።' : '');
+  }
+}
+let fbRows = [];
+async function loadFeedback(){
+  try{ fbRows = await FB.adminFeedback(); }catch(e){ $('fbk-list').innerHTML = '<p class="care-note">መጫን አልተቻለም: ' + esc(e.code || e.message) + '</p>'; return; }
+  $('fbk-count').textContent = '(' + fbRows.length + ')';
+  $('fbk-list').innerHTML = fbRows.length ? fbRows.map(r => '<div class="card" style="margin:10px 0;padding:14px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>' + esc(r.kind) + ' ' + esc(r.name || 'ስም አልተጻፈም') + '</b><small class="muted">' + esc(fmtDate(r.ts)) + '</small></div><p style="margin:8px 0;white-space:pre-wrap">' + esc(r.message) + '</p>' + (r.contact ? '<small class="muted">መልስ፦ ' + esc(r.contact) + '</small> ' : '') + '<button class="btn btn-ghost btn-sm" type="button" onclick="delDoc(\'feedback\',\'' + esc(r.id) + '\')">🗑</button></div>').join('') : '<p class="care-note">እስካሁን የተላከ ሐሳብ የለም።</p>';
+}
+async function seed(col){
+  const list = col === 'advice' ? ADVICE_FLAT : WORLD_SEED;
+  try{ const n = await FB.adminSeed(col, list); toast(n + ' ተጭኗል', 'ok'); loadAll(); }catch(e){ toast('አልተሳካም: ' + (e.code || e.message), 'warn', 5000); }
+}
+async function addAdvice(){
+  const text = $('a-text').value.trim(); if(!text){ toast('ጽሑፍ ይጻፉ', 'warn'); return; }
+  try{ await FB.adminAddAdvice({mood: $('a-mood').value, kind: $('a-kind').value, text}); $('a-text').value = ''; toast('ተጨምሯል', 'ok'); loadAll(); }catch(e){ toast('አልተሳካም: ' + (e.code || e.message), 'warn', 5000); }
+}
+async function addWorld(){
+  const author = $('w-author').value.trim(), text = $('w-text').value.trim(); if(!author || !text){ toast('ደራሲና ጥቅስ ያስፈልጋሉ', 'warn'); return; }
+  const topics = [...$('w-topics').selectedOptions].map(o => o.value);
+  try{ await FB.adminAddWorld({author, country: $('w-country').value.trim(), text, am: $('w-am').value.trim(), topics}); ['w-author','w-country','w-text','w-am'].forEach(i => $(i).value = ''); toast('ተጨምሯል', 'ok'); loadAll(); }catch(e){ toast('አልተሳካም: ' + (e.code || e.message), 'warn', 5000); }
+}
+async function delDoc(col, id){
+  const ok = await showModal({title:'ይሰረዝ?', msg:'ይህ ንጥል ከ Firestore ይሰረዛል።', confirmText:'ሰርዝ', cancelText:'ተው', danger:true}); if(!ok) return;
+  try{ await FB.adminDelete(col, id); toast('ተሰርዟል', 'ok'); loadAll(); }catch(e){ toast('አልተሳካም: ' + (e.code || e.message), 'warn', 5000); }
+}
+async function doLogout(){ try{ await FB.logout(); }catch(e){} location.replace('login.html'); }
+document.addEventListener('DOMContentLoaded', async () => {
+  initTheme();
+  document.addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if(b){ history.replaceState(null, '', '#' + b.dataset.tab); showTab(b.dataset.tab); } });
+  const s = await requireRole('admin'); if(!s) return;
+  $('chip-name').textContent = displayName(s);
+  $('a-mood').innerHTML = Object.entries(MOODS).map(([k]) => `<option value="${k}">${esc(MOOD_LABEL(k))}</option>`).join('');
+  $('a-filter').innerHTML = '<option value="">ሁሉም ስሜቶች</option>' + $('a-mood').innerHTML;
+  $('w-topics').innerHTML = TOPICS.map(([k, am]) => `<option value="${k}">${esc(am)}</option>`).join('');
+  $('boot').remove(); $('shell').style.visibility = 'visible';
+  showTab(location.hash.slice(1)); loadAll();
+  Session.on(st => { if(!st.user) location.replace('login.html'); });
+});
+
+</script>
+<script>
+/* ===== JSON አስገቢ: ፋይሉን ያነባል → ይመረምራል → ያጣራል → ወደ ምድቡ (advice / worldQuotes) ያስገባል ===== */
+const IMP = { rows: [], files: [], filter: 'all', shown: 150, busy: false };
+const IMP_MAX_BYTES = 5 * 1024 * 1024, IMP_MAX_ROWS = 5000, IMP_CHUNK = 400;
+const CAT_LABEL = { tip: 'ምክር', task: 'ሥራ', world: 'የዓለም ጥቅስ' };
+const IMP_MOOD_SYN = {
+  stress: ['stress', 'stressed', 'anxious', 'anxiety', 'worry', 'worried', 'overwhelmed', 'ጭንቀት', 'ተጨንቄያለሁ', 'ጭንቀት'],
+  sad: ['sad', 'sadness', 'depressed', 'depression', 'grief', 'down', 'sorrow', 'ሐዘን', 'ሀዘን', 'ደብሮኛል', 'ድብርት'],
+  angry: ['angry', 'anger', 'mad', 'rage', 'frustrated', 'ቁጣ', 'ተናድጃለሁ', 'ንዴት'],
+  bored: ['bored', 'boredom', 'boring', 'ሰልችቶኛል', 'መሰልቸት', 'መሰላቸት'],
+  lonely: ['lonely', 'loneliness', 'alone', 'isolated', 'ብቸኝነት', 'ብቸኛ'],
+  tired: ['tired', 'exhausted', 'fatigue', 'burnout', 'sleepy', 'ድካም', 'ደክሞኛል', 'እረፍት'],
+  fear: ['fear', 'afraid', 'scared', 'panic', 'nervous', 'ፍርሃት', 'ፍርሀት', 'ድንጋጤ']
+};
+const IMP_TOPIC_SYN = {
+  life: ['life', 'living'], happiness: ['happiness', 'happy', 'joy', 'joyful', 'contentment'], hope: ['hope', 'optimism', 'faith'],
+  courage: ['courage', 'bravery', 'brave', 'strength', 'resilience', 'perseverance'], stress: ['stress', 'anxiety', 'worry', 'peace', 'calm'],
+  sadness: ['sadness', 'sorrow', 'grief', 'pain', 'suffering'], fear: ['fear', 'fears'], time: ['time', 'patience', 'present', 'future', 'past'],
+  love: ['love', 'kindness', 'compassion', 'heart'], wisdom: ['wisdom', 'knowledge', 'learning', 'truth', 'mind', 'philosophy'],
+  success: ['success', 'achievement', 'work', 'effort', 'goals', 'failure', 'dreams', 'ambition'], friendship: ['friendship', 'friend', 'friends', 'community', 'family'],
+  freedom: ['freedom', 'liberty', 'independence', 'choice']
+};
+const IMP_TOPIC_KW = {
+  life: /\blife\b|\bliv(e|ing)\b|ሕይወት|ህይወት/i, happiness: /happ(y|iness)|\bjoy|ደስታ/i, hope: /\bhope|ተስፋ/i, courage: /courage|brave|ድፍረት/i,
+  stress: /stress|anxi|worr(y|ies)|calm|peace|ጭንቀት|ሰላም/i, sadness: /sad|sorrow|grief|pain|ሐዘን|ሀዘን/i, fear: /\bfear|afraid|ፍርሃት/i,
+  time: /\btime\b|\bday\b|\byears?\b|ጊዜ|ቀን/i, love: /\blove|kindness|heart|ፍቅር|ልብ/i, wisdom: /wis(e|dom)|knowledge|truth|mind|ጥበብ|እውቀት/i,
+  success: /success|achiev|effort|\bwork\b|dream|fail|ስኬት|ጥረት/i, friendship: /friend|famil|ጓደኛ|ጓደኝነት|ቤተሰብ/i, freedom: /freedom|liberty|ነፃነት|ነጻነት/i
+};
+const IMP_MOOD_KW = {
+  stress: /ጭንቀት|ተጨንቀ|worry|stress|anxi|overwhelm/i, sad: /ሐዘን|ሀዘን|ደብር|ድብርት|sad|grief|depress|cry/i, angry: /ቁጣ|ንዴት|ተናደ|anger|angry|rage/i,
+  bored: /ሰልች|መሰልቸት|bored|boredom/i, lonely: /ብቸኝ|lonel|alone/i, tired: /ደክሞ|ድካም|እረፍት|tired|exhaust|sleep|rest/i, fear: /ፍርሃት|ፍርሀት|ድንጋጤ|fear|afraid|scared|panic/i
+};
+const addNote = (r, m) => { if(!r.notes.includes(m)) r.notes.push(m); };
+const hasAm = s => /[ሀ-፿]/.test(s || '');
+const normKey = s => String(s || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+function hash53(str){
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for(let i = 0; i < str.length; i++){ const c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 2654435761); h2 = Math.imul(h2 ^ c, 1597334677); }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+}
+function cleanText(v, max){
+  if(v === null || v === undefined || typeof v === 'object') return '';
+  let s = String(v);
+  if(/[<&]/.test(s)){ try{ s = new DOMParser().parseFromString(s, 'text/html').body.textContent || ''; }catch(e){} }
+  s = s.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F​-‍﻿]/g, '').replace(/\s+/g, ' ').trim();
+  s = s.replace(/^["'“”‘’«»]+|["'“”‘’«»]+$/g, '').trim();
+  return max && s.length > max ? s.slice(0, max).trim() : s;
+}
+/* የመስክ ስም አማራጮች (ትልቅ/ትንሽ ፊደል ሳይለይ) */
+function pick(o, names){
+  if(!o || typeof o !== 'object') return '';
+  const keys = Object.keys(o), low = {}; keys.forEach(k => { low[k.toLowerCase().trim()] = k; });
+  for(const n of names){
+    const k = low[n.toLowerCase()]; if(k === undefined) continue;
+    let v = o[k]; if(v && typeof v === 'object' && !Array.isArray(v)) v = v.name || v.text || v.am || v.en || '';
+    if(Array.isArray(v)) continue;
+    if(v !== null && v !== undefined && String(v).trim() !== '') return v;
+  }
+  return '';
+}
+function pickRaw(o, names){
+  if(!o || typeof o !== 'object') return undefined;
+  const keys = Object.keys(o), low = {}; keys.forEach(k => { low[k.toLowerCase().trim()] = k; });
+  for(const n of names){ const k = low[n.toLowerCase()]; if(k !== undefined && o[k] !== null && o[k] !== undefined && o[k] !== '') return o[k]; }
+  return undefined;
+}
+function matchMood(v){
+  const s = cleanText(v).toLowerCase(); if(!s) return '';
+  if(MOODS[s]) return s;
+  for(const [k, m] of Object.entries(MOODS)){ if(s === String(m.label).toLowerCase() || s === normKey(m.label)) return k; }
+  for(const [k, list] of Object.entries(IMP_MOOD_SYN)){ if(list.some(x => s === x.toLowerCase())) return k; }
+  return '';
+}
+function matchTopic(v){
+  const s = cleanText(v).toLowerCase(); if(!s) return '';
+  if(TOPICS.some(t => t[0] === s)) return s;
+  if(TOPIC_ALIASES[s]) return TOPIC_ALIASES[s];
+  const t = TOPICS.find(x => x[1] === s); if(t) return t[0];
+  for(const [k, list] of Object.entries(IMP_TOPIC_SYN)){ if(list.includes(s)) return k; }
+  return '';
+}
+function guessMood(text){ for(const [k, re] of Object.entries(IMP_MOOD_KW)){ if(re.test(text)) return k; } return ''; }
+function guessTopics(text){ const out = []; for(const [k, re] of Object.entries(IMP_TOPIC_KW)){ if(re.test(text)) out.push(k); if(out.length >= 2) break; } return out; }
+function matchKind(v){
+  const s = cleanText(v).toLowerCase(); if(!s) return '';
+  if(/^(task|tasks|todo|to-do|activity|action|ሥራ|ስራ|ተግባር|ትንሽ ሥራ)$/.test(s)) return 'task';
+  if(/^(tip|tips|advice|ምክር|ምክሮች|suggestion)$/.test(s)) return 'tip';
+  return '';
+}
+function parseTopics(v){
+  const raw = Array.isArray(v) ? v : (typeof v === 'string' ? v.split(/[,;|/፣]+/) : []);
+  const out = []; raw.forEach(x => { const t = matchTopic(x); if(t && !out.includes(t)) out.push(t); }); return out;
+}
+
+/* ---- JSON ን ወደ ተለያዩ መዝገቦች መክፈት (ማንኛውንም ቅርጽ ይቀበላል) ---- */
+const LOOKS_LIKE_TEXT = ['text', 'quote', 'content', 'message', 'body', 'q', 'tip', 'task', 'advice', 'ጥቅስ', 'ጽሑፍ', 'ምክር', 'ሥራ', 'am', 'amharic', 'አማርኛ'];
+const isRecord = o => o && typeof o === 'object' && !Array.isArray(o) && LOOKS_LIKE_TEXT.some(k => { const v = pickRaw(o, [k]); return typeof v === 'string' || typeof v === 'number'; });
+function flatten(node, hint, out, depth){
+  if(depth > 6 || out.length > IMP_MAX_ROWS + 50) return;
+  hint = hint || {};
+  if(Array.isArray(node)){ node.forEach(n => flatten(n, hint, out, depth + 1)); return; }
+  if(typeof node === 'string'){ out.push({ raw: node, hint }); return; }
+  if(!node || typeof node !== 'object') return;
+  if(isRecord(node)){ out.push({ obj: node, hint }); return; }
+  const entries = Object.entries(node);
+  for(const [key, val] of entries){
+    const lk = key.toLowerCase().trim(), h = Object.assign({}, hint);
+    if(/^(advice|ምክሮች|ምክር)$/.test(lk)) h.cat = 'advice';
+    else if(/^(tips|tip)$/.test(lk)){ h.cat = 'advice'; h.kind = 'tip'; }
+    else if(/^(tasks|task|ሥራዎች|ተግባራት)$/.test(lk)){ h.cat = 'advice'; h.kind = 'task'; }
+    else if(/^(quotes|quote|worldquotes|world|wisdom|ጥቅሶች|ጥቅስ|ጥበብ)$/.test(lk)) h.cat = 'world';
+    else if(/^(data|items|records|results|rows|list|content|docs|documents|entries)$/.test(lk)){ /* wrapper */ }
+    else if(matchMood(key)){ h.mood = matchMood(key); h.cat = 'advice'; }
+    else if(matchTopic(key) && (Array.isArray(val) || typeof val === 'object')){ h.topic = matchTopic(key); }
+    else if(val && typeof val === 'object' && !isRecord(val) && !Array.isArray(val) && Object.values(val).every(x => x && typeof x === 'object')){ /* nested group */ }
+    else if(Array.isArray(val) && val.length && val.every(x => typeof x === 'string')){ h.author = key; h.cat = h.cat || 'world'; }
+    else if(val && typeof val === 'object' && isRecord(val)){ h.docId = key; }
+    flatten(val, h, out, depth + 1);
+  }
+}
+
+/* ---- Mind-Space ባለ 2 ቋንቋ ይዘት ፋይል (items[].content.en/am + category) ---- */
+const BI_MAP = {
+  wisdom:{to:'world',topic:'wisdom'}, life_reflections:{to:'world',topic:'life'}, friendship:{to:'world',topic:'friendship'},
+  gratitude:{to:'world',topic:'happiness'}, motivation:{to:'world',topic:'courage'}, daily_affirmations:{to:'world',topic:'hope'},
+  emotional_support:{to:'advice',kind:'tip',mood:'sad'}, calming_exercises:{to:'advice',kind:'task',mood:'stress'}, journal_prompts:{to:'advice',kind:'task',mood:'lonely'}
+};  /* love_messages · condolence · apology — የራሳቸው ገጽ ስላላቸው እዚህ አይገቡም */
+function biRecords(data, out){
+  const arr = data && !Array.isArray(data) && Array.isArray(data.items) ? data.items : null;
+  if(!arr || !arr.length || !arr.every(x => x && typeof x === 'object' && x.content && typeof x.content === 'object' && typeof x.content.en === 'string' && typeof x.category === 'string')) return null;
+  let skipped = 0;
+  for(const it of arr){
+    const m = BI_MAP[it.category]; if(!m){ skipped++; continue; }
+    const en = String(it.content.en || ''), am = String(it.content.am || '');
+    if(m.to === 'world') out.push({ obj: { text: en, am, author: 'Mind-Space', topics: [m.topic] }, hint: { cat: 'world' } });
+    else out.push({ obj: { text: hasAm(am) ? am : en, mood: guessMood(am + ' ' + en) || m.mood, kind: m.kind }, hint: { cat: 'advice' } });
+  }
+  return { skipped };
+}
+function parseInput(text, fileName){
+  let s = String(text || '').replace(/^﻿/, '').trim();
+  if(!s) return { ok: false, err: 'ፋይሉ ባዶ ነው' };
+  const tryParse = t => { try{ return { ok: true, data: JSON.parse(t) }; }catch(e){ return { ok: false, err: e.message }; } };
+  let r = tryParse(s);
+  if(!r.ok){ r = tryParse(s.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/,\s*([}\]])/g, '$1')); }
+  if(!r.ok){   /* JSON Lines */
+    const lines = s.split(/\r?\n/).map(x => x.trim()).filter(Boolean), arr = [];
+    for(const ln of lines){ const p = tryParse(ln.replace(/,$/, '')); if(!p.ok){ arr.length = 0; break; } arr.push(p.data); }
+    if(arr.length) r = { ok: true, data: arr };
+  }
+  if(!r.ok) return { ok: false, err: 'ትክክለኛ JSON አይደለም — ' + r.err };
+  const out = []; const bi = biRecords(r.data, out);
+  if(!bi) flatten(r.data, {}, out, 0);
+  return { ok: true, items: out, fileName, skipped: bi ? bi.skipped : 0 };
+}
+
+/* ---- አንድ መዝገብን ማንበብ፣ መመደብ፣ ማጽዳት ---- */
+function buildRow(item, fileName){
+  const o = item.obj, h = item.hint || {}, notes = [];
+  let text = '', am = '', author = '', country = '', topics = [], mood = '', kind = '', cat = '';
+  if(o){
+    const kindField = pickRaw(o, ['tip', 'task']);
+    text = cleanText(pick(o, ['text', 'quote', 'content', 'message', 'body', 'q', 'tip', 'task', 'advice', 'ጥቅስ', 'ጽሑፍ', 'ምክር', 'ሥራ', 'en', 'english']), 700);
+    am = cleanText(pick(o, ['am', 'amharic', 'translation', 'translated', 'አማርኛ', 'ትርጉም']), 900);
+    author = cleanText(pick(o, ['author', 'by', 'speaker', 'said_by', 'person', 'name', 'ደራሲ', 'ተናጋሪ', 'a']), 90);
+    country = cleanText(pick(o, ['country', 'origin', 'nationality', 'ሀገር', 'አገር']), 50);
+    topics = parseTopics(pickRaw(o, ['topics', 'topic', 'tags', 'tag', 'categories', 'category', 'themes', 'ርዕስ', 'ርዕሶች']));
+    mood = matchMood(pick(o, ['mood', 'emotion', 'feeling', 'state', 'ስሜት']));
+    kind = matchKind(pick(o, ['kind', 'type', 'ዓይነት'])) || (kindField !== undefined ? (pickRaw(o, ['task']) !== undefined && pickRaw(o, ['tip']) === undefined ? 'task' : (pickRaw(o, ['tip']) !== undefined ? 'tip' : '')) : '');
+    const cf = cleanText(pick(o, ['collection', 'section', 'group', 'ምድብ'])).toLowerCase();
+    if(/advice|ምክር|tip|task/.test(cf)) cat = 'advice'; else if(/quote|world|ጥቅስ|wisdom/.test(cf)) cat = 'world';
+    if(!mood){ const c = pickRaw(o, ['category']); const m2 = matchMood(c); if(m2) mood = m2; }
+    if(topics.length === 0 && mood){ const t2 = parseTopics(pickRaw(o, ['category'])); topics = t2; }
+  } else {
+    text = cleanText(item.raw, 700);
+    const m = text.match(/^(.{8,}?)\s+[—–-]{1,2}\s+([^—–]{2,60})$/);   /* "ጥቅስ — ደራሲ" */
+    if(m && h.cat !== 'advice' && !h.author){ text = cleanText(m[1], 700); author = cleanText(m[2], 90); cat = 'world'; }
+  }
+  /* ከውጫዊ ዕቅድ (hint) መውሰድ */
+  mood = mood || h.mood || ''; kind = kind || h.kind || ''; author = author || h.author || '';
+  if(!topics.length && h.topic) topics = [h.topic];
+  cat = cat || (h.cat === 'advice' ? 'advice' : h.cat === 'world' ? 'world' : '');
+  if(!cat){
+    if(mood || kind || (o && (pickRaw(o, ['tip', 'task', 'advice']) !== undefined))) cat = 'advice';
+    else if(author || country || topics.length || am || (o && pickRaw(o, ['quote', 'ጥቅስ']) !== undefined)) cat = 'world';
+    else if(guessMood(text)) cat = 'advice';
+    else cat = 'advice';
+  }
+  const row = { id: '', cat: 'tip', mood: '', text, am: '', author: '', country: '', topics: [], notes, status: 'ok', inc: true, src: fileName || '' };
+  if(cat === 'advice'){
+    if(!mood){ mood = guessMood(text); if(mood) notes.push('ስሜት በግምት ተመርጧል'); }
+    if(!kind){
+      kind = (text.length <= 70 && !/[።.!?፡]$/.test(text)) ? 'task' : 'tip';
+      notes.push('ዓይነት (ምክር/ሥራ) በግምት ተመርጧል');
+    }
+    row.cat = kind; row.mood = mood; row.text = text;
+  } else {
+    row.cat = 'world'; row.text = text; row.author = author; row.country = country; row.topics = topics.slice(0, 4);
+    if(am) row.am = am;
+    if(!row.am && hasAm(text)) row.am = text;
+  }
+  return row;
+}
+/* መመዘኛ፦ ልክ ያልሆነ / ማረም የሚያስፈልገው / ደህና */
+function validateRow(r){
+  r.notes = r.notes.filter(n => !/^❌|^✏️/.test(n)); r.status = 'ok';
+  const t = r.text, letters = (t.match(/[\p{L}]/gu) || []).length;
+  const bad = m => { r.status = 'bad'; r.inc = false; r.notes.unshift('❌ ' + m); };
+  if(r.cat === 'tip' || r.cat === 'task'){
+    if(t.length < 4) return bad('ጽሑፉ በጣም አጭር ነው');
+    if(t.length > 500) return bad('ጽሑፉ ከ500 ፊደል በላይ ነው');
+    if(letters < t.length * 0.5) return bad('ፊደል ያልሆኑ ምልክቶች በዝተዋል');
+    if(/^https?:\/\//i.test(t)) return bad('ሊንክ ብቻ ነው');
+    if(!r.mood || !MOODS[r.mood]){ r.status = 'review'; r.inc = false; r.notes.unshift('✏️ ስሜት ይምረጡ'); }
+  } else {
+    if(t.length < 8) return bad('ጥቅሱ በጣም አጭር ነው');
+    if(t.length > 700) return bad('ጥቅሱ ከ700 ፊደል በላይ ነው');
+    if(letters < t.length * 0.5) return bad('ፊደል ያልሆኑ ምልክቶች በዝተዋል');
+    if(/^https?:\/\//i.test(t)) return bad('ሊንክ ብቻ ነው');
+    if(!r.author){ r.author = 'ያልታወቀ'; addNote(r, 'ደራሲ አልተገኘም → «ያልታወቀ»'); }
+    if(r.am && !hasAm(r.am)){ addNote(r, 'የአማርኛ ትርጉም አማርኛ አይመስልም፤ ተትቷል'); r.am = ''; }
+    if(!r.am) addNote(r, 'የአማርኛ ትርጉም የለም');
+    if(!r.topics.length){ r.topics = guessTopics(t + ' ' + (r.am || '')); if(!r.topics.length) r.topics = ['life']; addNote(r, 'ርዕስ በግምት ተመርጧል'); }
+  }
+  /* ID + መለያ ቁልፍ */
+  if(r.status !== 'bad'){
+    const key = r.cat === 'world' ? 'w|' + normKey(r.text).slice(0, 160) : 'a|' + normKey(r.text).slice(0, 160);
+    r.key = key;
+    r.id = r.cat === 'world' ? 'imp-w-' + hash53(key) : 'imp-a-' + (r.mood || 'x') + '-' + hash53(key);
+  }
+}
+/* ማጥራት፦ በፋይሉ ውስጥ እና በ Firestore ውስጥ የተደገሙ */
+function dedupeAll(){
+  const exA = new Set(advice.map(a => 'a|' + normKey(a.text).slice(0, 160))), exW = new Set(worldRows.map(w => 'w|' + normKey(w.text).slice(0, 160)));
+  const seen = new Set();
+  IMP.rows.forEach(r => {
+    r.notes = r.notes.filter(n => !/^🔁/.test(n)); if(r.status === 'dup') r.status = 'ok';
+    if(r.status === 'bad' || !r.key) return;
+    const ex = r.cat === 'world' ? exW : exA;
+    if(ex.has(r.key)){ r.status = 'dup'; r.inc = false; r.notes.unshift('🔁 በ Firestore ውስጥ አለ'); }
+    else if(seen.has(r.key)){ r.status = 'dup'; r.inc = false; r.notes.unshift('🔁 በፋይሉ ውስጥ ተደግሟል'); }
+    else { seen.add(r.key); if(r._wasDup){ r.inc = true; r._wasDup = false; } }
+    if(r.status === 'dup') r._wasDup = true;
+  });
+}
+function recalcAll(){ IMP.rows.forEach(validateRow); dedupeAll(); }
+
+/* ---- ፋይል ማንበብ ---- */
+async function impReadFiles(fileList){
+  const files = [...fileList]; if(!files.length) return;
+  const msgs = []; let added = 0;
+  for(const f of files){
+    if(f.size > IMP_MAX_BYTES){ msgs.push(f.name + ': ከ5MB በላይ ነው'); continue; }
+    if(!/\.(json|jsonl|ndjson|txt)$/i.test(f.name) && f.type && !/json|text/.test(f.type)){ msgs.push(f.name + ': JSON ፋይል አይደለም'); continue; }
+    let txt = ''; try{ txt = await f.text(); }catch(e){ msgs.push(f.name + ': ማንበብ አልተቻለም'); continue; }
+    const p = parseInput(txt, f.name);
+    if(!p.ok){ msgs.push(f.name + ': ' + p.err); continue; }
+    added += impAddItems(p.items, f.name);
+    IMP.files.push(f.name + ' (' + p.items.length + ')');
+    if(p.skipped) msgs.push(f.name + ': ' + p.skipped + ' የፍቅር/ኃዘን/ይቅርታ መልእክቶች ለዚህ ምድብ ስለሌሉ ተዘልለዋል');
+  }
+  impAfterLoad(added, msgs);
+}
+function impParsePasted(){
+  const t = $('imp-paste').value; if(!t.trim()){ toast('JSON ይለጥፉ', 'warn'); return; }
+  const p = parseInput(t, 'የተለጠፈ'); const msgs = [];
+  if(!p.ok) msgs.push(p.err);
+  const added = p.ok ? impAddItems(p.items, 'የተለጠፈ') : 0;
+  if(p.ok) IMP.files.push('የተለጠፈ (' + p.items.length + ')');
+  if(p.ok && p.skipped) msgs.push(p.skipped + ' የፍቅር/ኃዘን/ይቅርታ መልእክቶች ተዘልለዋል');
+  impAfterLoad(added, msgs); if(p.ok) $('imp-paste').value = '';
+}
+function impAddItems(items, name){
+  let n = 0;
+  for(const it of items){
+    if(IMP.rows.length >= IMP_MAX_ROWS){ toast('ከ' + IMP_MAX_ROWS + ' መዝገብ በላይ በአንድ ጊዜ አይቻልም', 'warn', 4000); break; }
+    const r = buildRow(it, name); if(!r.text) continue; IMP.rows.push(r); n++;
+  }
+  return n;
+}
+function impAfterLoad(added, msgs){
+  recalcAll(); IMP.shown = 150; IMP.filter = 'all';
+  const e = $('imp-msgs'); e.innerHTML = msgs.map(m => '<div class="imp-warn">⚠️ ' + esc(m) + '</div>').join('');
+  if(!added && !msgs.length) e.innerHTML = '<div class="imp-warn">⚠️ ምንም ጽሑፍ የያዘ መዝገብ አልተገኘም</div>';
+  impRender();
+  if(added) toast(added + ' መዝገብ ተነብቧል — እባክህ አረጋግጥና አስገባ', 'ok', 3500);
+}
+
+/* ---- ማሳያ ---- */
+const impCount = f => IMP.rows.filter(f).length;
+function impVisible(){
+  const f = IMP.filter;
+  return IMP.rows.map((r, i) => [r, i]).filter(([r]) => f === 'all' || (f === 'ok' && r.status === 'ok') || (f === 'dup' && r.status === 'dup') || (f === 'bad' && r.status === 'bad') || (f === 'review' && r.status === 'review'));
+}
+function impRender(){
+  const has = IMP.rows.length > 0;
+  $('imp-preview').style.display = has ? '' : 'none';
+  if(!has) return;
+  const ok = impCount(r => r.status === 'ok'), dup = impCount(r => r.status === 'dup'), bad = impCount(r => r.status === 'bad'), rev = impCount(r => r.status === 'review');
+    const cTip = impCount(r => r.inc && r.cat === 'tip' && r.status === 'ok'), cTask = impCount(r => r.inc && r.cat === 'task' && r.status === 'ok'), cW = impCount(r => r.inc && r.cat === 'world' && r.status === 'ok');
+  const chip = (k, label, n) => '<button type="button" class="imp-chip ' + (IMP.filter === k ? 'on' : '') + ' ' + k + '" onclick="impSetFilter(\'' + k + '\')">' + label + ' <b>' + n + '</b></button>';
+  $('imp-summary').innerHTML = chip('all', 'ሁሉም', IMP.rows.length) + chip('ok', '✅ አዲስ', ok) + chip('dup', '🔁 የተደገሙ', dup) + chip('review', '✏️ ማረም', rev) + chip('bad', '❌ ልክ ያልሆኑ', bad);
+  $('imp-files').textContent = IMP.files.join(' · ');
+  $('imp-split').innerHTML = '<span class="pill">ምክር ' + cTip + '</span><span class="pill">ሥራ ' + cTask + '</span><span class="pill">የዓለም ጥቅስ ' + cW + '</span>';
+  const vis = impVisible(), slice = vis.slice(0, IMP.shown);
+  const moodOpts = sel0 => '<option value="">— ምረጥ —</option>' + Object.keys(MOODS).map(k => '<option value="' + k + '"' + (sel0 === k ? ' selected' : '') + '>' + esc(MOOD_LABEL(k)) + '</option>').join('');
+  const topicOpts = sel0 => TOPICS.map(([k, am]) => '<option value="' + k + '"' + (sel0 === k ? ' selected' : '') + '>' + esc(am) + '</option>').join('');
+  $('imp-body').innerHTML = slice.map(([r, i]) => {
+    const dis = (r.status === 'bad' || r.status === 'dup') ? ' disabled' : '';
+    const catSel = '<select class="field imp-sel" onchange="impSetCat(' + i + ',this.value)"' + dis + '>' + ['tip', 'task', 'world'].map(c => '<option value="' + c + '"' + (r.cat === c ? ' selected' : '') + '>' + CAT_LABEL[c] + '</option>').join('') + '</select>';
+    const meta = r.cat === 'world'
+      ? '<select class="field imp-sel" onchange="impSetTopic(' + i + ',this.value)"' + dis + '>' + topicOpts(r.topics[0]) + '</select>'
+      : '<select class="field imp-sel" onchange="impSetMood(' + i + ',this.value)"' + dis + '>' + moodOpts(r.mood) + '</select>';
+    const body = r.cat === 'world'
+      ? '<div class="imp-text">' + esc(r.am || r.text) + '</div><small class="muted">' + esc(r.author) + (r.country ? ' · ' + esc(r.country) : '') + (r.am && r.text !== r.am ? ' · ' + esc(r.text.slice(0, 70)) + (r.text.length > 70 ? '…' : '') : '') + '</small>'
+      : '<div class="imp-text">' + esc(r.text) + '</div>';
+    const st = { ok: '<span class="imp-b ok">✅ አዲስ</span>', dup: '<span class="imp-b dup">🔁 የተደገመ</span>', bad: '<span class="imp-b bad">❌ ልክ አይደለም</span>', review: '<span class="imp-b rev">✏️ ማረም</span>' }[r.status];
+    return '<tr class="imp-r ' + r.status + '"><td><input type="checkbox" aria-label="ምረጥ" ' + (r.inc ? 'checked' : '') + dis + ' onchange="impToggle(' + i + ',this.checked)"></td><td>' + catSel + '</td><td class="imp-cell">' + body + '</td><td>' + meta + '</td><td>' + st + (r.notes.length ? '<div class="imp-notes">' + r.notes.map(n => '<small>' + esc(n) + '</small>').join('') + '</div>' : '') + '</td></tr>';
+  }).join('') || '<tr><td colspan="5" class="empty">በዚህ ማጣሪያ ምንም የለም</td></tr>';
+  $('imp-more').style.display = vis.length > IMP.shown ? '' : 'none';
+  $('imp-more').textContent = 'ተጨማሪ አሳይ (' + (vis.length - IMP.shown) + ' ቀሪ)';
+  const importable = impSelected().length;
+  $('imp-go').disabled = IMP.busy || !importable; $('imp-go').textContent = '✅ የተመረጡትን አስገባ (' + importable + ')';
+  $('imp-bad-dl').style.display = bad ? '' : 'none';
+}
+const impSelected = () => IMP.rows.filter(r => r.inc && r.status === 'ok');
+function impSetFilter(f){ IMP.filter = f; IMP.shown = 150; impRender(); }
+function impMore(){ IMP.shown += 150; impRender(); }
+function impToggle(i, on){ const r = IMP.rows[i]; if(!r) return; r.inc = on; impRender(); }
+function impSetCat(i, c){ const r = IMP.rows[i]; r.cat = c;
+  if(c === 'world'){ if(!r.author) r.author = ''; if(!r.topics.length) r.topics = guessTopics(r.text); }
+  else if(!r.mood){ r.mood = guessMood(r.text); }
+  r.inc = true; recalcAll(); impRender(); }
+function impSetMood(i, m){ const r = IMP.rows[i]; r.mood = m; r.inc = !!m; recalcAll(); const x = IMP.rows[i]; if(x.status === 'review') x.inc = false; impRender(); }
+function impSetTopic(i, t){ const r = IMP.rows[i]; r.topics = [t, ...r.topics.filter(x => x !== t)].slice(0, 4); impRender(); }
+function impSelectAll(on){ IMP.rows.forEach(r => { if(r.status === 'ok') r.inc = on; }); impRender(); }
+function impReset(){ IMP.rows = []; IMP.files = []; $('imp-msgs').innerHTML = ''; $('imp-file').value = ''; $('imp-result').innerHTML = ''; impRender(); }
+
+/* ---- ማስገባት ---- */
+async function impGo(){
+  const sel = impSelected(); if(!sel.length || IMP.busy) return;
+  const list = sel;
+  const ok = await showModal({ title: list.length + ' መዝገብ ይግባ?', msg: 'ምክር ' + list.filter(r => r.cat === 'tip').length + ' · ሥራ ' + list.filter(r => r.cat === 'task').length + ' · የዓለም ጥቅስ ' + list.filter(r => r.cat === 'world').length + ' ወደ Firestore ይጨመራል። እንደገና ማስገባት ተመሳሳዩን መዝገብ አይደግምም።', confirmText: 'አስገባ', cancelText: 'ተው' });
+  if(!ok) return;
+  IMP.busy = true; $('imp-go').disabled = true; const bar = $('imp-bar'), prog = $('imp-prog'); prog.style.display = ''; bar.style.width = '2%';
+  const adviceItems = list.filter(r => r.cat !== 'world').map(r => ({ id: r.id, mood: r.mood, kind: r.cat, text: r.text }));
+  const worldItems = list.filter(r => r.cat === 'world').map(r => ({ id: r.id, author: r.author, country: r.country || '', text: r.text, am: r.am || '', topics: r.topics }));
+  let done = 0; const total = adviceItems.length + worldItems.length, fails = [];
+  const upd = n => { done += n; bar.style.width = Math.max(4, Math.round(done / total * 100)) + '%'; $('imp-prog-t').textContent = done + ' / ' + total; };
+  try{
+    if(adviceItems.length){ try{ await FB.adminImport('advice', adviceItems, upd); }catch(e){ fails.push('ምክር/ሥራ: ' + (e.code || e.message)); } }
+    if(worldItems.length){ try{ await FB.adminImport('worldQuotes', worldItems, upd); }catch(e){ fails.push('ጥቅስ: ' + (e.code || e.message)); } }
+  } finally { IMP.busy = false; }
+  const okN = fails.length ? done : total;
+  $('imp-result').innerHTML = '<div class="imp-done ' + (fails.length ? 'warn' : 'ok') + '">' + (fails.length ? '⚠️ ' + okN + ' ገብቷል፤ የተቀረው አልተሳካም — ' + esc(fails.join(' · ')) : '🎉 ' + okN + ' መዝገብ በተሳካ ሁኔታ ገብቷል — ምክር ' + adviceItems.filter(x => x.kind === 'tip').length + ' · ሥራ ' + adviceItems.filter(x => x.kind === 'task').length + ' · የዓለም ጥቅስ ' + worldItems.length) + '</div>';
+  toast(fails.length ? 'በከፊል ተሳክቷል' : okN + ' ገብቷል', fails.length ? 'warn' : 'ok', 4000);
+  setTimeout(() => { prog.style.display = 'none'; }, 1200);
+  try{ [users, advice, worldRows] = await Promise.all([FB.adminUsers(500), FB.adviceLoad(), FB.worldLoad()]); renderAdvice(); renderWorldList(); }catch(e){ console.warn(e); }
+  IMP.rows = IMP.rows.filter(r => !(list.includes(r) && !fails.length)); if(!fails.length) IMP.files = [];
+  recalcAll(); impRender();
+}
+
+/* ---- ናሙና፣ ምትኬ፣ ውድቅ የሆኑት ---- */
+function downloadJSON(obj, name){
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(obj, null, 2)], { type: 'application/json' })); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+function impSample(){
+  downloadJSON({
+    advice: [
+      { mood: 'stress', kind: 'tip', text: 'ትልቁን ችግር ወደ ትናንሽ ክፍሎች ከፋፍለህ ዛሬ አንዱን ብቻ ጀምር።' },
+      { mood: 'tired', kind: 'task', text: 'አንድ ብርጭቆ ውሃ ጠጣ' },
+      { emotion: 'lonely', tip: 'ለአንድ የቆየ ወዳጅህ አጭር መልእክት ላክ።' }
+    ],
+    quotes: [
+      { author: 'Socrates', country: 'Greece', text: 'The unexamined life is not worth living.', am: 'ያልተመረመረ ሕይወት ሊኖሩት አይገባም።', topics: ['life', 'wisdom'] },
+      { quote: 'Hope is being able to see that there is light despite all of the darkness.', by: 'Desmond Tutu', tags: ['hope'] }
+    ]
+  }, 'mind-space-sample.json');
+}
+function impBackup(){ downloadJSON({ advice: advice.map(({ id, mood, kind, text }) => ({ id, mood, kind, text })), quotes: worldRows.map(({ id, author, country, text, am, topics }) => ({ id, author, country, text, am, topics })) }, 'mind-space-backup-' + new Date().toISOString().slice(0, 10) + '.json'); }
+function impBadDl(){ downloadJSON(IMP.rows.filter(r => r.status === 'bad').map(r => ({ reason: r.notes.filter(n => /^❌/.test(n)).join(' '), category: r.cat, text: r.text, author: r.author, source: r.src })), 'rejected-rows.json'); }
+
+/* ---- ጎትቶ መጣል ---- */
+document.addEventListener('DOMContentLoaded', () => {
+  const dz = $('imp-drop'); if(!dz) return;
+  ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove('over'); }));
+  dz.addEventListener('drop', e => { if(e.dataTransfer && e.dataTransfer.files.length) impReadFiles(e.dataTransfer.files); });
+  $('imp-file').addEventListener('change', e => { impReadFiles(e.target.files); e.target.value = ''; });
+});
+
+</script>
+<script type="module">
+/* ===== Firebase layer: Auth + Firestore ===== */
+const firebaseConfig = {
+  apiKey: "AIzaSyCMC0Njp5zdbXP_HpKMJ5J62M8zN9FJr1I",
+  authDomain: "happy-c79ff.firebaseapp.com",
+  projectId: "happy-c79ff",
+  storageBucket: "happy-c79ff.firebasestorage.app",
+  messagingSenderId: "694595516518",
+  appId: "1:694595516518:web:8666672c5bf118c00c95a7"
+};
+const FB = window.FB = { ok: false, err: null, pendingName: '' };
+FB.ready = (async () => {
+  try{
+    const V = '12.19.0', base = 'https://www.gstatic.com/firebasejs/' + V + '/';
+    const [{ initializeApp }, A, S] = await Promise.all([
+      import(base + 'firebase-app.js'), import(base + 'firebase-auth.js'), import(base + 'firebase-firestore.js')
+    ]);
+    const app = initializeApp(firebaseConfig), auth = A.getAuth(app), db = (S.initializeFirestore ? S.initializeFirestore(app, { experimentalForceLongPolling: true, useFetchStreams: false }) : S.getFirestore(app));
+    try{ await A.setPersistence(auth, A.browserLocalPersistence); }catch(e){ console.warn('persistence', e); }
+    const ms = t => (t && t.toMillis) ? t.toMillis() : 0;
+
+    /* ---- auth ---- */
+    FB.onAuth = cb => A.onAuthStateChanged(auth, cb, e => console.warn('onAuth', e));
+    FB.register = async (email, pw, name) => {
+      FB.pendingName = name || '';
+      const c = await A.createUserWithEmailAndPassword(auth, email, pw);
+      if(name){ try{ await A.updateProfile(c.user, { displayName: name }); }catch(e){} }
+      return c.user;
+    };
+    FB.login = (email, pw) => A.signInWithEmailAndPassword(auth, email, pw);
+    FB.google = () => A.signInWithPopup(auth, new A.GoogleAuthProvider());
+    FB.logout = () => A.signOut(auth);
+    FB.reset = email => A.sendPasswordResetEmail(auth, email);
+
+    /* ---- user profile (users/{uid}) ---- */
+    FB.touchUser = async (user) => {
+      const ref = S.doc(db, 'users', user.uid), snap = await S.getDoc(ref);
+      if(!snap.exists()){
+        await S.setDoc(ref, { email: user.email || '', name: user.displayName || FB.pendingName || '', role: 'user',
+          createdAt: S.serverTimestamp(), lastActive: S.serverTimestamp() });
+      } else {
+        await S.updateDoc(ref, { lastActive: S.serverTimestamp() });
+      }
+    };
+    FB.getProfile = async (uid) => {
+      const snap = await S.getDoc(S.doc(db, 'users', uid));
+      if(!snap.exists()) return null;
+      const x = snap.data(); return { ...x, createdAt: ms(x.createdAt), lastActive: ms(x.lastActive) };
+    };
+    FB.updateName = async (name) => {
+      const u = auth.currentUser; if(!u) throw new Error('no-user');
+      await A.updateProfile(u, { displayName: name });
+      await S.updateDoc(S.doc(db, 'users', u.uid), { name });
+    };
+    FB.heartbeat = async () => {
+      try{ if(auth.currentUser) await S.updateDoc(S.doc(db, 'users', auth.currentUser.uid), { lastActive: S.serverTimestamp() }); }catch(e){}
+    };
+    FB.log = async (type, value) => {
+      try{
+        if(!auth.currentUser) return;
+        await S.addDoc(S.collection(db, 'activity'), { uid: auth.currentUser.uid, type: String(type), value: String(value || '').slice(0, 40), ts: S.serverTimestamp() });
+      }catch(e){ FB.lastLogError = e.code || e.message || String(e); console.warn('activity log failed', e); }
+    };
+    FB.selfTest = async () => {
+      const u = auth.currentUser; if(!u) return [['መግቢያ', false, 'አልገባህም']];
+      const T = (p, ms) => Promise.race([p, new Promise((_, r) => setTimeout(() => r({ code: 'timeout (' + (ms/1000) + 's)' }), ms))]);
+      const out = [], step = async (name, fn) => { try{ await T(fn(), 12000); out.push([name, true, 'ተሳክቷል']); }catch(e){ out.push([name, false, e.code || e.message || String(e)]); } };
+      const ref = S.doc(db, 'users', u.uid);
+      await step('ንባብ (users)', () => S.getDoc(ref));
+      await step('ጽሕፈት (users.lastActive)', () => S.updateDoc(ref, { lastActive: S.serverTimestamp() }));
+      await step('ጽሕፈት (activity)', () => S.addDoc(S.collection(db, 'activity'), { uid: u.uid, type: 'test', value: 'selftest', ts: S.serverTimestamp() }));
+      return out;
+    };
+
+    /* ---- content ---- */
+    FB.worldLoad = async () => {
+      const snap = await S.getDocs(S.query(S.collection(db, 'worldQuotes'), S.limit(5000)));
+      return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    };
+    FB.adviceLoad = async () => {
+      const snap = await S.getDocs(S.query(S.collection(db, 'advice'), S.limit(5000)));
+      return snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    };
+
+    /* ---- admin only (Firestore rules enforce this) ---- */
+    FB.adminSeed = async (col, list) => {
+      for(let i = 0; i < list.length; i += 400){
+        const batch = S.writeBatch(db);
+        list.slice(i, i + 400).forEach(q => batch.set(S.doc(db, col, q.id), { ...q, createdAt: S.serverTimestamp() }));
+        await batch.commit();
+      }
+      return list.length;
+    };
+    FB.adminImport = async (col, list, onProgress) => {
+      if(col !== 'advice' && col !== 'worldQuotes') throw new Error('bad-collection');
+      let n = 0;
+      for(let i = 0; i < list.length; i += 400){
+        const part = list.slice(i, i + 400), batch = S.writeBatch(db);
+        part.forEach(({ id, ...data }) => batch.set(S.doc(db, col, id), { ...data, source: 'import', createdAt: S.serverTimestamp() }));
+        await batch.commit(); n += part.length; if(onProgress) onProgress(part.length);
+      }
+      return n;
+    };
+    FB.adminAddAdvice = async (item) => { await S.addDoc(S.collection(db, 'advice'), { ...item, createdAt: S.serverTimestamp() }); };
+    FB.adminAddWorld = async (q) => { const id = 'custom-' + Date.now(); await S.setDoc(S.doc(db, 'worldQuotes', id), { ...q, createdAt: S.serverTimestamp() }); return id; };
+    FB.adminDelete = async (col, id) => { await S.deleteDoc(S.doc(db, col, id)); };
+    FB.sendFeedback = async (f) => {
+      const u = auth.currentUser;
+      await S.addDoc(S.collection(db, 'feedback'), { kind: String(f.kind || 'idea').slice(0, 12), name: String(f.name || '').slice(0, 60), contact: String(f.contact || '').slice(0, 80),
+        message: String(f.message || '').slice(0, 1500), uid: u ? u.uid : '', ts: S.serverTimestamp() });
+    };
+    FB.adminFeedback = async () => {
+      const snap = await S.getDocs(S.query(S.collection(db, 'feedback'), S.orderBy('ts', 'desc'), S.limit(200)));
+      return snap.docs.map(d => { const x = d.data(); return { id: d.id, kind: x.kind || '', name: x.name || '', contact: x.contact || '', message: x.message || '', ts: ms(x.ts) }; });
+    };
+    FB.adminUsers = async (n) => {
+      const snap = await S.getDocs(S.query(S.collection(db, 'users'), S.orderBy('lastActive', 'desc'), S.limit(n || 200)));
+      return snap.docs.map(d => { const x = d.data(); return { uid: d.id, name: x.name || '', email: x.email || '', role: x.role || 'user', createdAt: ms(x.createdAt), lastActive: ms(x.lastActive) }; });
+    };
+    FB.adminReport = async () => {
+      const now = Date.now(), ago = t => S.Timestamp.fromMillis(now - t), DAY = 864e5;
+      const U = S.collection(db, 'users');
+      const cnt = async q => (await S.getCountFromServer(q)).data().count;
+      const [total, active, dau, wau, new7] = await Promise.all([
+        cnt(U),
+        cnt(S.query(U, S.where('lastActive', '>=', ago(3 * 60e3)))),
+        cnt(S.query(U, S.where('lastActive', '>=', ago(DAY)))),
+        cnt(S.query(U, S.where('lastActive', '>=', ago(7 * DAY)))),
+        cnt(S.query(U, S.where('createdAt', '>=', ago(7 * DAY))))
+      ]);
+      const [signSnap, actSnap] = await Promise.all([
+        S.getDocs(S.query(U, S.where('createdAt', '>=', ago(14 * DAY)), S.limit(2000))),
+        S.getDocs(S.query(S.collection(db, 'activity'), S.where('ts', '>=', ago(30 * DAY)), S.orderBy('ts', 'desc'), S.limit(5000)))
+      ]);
+      return {
+        total, active, dau, wau, new7,
+        signups: signSnap.docs.map(d => ms(d.data().createdAt)),
+        events: actSnap.docs.map(d => { const x = d.data(); return { uid: x.uid, type: x.type, value: x.value, ts: ms(x.ts) }; }),
+        eventsCapped: actSnap.size >= 5000
+      };
+    };
+    FB.ok = true;
+  }catch(e){ FB.err = e; console.warn('Firebase አልተጫነም', e); }
+})();
+
+</script>
+</body>
+</html>
