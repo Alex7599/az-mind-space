@@ -152,7 +152,18 @@ async function handleCounsel(request, env) {
   return json({ error: 'upstream', detail: fails.join(' | ') }, 502);
 }
 
-async function handleHealth(env) {
+let lastTest = 0;
+async function handleHealth(env, url) {
+  if (url.searchParams.get('test') === '1') {   /* ምርመራ፦ እውነተኛ የ Gemini ጥሪ (በ 5 ሰከንድ አንድ ጊዜ) */
+    if (!env.GEMINI_API_KEY) return json({ ok: false, step: 'key', error: 'GEMINI_API_KEY አልገባም' });
+    if (Date.now() - lastTest < 5000) return json({ ok: false, step: 'wait', error: 'ከ5 ሰከንድ በኋላ እንደገና ሞክር' });
+    lastTest = Date.now();
+    try {
+      const t = await PROVIDERS.gemini(env, 'Reply in Amharic only, one short sentence.', [{ role: 'user', content: 'ሰላም' }]);
+      return json({ ok: true, step: 'gemini', reply: t.slice(0, 120), amharic: hasAm(t) });
+    } catch (e) { return json({ ok: false, step: 'gemini', error: String(e.message || e).slice(0, 500) }); }
+  }
+
   const providers = Object.keys(KEYS).filter(p => env[KEYS[p]]);
   return json({ ok: true, ai: providers.length > 0, providers, project: env.FIREBASE_PROJECT || 'happy-c79ff' });
 }
@@ -160,7 +171,7 @@ async function handleHealth(env) {
 export default {
   async fetch(request, env) {
     const path = new URL(request.url).pathname.replace(/\/+$/, '');
-    if (path === '/api/health') return handleHealth(env);
+    if (path === '/api/health') return handleHealth(env, new URL(request.url));
     if (path === '/api/counsel') {
       if (request.method === 'OPTIONS') return new Response(null, { status: 204 });
       if (request.method !== 'POST') return json({ error: 'method' }, 405);
