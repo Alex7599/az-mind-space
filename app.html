@@ -2785,7 +2785,7 @@ const CS_STORY_TOPIC = {
 <script>
 /* ===== አማካሪ: ከአባሉ ጋር የሚደረግ ውይይት ===== */
 const CS_KEY = 'mindspace_v6_counsel2', CS_GK = 'mindspace_v6_cs_gender';
-const CS_AI_URL = ''; /* አማራጭ፦ የ Cloud Function አድራሻ (README ይመልከቱ)። ባዶ ከሆነ ውስጣዊው ሞተር ይሠራል */
+const CS_AI_URL = '/api/counsel'; /* Cloudflare Pages Worker (_worker.js) — የ AI ቁልፍ በ Cloudflare ውስጥ ብቻ ነው */
 const csNewSt = () => ({topic:null, mood:null, turns:0, tries:0, seen:[], used:{}, advised:0, offered:false, g: store.get(CS_GK, null)});
 let cs = {log:[], st:csNewSt()}, csBusy = false;
 const csGen = () => (cs.st && cs.st.g) || 'm';
