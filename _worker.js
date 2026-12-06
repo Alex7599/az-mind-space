@@ -28,7 +28,7 @@ const b64uToJson = s => JSON.parse(new TextDecoder().decode(b64uToBytes(s)));
 let jwksCache = { at: 0, keys: [] };
 async function getKeys() {
   if (Date.now() - jwksCache.at < 3600e3 && jwksCache.keys.length) return jwksCache.keys;
-  const r = await fetch(JWKS_URL, { cf: { cacheTtl: 3600, cacheEverything: true } });
+  const r = await fetch(JWKS_URL, { signal: AbortSignal.timeout(5000), cf: { cacheTtl: 3600, cacheEverything: true } });
   if (!r.ok) throw new Error('jwks');
   jwksCache = { at: Date.now(), keys: (await r.json()).keys || [] };
   return jwksCache.keys;
@@ -93,7 +93,7 @@ async function geminiModels(env) {
   const fixed = [env.GEMINI_MODEL].filter(Boolean);
   if (Date.now() - modelCache.at > 6 * 3600e3 || !modelCache.list.length) {
     try {
-      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { headers: { 'x-goog-api-key': env.GEMINI_API_KEY } });
+      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { signal: AbortSignal.timeout(4000), headers: { 'x-goog-api-key': env.GEMINI_API_KEY } });
       if (r.ok) {
         const j = await r.json();
         const ver = n => { const m = n.match(/gemini-(\d+(?:\.\d+)?)/); return m ? parseFloat(m[1]) : 0; };
@@ -102,11 +102,13 @@ async function geminiModels(env) {
           .filter(n => /^gemini-[\d.]+-flash(-latest)?$/.test(n) || /^gemini-[\d.]+-flash-preview/.test(n) || n === 'gemini-flash-latest')
           .filter(n => !/image|tts|audio|live|lite|thinking|exp/.test(n))
           .sort((a, b) => (/preview/.test(a) - /preview/.test(b)) || (ver(b) - ver(a)));
-        if (list.length) modelCache = { at: Date.now(), list: list.slice(0, 4) };
+        list.sort((a, b) => (/^gemini-2\.5-flash$/.test(b) - /^gemini-2\.5-flash$/.test(a)));   /* ፈጣኑ መጀመሪያ */
+        const lite = (j.models || []).map(m => String(m.name || '').replace(/^models\//, '')).filter(n => /^gemini-[\d.]+-flash-lite$/.test(n)).sort((a, b) => ver(b) - ver(a))[0];
+        if (list.length) modelCache = { at: Date.now(), list: [...list.slice(0, 3), ...(lite ? [lite] : [])] };
       }
     } catch (e) { /* ዝርዝሩ ካልተገኘ ከታች ያሉት ተጠባባቂዎች */ }
   }
-  return [...new Set([...fixed, ...modelCache.list, 'gemini-flash-latest', 'gemini-2.5-flash'])].slice(0, 6);
+  return [...new Set([...fixed, ...modelCache.list, 'gemini-2.5-flash', 'gemini-flash-latest'])].slice(0, 5);
 }
 
 /* ---------- አቅራቢዎች ---------- */
@@ -115,13 +117,13 @@ const PROVIDERS = {
     const models = await geminiModels(env);
     const errs = [], t0 = Date.now(); let noThink = false;
     for (const model of models) {
-      if (Date.now() - t0 > 20000) { errs.push('time budget'); break; }   /* ደንበኛው ረጅም እንዳይጠብቅ */
+      if (Date.now() - t0 > 13000) { errs.push('time budget'); break; }   /* ደንበኛው ረጅም እንዳይጠብቅ */
       for (let attempt = 0; attempt < 2; attempt++) {
         try {
           const gen = { temperature: 0.8, maxOutputTokens: 700 };
           if (!noThink) gen.thinkingConfig = /2\.5/.test(model) ? { thinkingBudget: 0 } : { thinkingLevel: 'low' };   /* ፈጣን መልስ፦ ረጅም ማሰብን ይቀንሳል */
           const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
-            method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
+            method: 'POST', signal: AbortSignal.timeout(9000), headers: { 'content-type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
             body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: msgs.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })), generationConfig: gen })
           });
           if (!r.ok) {
@@ -135,7 +137,7 @@ const PROVIDERS = {
         } catch (e) {
           if (e.status === 400 && !noThink) { noThink = true; attempt--; continue; }   /* የ thinking ቅንብር ካልተደገፈ ያለሱ */
           if ((e.status === 503 || e.status === 429) && attempt === 0) { await new Promise(r => setTimeout(r, 500)); continue; }   /* ጊዜያዊ ጭንቀት — አንድ ጊዜ እንደገና */
-          errs.push(String(e.message || e)); break;
+          errs.push(model + ' ' + (e.name === 'TimeoutError' || e.name === 'AbortError' ? 'timeout 9s' : String(e.message || e))); break;
         }
       }
     }
