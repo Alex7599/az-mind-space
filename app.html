@@ -477,8 +477,8 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
       <div id="section-counsel" class="page-section">
   <div class="card cs-card">
     <div class="cs-head">
-      <div><h2 class="section-title" style="margin:0">💬 አማካሪ</h2><small class="muted">ከልብህ ተነጋገር፤ ውይይቱ በአካውንትህ ስር በ Firestore ይቀመጣል (ባለቤቱ አንተ ብቻ)። AI ሁነታ ከበራ መልእክቶች ለመልስ ወደ AI አገልግሎት ይላካሉ።</small></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-secondary btn-sm" id="cs-ai-btn" type="button" onclick="csAiToggle()">🤖 AI</button><button class="btn btn-ghost btn-sm" type="button" onclick="csNew()">🔄 አዲስ ውይይት</button></div>
+      <div><h2 class="section-title" style="margin:0">💬 አማካሪ</h2><small class="muted">ከልብህ ተነጋገር፤ ውይይቱ በአካውንትህ ስር በ Firestore ይቀመጣል (ባለቤቱ አንተ ብቻ)። መልሶቹ በ Gemini AI ይዘጋጃሉ፤ ለዚህ የምትጽፋቸው የውይይት መልእክቶች (ስምህ፣ ኢሜይልህና የግል ማስታወሻህ ሳይሆኑ) ወደ AI አገልግሎት ይላካሉ።</small></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" type="button" onclick="csNew()">🔄 አዲስ ውይይት</button></div>
     </div>
     <details id="cs-hist-wrap" class="cs-hist"><summary>📚 ያለፉ ውይይቶች <small id="cs-cloud" class="muted"></small></summary><div id="cs-history"></div></details>
     <div class="cs-log" id="cs-log" aria-live="polite"></div>
@@ -2941,8 +2941,8 @@ async function csCrisis(){
 }
 /* ===== እውነተኛ AI ሁነታ ===== */
 const CS_AIK = 'mindspace_v6_cs_ai';
-const CS_AI_FREE = ['https://text.pollinations.ai/openai'];   /* ነፃ ይፋዊ አገልግሎት (ቁልፍ አያስፈልገውም) */
-const csAiOn = () => store.get(CS_AIK, null) === 'on';
+const CS_AI_FREE = [];   /* ሌላ ውጫዊ አገልግሎት የለም — Gemini ብቻ (በራስህ /api/counsel በኩል) */   /* ነፃ ይፋዊ አገልግሎት (ቁልፍ አያስፈልገውም) */
+const csAiOn = () => true;   /* ሁልጊዜ በ AI (Gemini) */
 function csSystemPrompt(){
   const g = csGen(), st = cs.st;
   const addr = g === 'f' ? 'The user is a woman: use feminine Amharic address (ሽ / ሽው forms, e.g. "ተሰማሽ", "ንገሪኝ").' : g === 'm' ? 'The user is a man: use masculine Amharic address (e.g. "ተሰማህ", "ንገረኝ").' : 'The user\'s gender is unknown: prefer neutral wording, avoid gendered verb endings where possible.';
@@ -2997,15 +2997,9 @@ async function csAiTurn(userText, extra){
     csChips(CS_TALK_CHIPS()); return true;
   }catch(e){ t.remove(); return false; }
 }
-function csAiLabel(){ const b = $('cs-ai-btn'); if(b){ b.textContent = csAiOn() ? '🤖 AI: በራ' : '🤖 AI: ጠፍቷል'; b.setAttribute('aria-pressed', csAiOn()); } }
-async function csAiAsk(){
-  const ok = await showModal({title:'🤖 የ AI ሁነታ ልክፈት?', msg:'AI ሁነታ ሲበራ የምትጽፋቸው የውይይት መልእክቶች መልስ ለማዘጋጀት ወደ ውጫዊ AI አገልግሎት ይላካሉ። ስምህ፣ ኢሜይልህና የግል ማስታወሻህ አይላኩም። ካልፈለግህ ውይይቱ በዚህ መሣሪያ ብቻ ይቆያል (መረዳቱ ግን ውስን ይሆናል)።', confirmText:'አብራ', cancelText:'አይ፣ በመሣሪያዬ ብቻ'});
-  store.set(CS_AIK, ok ? 'on' : 'off'); csAiLabel(); return ok;
-}
-async function csAiToggle(){
-  if(csAiOn()){ store.set(CS_AIK, 'off'); csAiLabel(); toast('AI ጠፍቷል፤ መልእክቶችህ ወደ AI አገልግሎት አይላኩም'); }
-  else { const ok = await csAiAsk(); if(ok) toast('AI በራ', 'ok'); }
-}
+function csAiLabel(){}
+async function csAiAsk(){ return true; }
+function csAiFailMsg(){ return '😔 ይቅርታ፣ አሁን ከ AI ጋር መገናኘት አልተቻለም። ትንሽ ቆይተህ መልእክትህን እንደገና ላክ።' + (window.csAiErr ? ' (ምክንያት፦ ' + String(window.csAiErr).slice(0, 260) + ')' : ''); }
 async function csHandle(text, id){
   if(csBusy) return; csBusy = true;
   try{
@@ -3020,20 +3014,14 @@ async function csHandle(text, id){
     if(!id && COUNSEL_CRISIS.test(text)){ await csCrisis(); return; }
     if(id === 'cont'){ await csSay('እሰማሃለሁ። ምን እየተሰማህ እንዳለ {ንገረኝ|ንገሪኝ}።'); csChips([]); return; }
     if(id === 'advice'){
-      if(csAiOn() && await csAiTurn(text, 'እባክህ ከሁኔታዬ ጋር የሚሄዱ አንድ ወይም ሁለት ትናንሽ ተግባራዊ ምክሮችን ስጠኝ።')) return;
-      if(!st.topic && !st.mood) st.mood = 'stress'; await csAdviceMsg(); return; }
+      if(!(await csAiTurn(text, 'እባክህ ከሁኔታዬ ጋር የሚሄዱ አንድ ወይም ሁለት ትናንሽ ተግባራዊ ምክሮችን ስጠኝ።'))) await csSay(csAiFailMsg(), 300); return; }
     if(id === 'story'){
-      if(csAiOn() && await csAiTurn(text, 'ከሁኔታዬ ጋር የሚመሳሰል ያጋጠመውን የአንድ እውነተኛ ሰው አንድ አጭር ታሪክ ንገረኝ።')) return;
-      if(!st.topic && !st.mood) st.mood = 'sad'; await csStoryFlow(); return; }
+      if(!(await csAiTurn(text, 'ከሁኔታዬ ጋር የሚመሳሰል ያጋጠመውን የአንድ እውነተኛ ሰው አንድ አጭር ታሪክ ንገረኝ።'))) await csSay(csAiFailMsg(), 300); return; }
     if(id === 'nostory'){ st.offered = true; await csSay('እሺ። ስለዚህ ጉዳይ ማውራታችንን እንቀጥል — ሌላ የሚሰማህ ነገር አለ?'); csChips(CS_TALK_CHIPS()); return; }
     if(id && id.indexOf('m:') === 0){ const m = id.slice(2); const mt = COUNSEL_MOODS[m] || text; st.mood = m;
-      if(csAiOn() && await csAiTurn(mt)) return;
-      await csReply(mt, m); return; }
-    if(csAiOn() && !(st.turns === 0 && text.length < 3)){
-      if(await csAiTurn(text)) return;
-      if(!st.aiFailNote){ st.aiFailNote = true; await csSay('(የ AI አገልግሎት አሁን አልተገኘም፤ ለጊዜው በውስጣዊ ሁነታ እየመለስኩ ነው።' + (window.csAiErr ? ' ምክንያት፦ ' + String(window.csAiErr).slice(0, 260) : '') + ')', 300); }
-    }
-    await csReply(text);
+      if(!(await csAiTurn(mt))) await csSay(csAiFailMsg(), 300); return; }
+    if(!(await csAiTurn(text))) await csSay(csAiFailMsg(), 300);
+    return;
   } finally { csBusy = false; }
 }
 function csChip(id, label){ csHandle(label, id); }

@@ -89,16 +89,24 @@ function normalizeMessages(list) {
 /* ---------- አቅራቢዎች ---------- */
 const PROVIDERS = {
   async gemini(env, sys, msgs) {
-    const model = env.GEMINI_MODEL || DEFAULTS.gemini;
-    const gen = { temperature: 0.8, maxOutputTokens: MAX_TOKENS + 300 };
-    if (/2\.5/.test(model)) gen.thinkingConfig = { thinkingBudget: 0 };
-    const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
-      method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: msgs.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })), generationConfig: gen })
-    });
-    if (!r.ok) throw new Error('gemini ' + r.status + ' ' + (await r.text()).slice(0, 200));
-    const j = await r.json();
-    return ((j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || []).map(p => p.text || '').join('').trim();
+    const models = [env.GEMINI_MODEL || DEFAULTS.gemini, 'gemini-2.0-flash', 'gemini-flash-latest'].filter((m, i, l) => l.indexOf(m) === i);
+    const errs = [];
+    for (const model of models) {
+      try {
+        const gen = { temperature: 0.8, maxOutputTokens: MAX_TOKENS + 300 };
+        if (/2\.5/.test(model)) gen.thinkingConfig = { thinkingBudget: 0 };
+        const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
+          method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
+          body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: msgs.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })), generationConfig: gen })
+        });
+        if (!r.ok) throw new Error(model + ' ' + r.status + ' ' + (await r.text()).replace(/\s+/g, ' ').slice(0, 160));
+        const j = await r.json();
+        const t = ((j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || []).map(p => p.text || '').join('').trim();
+        if (!t) throw new Error(model + ' empty' + (j.promptFeedback && j.promptFeedback.blockReason ? ' ' + j.promptFeedback.blockReason : ''));
+        return t;
+      } catch (e) { errs.push(String(e.message || e)); }
+    }
+    throw new Error(errs.join(' ; ').slice(0, 420));
   },
   async groq(env, sys, msgs) {
     const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
@@ -123,7 +131,7 @@ const KEYS = { gemini: 'GEMINI_API_KEY', groq: 'GROQ_API_KEY', anthropic: 'ANTHR
 const clean = t => String(t || '').replace(/\*\*/g, '').replace(/^#+\s*/gm, '').trim();
 
 async function handleCounsel(request, env) {
-  const order = String(env.AI_ORDER || 'gemini,groq,anthropic').split(',').map(s => s.trim().toLowerCase()).filter(p => PROVIDERS[p] && env[KEYS[p]]);
+  const order = String(env.AI_ORDER || 'gemini').split(',').map(s => s.trim().toLowerCase()).filter(p => PROVIDERS[p] && env[KEYS[p]]);
   if (!order.length) return json({ error: 'not-configured' }, 500);
   const project = env.FIREBASE_PROJECT || 'happy-c79ff';
   let uid;
@@ -139,7 +147,7 @@ async function handleCounsel(request, env) {
       const reply = clean(await PROVIDERS[p](env, sys, msgs));
       if (reply && hasAm(reply)) return json({ reply, provider: p });
       fails.push(p + ': reply not Amharic');
-    } catch (e) { console.log('provider failed', String(e).slice(0, 300)); fails.push(String(e.message || e).slice(0, 220)); }
+    } catch (e) { console.log('provider failed', String(e).slice(0, 300)); fails.push(String(e.message || e).slice(0, 420)); }
   }
   return json({ error: 'upstream', detail: fails.join(' | ') }, 502);
 }
