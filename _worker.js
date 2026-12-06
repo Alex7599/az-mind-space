@@ -86,27 +86,58 @@ function normalizeMessages(list) {
   return out;
 }
 
+
+/* ከ Google ዝርዝር ላይ አሁን ያሉትን የ flash ሞዴሎች በራሱ ይመርጣል (የሞዴል ስሞች ሲቀየሩ እንዳይሰበር) */
+let modelCache = { at: 0, list: [] };
+async function geminiModels(env) {
+  const fixed = [env.GEMINI_MODEL].filter(Boolean);
+  if (Date.now() - modelCache.at > 6 * 3600e3 || !modelCache.list.length) {
+    try {
+      const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', { headers: { 'x-goog-api-key': env.GEMINI_API_KEY } });
+      if (r.ok) {
+        const j = await r.json();
+        const ver = n => { const m = n.match(/gemini-(\d+(?:\.\d+)?)/); return m ? parseFloat(m[1]) : 0; };
+        const list = (j.models || []).filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
+          .map(m => String(m.name || '').replace(/^models\//, ''))
+          .filter(n => /^gemini-[\d.]+-flash(-latest)?$/.test(n) || /^gemini-[\d.]+-flash-preview/.test(n) || n === 'gemini-flash-latest')
+          .filter(n => !/image|tts|audio|live|lite|thinking|exp/.test(n))
+          .sort((a, b) => (/preview/.test(a) - /preview/.test(b)) || (ver(b) - ver(a)));
+        if (list.length) modelCache = { at: Date.now(), list: list.slice(0, 4) };
+      }
+    } catch (e) { /* ዝርዝሩ ካልተገኘ ከታች ያሉት ተጠባባቂዎች */ }
+  }
+  return [...new Set([...fixed, ...modelCache.list, 'gemini-flash-latest', 'gemini-2.5-flash'])].slice(0, 6);
+}
+
 /* ---------- አቅራቢዎች ---------- */
 const PROVIDERS = {
   async gemini(env, sys, msgs) {
-    const models = [env.GEMINI_MODEL || DEFAULTS.gemini, 'gemini-2.0-flash', 'gemini-flash-latest'].filter((m, i, l) => l.indexOf(m) === i);
+    const models = await geminiModels(env);
     const errs = [];
     for (const model of models) {
-      try {
-        const gen = { temperature: 0.8, maxOutputTokens: MAX_TOKENS + 300 };
-        if (/2\.5/.test(model)) gen.thinkingConfig = { thinkingBudget: 0 };
-        const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
-          method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
-          body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: msgs.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })), generationConfig: gen })
-        });
-        if (!r.ok) throw new Error(model + ' ' + r.status + ' ' + (await r.text()).replace(/\s+/g, ' ').slice(0, 160));
-        const j = await r.json();
-        const t = ((j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || []).map(p => p.text || '').join('').trim();
-        if (!t) throw new Error(model + ' empty' + (j.promptFeedback && j.promptFeedback.blockReason ? ' ' + j.promptFeedback.blockReason : ''));
-        return t;
-      } catch (e) { errs.push(String(e.message || e)); }
+      for (let attempt = 0; attempt < 2; attempt++) {
+        try {
+          const gen = { temperature: 0.8, maxOutputTokens: /2\.5/.test(model) ? 800 : 1600 };
+          if (/2\.5/.test(model)) gen.thinkingConfig = { thinkingBudget: 0 };
+          const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
+            method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
+            body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: msgs.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })), generationConfig: gen })
+          });
+          if (!r.ok) {
+            const body = (await r.text()).replace(/\s+/g, ' ');
+            const err = new Error(model + ' ' + r.status + ' ' + body.slice(0, 90)); err.status = r.status; throw err;
+          }
+          const j = await r.json();
+          const t = ((j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || []).filter(p => !p.thought).map(p => p.text || '').join('').trim();
+          if (!t) throw new Error(model + ' empty' + (j.promptFeedback && j.promptFeedback.blockReason ? ' ' + j.promptFeedback.blockReason : ''));
+          return t;
+        } catch (e) {
+          if ((e.status === 503 || e.status === 429) && attempt === 0) { await new Promise(r => setTimeout(r, 900)); continue; }   /* ጊዜያዊ ጭንቀት — አንድ ጊዜ እንደገና */
+          errs.push(String(e.message || e)); break;
+        }
+      }
     }
-    throw new Error(errs.join(' ; ').slice(0, 420));
+    throw new Error(errs.join(' ; ').slice(0, 450));
   },
   async groq(env, sys, msgs) {
     const r = await fetch('https://api.groq.com/openai/v1/chat/completions', {
