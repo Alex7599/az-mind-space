@@ -113,12 +113,13 @@ async function geminiModels(env) {
 const PROVIDERS = {
   async gemini(env, sys, msgs) {
     const models = await geminiModels(env);
-    const errs = [];
+    const errs = [], t0 = Date.now(); let noThink = false;
     for (const model of models) {
+      if (Date.now() - t0 > 20000) { errs.push('time budget'); break; }   /* ደንበኛው ረጅም እንዳይጠብቅ */
       for (let attempt = 0; attempt < 2; attempt++) {
         try {
-          const gen = { temperature: 0.8, maxOutputTokens: /2\.5/.test(model) ? 800 : 1600 };
-          if (/2\.5/.test(model)) gen.thinkingConfig = { thinkingBudget: 0 };
+          const gen = { temperature: 0.8, maxOutputTokens: 700 };
+          if (!noThink) gen.thinkingConfig = /2\.5/.test(model) ? { thinkingBudget: 0 } : { thinkingLevel: 'low' };   /* ፈጣን መልስ፦ ረጅም ማሰብን ይቀንሳል */
           const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent', {
             method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': env.GEMINI_API_KEY },
             body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: msgs.map(m => ({ role: m.role === 'assistant' ? 'model' : 'user', parts: [{ text: m.content }] })), generationConfig: gen })
@@ -132,7 +133,8 @@ const PROVIDERS = {
           if (!t) throw new Error(model + ' empty' + (j.promptFeedback && j.promptFeedback.blockReason ? ' ' + j.promptFeedback.blockReason : ''));
           return t;
         } catch (e) {
-          if ((e.status === 503 || e.status === 429) && attempt === 0) { await new Promise(r => setTimeout(r, 900)); continue; }   /* ጊዜያዊ ጭንቀት — አንድ ጊዜ እንደገና */
+          if (e.status === 400 && !noThink) { noThink = true; attempt--; continue; }   /* የ thinking ቅንብር ካልተደገፈ ያለሱ */
+          if ((e.status === 503 || e.status === 429) && attempt === 0) { await new Promise(r => setTimeout(r, 500)); continue; }   /* ጊዜያዊ ጭንቀት — አንድ ጊዜ እንደገና */
           errs.push(String(e.message || e)); break;
         }
       }
@@ -190,8 +192,9 @@ async function handleHealth(env, url) {
     if (Date.now() - lastTest < 5000) return json({ ok: false, step: 'wait', error: 'ከ5 ሰከንድ በኋላ እንደገና ሞክር' });
     lastTest = Date.now();
     try {
+      const t0 = Date.now();
       const t = await PROVIDERS.gemini(env, 'Reply in Amharic only, one short sentence.', [{ role: 'user', content: 'ሰላም' }]);
-      return json({ ok: true, step: 'gemini', reply: t.slice(0, 120), amharic: hasAm(t) });
+      return json({ ok: true, step: 'gemini', ms: Date.now() - t0, model: modelCache.list[0] || '', reply: t.slice(0, 120), amharic: hasAm(t) });
     } catch (e) { return json({ ok: false, step: 'gemini', error: String(e.message || e).slice(0, 500) }); }
   }
 
