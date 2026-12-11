@@ -416,6 +416,69 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
 .social-light .soc{border-color:var(--border);color:var(--text)}
 
 </style>
+<style id="ms2-css">
+/* ===== MS2: ጉዞዬ · ጆርናል · ታሪኮች · ቅንብር · የተረጋጋ ቦታ · ድምፅ ===== */
+.ms-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ms-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.ms-sub{margin:0 0 10px;color:var(--muted);font-size:.9rem;line-height:1.6}
+.ms-field{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--input);color:var(--text);font:inherit}
+textarea.ms-field{min-height:110px;resize:vertical;line-height:1.7}
+.ms-lbl{display:block;font-weight:600;margin:12px 0 6px;font-size:.92rem}
+.ms-chip{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:999px;padding:7px 13px;cursor:pointer;font:inherit;font-size:.88rem;line-height:1.2}
+.ms-chip.on{background:linear-gradient(135deg,var(--lapis),var(--lapis-2));color:#fff;border-color:transparent}
+.ms-chips{display:flex;gap:8px;flex-wrap:wrap}
+.ms-moods{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.ms-moods button{border:2px solid var(--border);background:var(--card);color:var(--text);border-radius:var(--radius-md);padding:10px 2px;cursor:pointer;font:inherit;font-size:.78rem}
+.ms-moods button .em{display:block;font-size:1.7rem;margin-bottom:2px}
+.ms-moods button.on{border-color:var(--primary-light);background:var(--soft)}
+.ms-box{background:var(--soft);border:1px solid var(--border);border-radius:var(--radius-md);padding:14px;line-height:1.75}
+.ms-badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:700}
+.ms-badge.real{background:#dcfce7;color:#14532d}.ms-badge.fic{background:#fef3c7;color:#7c2d12}
+.ms-badge.lock{background:var(--soft2);color:var(--text)}
+.ms-badge.warn{background:#fee2e2;color:#7f1d1d}
+.ms-act{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--border)}
+.ms-act:last-child{border-bottom:none}
+.ms-act input{margin-top:5px;transform:scale(1.25)}
+.ms-act.done span{text-decoration:line-through;opacity:.6}
+.ms-tl{display:flex;align-items:flex-end;gap:4px;height:96px;margin:6px 0 10px}
+.ms-tl i{flex:1;border-radius:5px 5px 0 0;background:linear-gradient(180deg,var(--lapis-2),var(--lapis));min-height:6px;opacity:.9}
+.ms-tl i.none{background:var(--soft2);opacity:.6}
+.ms-item{border:1px solid var(--border);background:var(--card);border-radius:var(--radius-md);padding:12px 14px;margin-bottom:10px}
+.ms-item h4{margin:0 0 4px;font-size:1rem}
+.ms-item p{margin:6px 0;white-space:pre-wrap;line-height:1.7;word-break:break-word}
+.ms-item .ms-meta{font-size:.8rem;color:var(--muted)}
+.ms-ref{border-left:4px solid var(--accent);background:var(--soft);padding:9px 12px;border-radius:0 10px 10px 0;margin-top:8px;font-size:.93rem}
+.ms-empty{padding:18px;text-align:center;color:var(--muted)}
+.ms-err{color:var(--danger,#b91c1c);font-size:.88rem}
+.ms-load{display:inline-block;width:14px;height:14px;border:2px solid var(--border);border-top-color:var(--primary-light);border-radius:50%;animation:msspin .8s linear infinite;vertical-align:-2px;margin-inline-end:6px}
+@keyframes msspin{to{transform:rotate(360deg)}}
+.ms-persona{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.ms-persona label{display:block;border:2px solid var(--border);border-radius:var(--radius-md);padding:10px 12px;cursor:pointer;background:var(--card)}
+.ms-persona label.on{border-color:var(--primary-light);background:var(--soft)}
+.ms-persona small{display:block;color:var(--muted);margin-top:2px;line-height:1.5}
+.ms-sw{display:flex;align-items:center;gap:10px;padding:8px 0}
+.ms-sw input{transform:scale(1.35)}
+/* counselor tools */
+.cs-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
+.cs-tools select{padding:7px 10px;border:1px solid var(--border);border-radius:10px;background:var(--input);color:var(--text);font:inherit;font-size:.85rem;max-width:100%}
+.cs-tools .btn-sm{padding:6px 10px}
+.cs-sp{border:none;background:transparent;cursor:pointer;font-size:.95rem;opacity:.65;padding:0 0 0 8px;vertical-align:middle}
+.cs-sp:hover{opacity:1}
+.cs-mic{flex:0 0 auto}
+.cs-mic.rec{background:#b91c1c;animation:mspulse 1.1s infinite}
+@keyframes mspulse{50%{box-shadow:0 0 0 7px rgba(185,28,28,.25)}}
+#cs-memcard .ms-item{border-left:4px solid var(--saffron,#E8A317)}
+/* calm space */
+.cm-circle{width:150px;height:150px;border-radius:50%;margin:16px auto;background:radial-gradient(circle at 35% 30%,var(--lapis-2),var(--lapis));display:grid;place-items:center;color:#fff;font-weight:700;text-align:center;padding:10px;box-sizing:border-box;transform:scale(.62);transition:transform 4s ease-in-out;box-shadow:0 0 32px rgba(74,91,181,.45)}
+.cm-time{text-align:center;color:var(--muted);font-size:.9rem;min-height:1.4em}
+.cm-step{font-size:1.15rem;line-height:1.8;text-align:center;min-height:5.4em;display:grid;place-items:center;padding:6px}
+.cm-bar{height:6px;background:var(--soft2);border-radius:6px;overflow:hidden;margin:8px 0}
+.cm-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--lapis),var(--lapis-2));transition:width 1s linear}
+.cm-aff{font-family:var(--f-display);font-size:1.25rem;line-height:1.8;text-align:center;padding:18px 10px;min-height:4.6em;display:grid;place-items:center}
+@media (max-width:520px){.ms-moods button{font-size:.7rem}.ms-persona{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.cm-circle{transition-duration:.01s!important}.ms-load,.cs-mic.rec{animation:none}}
+
+</style>
 </head>
 <body>
 <div class="boot" id="boot"><div class="boot-box"><div class="brand-mark" style="margin:0 auto 12px">ማ</div><div class="dots">በመጫን ላይ…</div></div></div>
@@ -425,6 +488,9 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
     <nav class="side-nav" aria-label="የአባላት ማውጫ">
       <button type="button" data-tab="home" class="on">🏠 የኔ ቦታ</button>
       <button type="button" data-tab="counsel">💬 አማካሪ</button>
+      <button type="button" data-tab="journey">🧭 የኔ ጉዞ</button>
+      <button type="button" data-tab="journal">📓 ጆርናል</button>
+      <button type="button" data-tab="stories">📖 ታሪኮች</button>
       <button type="button" data-tab="relax">🌿 የመዝናኛ ክፍል</button>
       <button type="button" data-tab="world">🌍 የዓለም ጥበብ</button>
       <button type="button" data-tab="love">💌 የፍቅር መልእክት</button>
@@ -432,6 +498,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
       <button type="button" data-tab="quotes">✨ ጥቅሶች</button>
       <button type="button" data-tab="riddles">🧩 እንቆቅልሽ</button>
       <button type="button" data-tab="diary">📝 ማስታወሻ</button>
+      <button type="button" data-tab="settings">⚙️ ቅንብር</button>
       <button type="button" data-tab="profile">👤 መገለጫ</button>
     </nav>
     <div class="side-foot">
@@ -481,10 +548,13 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-ghost btn-sm" type="button" onclick="csNew()">🔄 አዲስ ውይይት</button></div>
     </div>
     <details id="cs-hist-wrap" class="cs-hist"><summary>📚 ያለፉ ውይይቶች <small id="cs-cloud" class="muted"></small></summary><div id="cs-history"></div></details>
+    <div class="cs-tools" id="cs-tools"></div>
     <div class="cs-log" id="cs-log" aria-live="polite"></div>
+    <div id="cs-memcard"></div>
     <div class="cs-chips" id="cs-chips"></div>
     <div class="cs-input">
       <textarea id="cs-input" rows="1" placeholder="እዚህ ጻፍ… (ለመላክ Enter)" aria-label="መልእክት"></textarea>
+      <button class="btn btn-secondary cs-mic" id="cs-mic" type="button" aria-label="🎤">🎤</button>
       <button class="btn" type="button" onclick="csSend()" aria-label="ላክ">ላክ ➤</button>
     </div>
     <p class="care-note" style="margin:10px 0 0;font-size:.8rem">ይህ አማካሪ AI እንጂ ሰው፣ ሐኪም ወይም የሥነ ልቦና ባለሙያ አይደለም፤ ሕክምናም ሆነ ምርመራ አይሰጥም። AI ሊሳሳት ይችላል። ከባድ ስሜት ከቀጠለ የጤና ባለሙያ ወይም የምታምነውን ሰው አግኝ።</p>
@@ -573,7 +643,44 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
         <div id="grat-list"></div>
       </div>
     </div>
-  </div>
+      <div class="card" id="cm-breath">
+      <h2 class="section-title" data-i18n="cm_guided"></h2>
+      <p class="ms-sub" data-i18n="cm_guided_sub"></p>
+      <div class="ms-row"><select id="cm-pattern" class="ms-field" style="flex:1;min-width:170px"></select><select id="cm-timer" class="ms-field" style="width:auto"></select></div>
+      <div class="cm-circle" id="cm-circle"><span id="cm-phase"></span></div>
+      <div class="cm-time" id="cm-time"></div>
+      <div class="ms-row" style="justify-content:center"><button class="btn" type="button" id="cm-go" data-i18n="cm_start"></button></div>
+    </div>
+    <div class="card" id="cm-mind">
+      <h2 class="section-title" data-i18n="cm_mind"></h2>
+      <p class="ms-sub" data-i18n="cm_mind_sub"></p>
+      <div class="ms-chips" id="cm-sessions"></div>
+      <div id="cm-session-box" style="display:none;margin-top:12px">
+        <div class="cm-step" id="cm-step" aria-live="polite"></div>
+        <div class="cm-bar"><i id="cm-sbar"></i></div>
+        <div class="ms-row" style="justify-content:center">
+          <label class="ms-sw" style="padding:0"><input type="checkbox" id="cm-read"> <span data-i18n="cm_read"></span></label>
+          <button class="btn btn-secondary btn-sm" type="button" id="cm-sstop" data-i18n="cm_stop"></button>
+        </div>
+      </div>
+    </div>
+    <div class="relax-grid">
+      <div class="card" id="cm-aff-card">
+        <h2 class="section-title" data-i18n="cm_aff"></h2>
+        <div class="cm-aff" id="cm-aff"></div>
+        <div class="ms-row" style="justify-content:center">
+          <button class="btn btn-secondary btn-sm" type="button" id="cm-aff-next" data-i18n="cm_next"></button>
+          <button class="btn btn-secondary btn-sm" type="button" id="cm-aff-say" data-i18n="cm_say"></button>
+          <button class="btn btn-secondary btn-sm" type="button" id="cm-aff-ai" data-i18n="cm_ai"></button>
+        </div>
+      </div>
+      <div class="card" id="cm-acts-card">
+        <h2 class="section-title" data-i18n="cm_acts"></h2>
+        <div id="cm-acts"></div>
+      </div>
+    </div>
+
+</div>
 
   <!-- ===== የአድሚን ሪፖርት ===== -->
   
@@ -718,6 +825,139 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.92rem}
   </div>
   <!-- ===== የዓለም ጥበብ ===== -->
   
+      <!-- ===== MS2: ጉዞዬ ===== -->
+      <div id="section-journey" class="page-section">
+        <div class="card">
+          <h2 class="section-title" data-i18n="j_title"></h2>
+          <p class="ms-sub" data-i18n="j_sub"></p>
+          <div class="ms-box" id="j-daily"></div>
+          <div class="ms-row" style="margin-top:10px"><button class="btn btn-secondary btn-sm" type="button" id="j-daily-new" data-i18n="j_new_msg"></button></div>
+        </div>
+        <div class="card" id="j-checkin-card">
+          <h2 class="section-title" data-i18n="j_checkin"></h2>
+          <div id="j-track-off" class="ms-box" style="display:none"><span data-i18n="j_track_off"></span> <button class="btn btn-sm" type="button" id="j-track-on" data-i18n="j_track_enable"></button></div>
+          <div id="j-checkin-body">
+            <div class="ms-moods" id="j-moods" role="radiogroup"></div>
+            <div class="ms-lbl" data-i18n="j_tags"></div>
+            <div class="ms-chips" id="j-tags"></div>
+            <label class="ms-lbl" for="j-note" data-i18n="j_note"></label>
+            <textarea id="j-note" class="ms-field" style="min-height:70px" maxlength="280" data-i18n-ph="j_note_ph"></textarea>
+            <div class="ms-row" style="margin-top:10px"><button class="btn" type="button" id="j-save" data-i18n="j_save"></button><small class="muted" id="j-save-state"></small></div>
+          </div>
+        </div>
+        <div class="card">
+          <h2 class="section-title" data-i18n="j_goals"></h2>
+          <p class="ms-sub" data-i18n="j_goals_sub"></p>
+          <div class="ms-chips" id="j-goals"></div>
+        </div>
+        <div class="card">
+          <h2 class="section-title" data-i18n="j_acts"></h2>
+          <div id="j-acts"></div>
+        </div>
+        <div class="card">
+          <h2 class="section-title" data-i18n="j_timeline"></h2>
+          <div id="j-tl"></div>
+          <div class="ms-row" style="margin-top:12px"><button class="btn btn-secondary" type="button" id="j-week" data-i18n="j_week_btn"></button></div>
+          <div id="j-week-out" class="ms-box" style="display:none;margin-top:12px"></div>
+          <p class="care-note" data-i18n="j_disclaimer"></p>
+        </div>
+      </div>
+
+      <!-- ===== MS2: የግል ጆርናል ===== -->
+      <div id="section-journal" class="page-section">
+        <div class="card">
+          <h2 class="section-title"><span data-i18n="jn_title"></span> <span class="ms-badge lock" data-i18n="jn_private"></span></h2>
+          <p class="ms-sub" data-i18n="jn_sub"></p>
+          <div id="jn-editor" style="display:none" class="ms-box">
+            <div class="ms-row">
+              <div style="flex:1;min-width:140px"><label class="ms-lbl" for="jn-date" data-i18n="jn_date"></label><input type="date" id="jn-date" class="ms-field"></div>
+              <div style="flex:1;min-width:140px"><label class="ms-lbl" for="jn-mood" data-i18n="jn_mood"></label><select id="jn-mood" class="ms-field"></select></div>
+            </div>
+            <label class="ms-lbl" for="jn-ttl" data-i18n="jn_ttl"></label><input type="text" id="jn-ttl" class="ms-field" maxlength="80">
+            <label class="ms-lbl" for="jn-text" data-i18n="jn_text"></label><textarea id="jn-text" class="ms-field" style="min-height:170px" maxlength="8000"></textarea>
+            <div class="ms-row" style="margin-top:10px"><button class="btn" type="button" id="jn-save" data-i18n="jn_save"></button><button class="btn btn-ghost" type="button" id="jn-cancel" data-i18n="cancel"></button></div>
+          </div>
+          <div class="ms-row" id="jn-bar" style="margin-top:6px">
+            <button class="btn" type="button" id="jn-new" data-i18n="jn_new"></button>
+            <input type="search" id="jn-q" class="ms-field" style="flex:1;min-width:150px" data-i18n-ph="jn_search">
+            <select id="jn-fmood" class="ms-field" style="width:auto"></select>
+            <input type="month" id="jn-fmonth" class="ms-field" style="width:auto">
+          </div>
+          <div class="ms-row" style="margin:12px 0 8px;gap:10px">
+            <label style="display:inline-flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" id="jn-all"> <span data-i18n="jn_all"></span></label>
+            <button class="btn btn-secondary btn-sm" type="button" id="jn-exp-txt" disabled data-i18n="jn_exp_txt"></button>
+            <button class="btn btn-secondary btn-sm" type="button" id="jn-exp-json" disabled data-i18n="jn_exp_json"></button>
+            <small class="muted" id="jn-sel-n"></small>
+          </div>
+          <div id="jn-list"></div>
+        </div>
+      </div>
+
+      <!-- ===== MS2: ታሪኮች ===== -->
+      <div id="section-stories" class="page-section">
+        <div class="card">
+          <h2 class="section-title" data-i18n="st_title"></h2>
+          <p class="ms-sub" data-i18n="st_sub"></p>
+          <div class="ms-lbl" data-i18n="st_topic"></div>
+          <div class="ms-chips" id="st-topics"></div>
+          <label class="ms-lbl" for="st-sit" data-i18n="st_sit"></label>
+          <textarea id="st-sit" class="ms-field" style="min-height:80px" maxlength="500" data-i18n-ph="st_sit_ph"></textarea>
+          <label class="ms-lbl" for="st-kind" data-i18n="st_kind"></label>
+          <select id="st-kind" class="ms-field"></select>
+          <div class="ms-row" style="margin-top:12px"><button class="btn" type="button" id="st-go" data-i18n="st_go"></button></div>
+          <div id="st-out" style="margin-top:14px"></div>
+        </div>
+        <div class="card">
+          <h2 class="section-title" data-i18n="st_favs"></h2>
+          <div id="st-favs"></div>
+        </div>
+      </div>
+
+      <!-- ===== MS2: ቅንብር እና ትውስታ ===== -->
+      <div id="section-settings" class="page-section">
+        <div class="card">
+          <h2 class="section-title" data-i18n="se_lang"></h2>
+          <p class="ms-sub" data-i18n="se_lang_sub"></p>
+          <select id="se-lang" class="ms-field"></select>
+        </div>
+        <div class="card">
+          <h2 class="section-title" data-i18n="se_persona"></h2>
+          <div class="ms-persona" id="se-persona"></div>
+        </div>
+        <div class="card">
+          <h2 class="section-title" data-i18n="se_faith"></h2>
+          <p class="ms-sub" data-i18n="se_faith_sub"></p>
+          <select id="se-faith" class="ms-field"></select>
+          <input type="text" id="se-faith-note" class="ms-field" style="margin-top:8px;display:none" maxlength="40" data-i18n-ph="se_faith_note">
+          <label class="ms-sw"><input type="checkbox" id="se-culture"> <span data-i18n="se_culture"></span></label>
+        </div>
+        <div class="card">
+          <h2 class="section-title" data-i18n="se_voice"></h2>
+          <label class="ms-sw"><input type="checkbox" id="se-autospeak"> <span data-i18n="se_autospeak"></span></label>
+          <label class="ms-lbl" for="se-vlang" data-i18n="se_vlang"></label>
+          <select id="se-vlang" class="ms-field"></select>
+          <div class="ms-row" style="margin-top:10px"><button class="btn btn-secondary btn-sm" type="button" id="se-vtest" data-i18n="se_vtest"></button></div>
+          <p class="care-note" id="se-vinfo"></p>
+        </div>
+        <div class="card">
+          <h2 class="section-title"><span data-i18n="se_mem"></span> <span class="ms-badge lock" data-i18n="jn_private"></span></h2>
+          <p class="ms-sub" data-i18n="se_mem_sub"></p>
+          <label class="ms-sw"><input type="checkbox" id="se-memon"> <b data-i18n="se_mem_on"></b></label>
+          <div class="ms-row" style="margin:8px 0"><input type="text" id="se-mem-new" class="ms-field" style="flex:1;min-width:170px" maxlength="200" data-i18n-ph="se_mem_ph"><button class="btn btn-sm" type="button" id="se-mem-add" data-i18n="se_mem_add"></button></div>
+          <div id="se-mem-list"></div>
+        </div>
+        <div class="card">
+          <h2 class="section-title" data-i18n="se_data"></h2>
+          <p class="ms-sub" data-i18n="se_data_sub"></p>
+          <div class="ms-row">
+            <button class="btn btn-secondary btn-sm" type="button" data-wipe="journal" data-i18n="se_wipe_journal"></button>
+            <button class="btn btn-secondary btn-sm" type="button" data-wipe="checkins" data-i18n="se_wipe_checkins"></button>
+            <button class="btn btn-secondary btn-sm" type="button" data-wipe="favs" data-i18n="se_wipe_favs"></button>
+            <button class="btn btn-danger btn-sm" type="button" data-wipe="all" data-i18n="se_wipe_all"></button>
+          </div>
+        </div>
+      </div>
+
       <div id="section-profile" class="page-section">
         <div class="card">
           <h2 class="section-title">👤 መገለጫ</h2>
@@ -2965,8 +3205,8 @@ async function csAiRequest(extra){
   if(CS_AI_URL){
     try{
       const tok = (window.FB && FB.idToken) ? await FB.idToken() : '';
-      const r = await withTimeout(fetch(CS_AI_URL, {method:'POST', headers:{'Content-Type':'application/json', 'Authorization':'Bearer ' + tok}, body: JSON.stringify({messages: hist, gender: csGen(), topic: (cs.st && cs.st.topic) || ''})}), 30000);
-      if(r.ok){ const j = await r.json(); if(j.reply && csHasAm(j.reply)) return String(j.reply).trim(); }
+      const r = await withTimeout(fetch(CS_AI_URL, {method:'POST', headers:{'Content-Type':'application/json', 'Authorization':'Bearer ' + tok}, body: JSON.stringify(Object.assign({messages: hist, gender: csGen(), topic: (cs.st && cs.st.topic) || ''}, (window.MS2 ? MS2.chatCtx() : {})))}), 30000);
+      if(r.ok){ const j = await r.json(); if(j.reply && (window.MS2 || csHasAm(j.reply))) return String(j.reply).trim(); }
       else { let d = ''; try{ const j = await r.json(); d = (j.error || '') + (j.detail ? ' · ' + j.detail : ''); }catch(_){} window.csAiErr = r.status + ' ' + d; console.warn('custom AI status', window.csAiErr); }
       if(r.ok && !window.csAiErr) window.csAiErr = 'reply-not-amharic';
     }catch(e){ window.csAiErr = 'network: ' + String(e && e.message || e).slice(0, 80); console.warn('custom AI', e); }
@@ -2994,7 +3234,7 @@ async function csAiTurn(userText, extra){
     const reply = await csAiRequest(extra);
     t.remove(); cs.st.turns++; cs.log.push({r:'b', t:reply}); box.insertAdjacentHTML('beforeend', csBubble({r:'b', t:reply})); csSave(); csScroll();
     if(cs.st.turns >= 3 && !cs.st.aiHint){ cs.st.aiHint = true; }
-    csChips(CS_TALK_CHIPS()); return true;
+    csChips(CS_TALK_CHIPS()); try{ MS2.afterReply(reply); }catch(_){} return true;
   }catch(e){ t.remove(); return false; }
 }
 function csAiLabel(){}
@@ -3119,14 +3359,15 @@ function cloudStart(){ cloudSyncNotes(); cloudLoadChats(); }
 </script>
 <script>
 /* ===== member app shell ===== */
-const TAB_TITLES = {home:'የኔ ቦታ', counsel:'አማካሪ', relax:'የመዝናኛ ክፍል', world:'የዓለም ጥበብ', love:'የፍቅር መልእክት', condolence:'የኃዘን መግለጫ', quotes:'ጥቅሶች', riddles:'እንቆቅልሽ', diary:'ማስታወሻ', profile:'መገለጫ'};
+const TAB_TITLES = {home:'የኔ ቦታ', counsel:'አማካሪ', relax:'የመዝናኛ ክፍል', world:'የዓለም ጥበብ', love:'የፍቅር መልእክት', condolence:'የኃዘን መግለጫ', quotes:'ጥቅሶች', riddles:'እንቆቅልሽ', diary:'ማስታወሻ', profile:'መገለጫ', journey:'የኔ ጉዞ', journal:'ጆርናል', stories:'ታሪኮች', settings:'ቅንብር'};
 let appSession = null, hbTimer = null;
 function showTab(name){
   if(!TAB_TITLES[name]) name = 'home';
-  if(name !== 'relax'){ try{ stopBreathing(); stopBubbles(); stopSound(); }catch(e){} }
+  if(name !== 'relax'){ try{ stopBreathing(); stopBubbles(); stopSound(); }catch(e){} try{ window.MS2 && MS2.calmStop(); }catch(e){} }
   document.querySelectorAll('.page-section').forEach(s => s.classList.toggle('active', s.id === 'section-' + name));
   document.querySelectorAll('.side-nav [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
-  $('tab-title').textContent = TAB_TITLES[name];
+  $('tab-title').textContent = (window.MS2 && MS2.title(name)) || TAB_TITLES[name];
+  try{ window.MS2 && MS2.onTab(name); }catch(e){ console.error(e); }
   if(name === 'home') updateDash();
   if(name === 'world' && !$('world-results').innerHTML.trim()) { try{ searchTopic('life'); }catch(e){} }
   window.scrollTo(0, 0);
@@ -3175,7 +3416,7 @@ function startApp(s){
   fillProfile(s);
   renderQuoteOfTheDay(); renderAllQuotes(); initRiddlesSystem(); initRelax(); renderMoodButtons();
   try{ renderGratitude(); onDraftInputRestore(); renderDiaryNotes(); }catch(e){}
-  loadAdvice(); initWorld(); initLove(); initCondolence(); try{ initCounsel(); }catch(e){ console.error(e); } try{ cloudStart(); }catch(e){ console.error(e); }
+  loadAdvice(); initWorld(); initLove(); initCondolence(); try{ initCounsel(); }catch(e){ console.error(e); } try{ MS2.init(); }catch(e){ console.error('MS2', e); } try{ cloudStart(); }catch(e){ console.error(e); }
   track('login', '');
   hbTimer = setInterval(() => { if(!document.hidden) FB.heartbeat(); }, 60000);
   document.addEventListener('visibilitychange', () => { if(!document.hidden) FB.heartbeat(); });
@@ -3199,6 +3440,713 @@ async function runSelfTest(){
   }catch(e){ box.textContent = '❌ ' + (e.message || e); }
 }
 
+</script>
+<script>
+/* ===== MS2 i18n: [አማርኛ, English, Afaan Oromoo] ===== */
+const MS_D = {
+  cancel:['ተወው','Cancel','Dhiisi'], save:['አስቀምጥ','Save','Olkaa\'i'], del:['ሰርዝ','Delete','Haqi'], edit:['አርም','Edit','Gulaali'], yes:['አዎ','Yes','Eeyyee'], no:['አይ','No','Lakki'],
+  ok:['እሺ','OK','Tole'], saved:['ተቀምጧል','Saved','Olkaa\'ameera'], deleted:['ተሰርዟል','Deleted','Haqameera'], err:['አልተሳካም','Something went wrong','Rakkoon uumame'],
+  /* nav */
+  nav_home:['🏠 የኔ ቦታ','🏠 My Space','🏠 Iddoo Koo'], nav_counsel:['💬 አማካሪ','💬 Counselor','💬 Gorsaa'], nav_journey:['🧭 ጉዞዬ','🧭 My Journey','🧭 Imala Koo'],
+  nav_journal:['📔 ጆርናል','📔 Journal','📔 Jarnaalii'], nav_stories:['📚 ታሪኮች','📚 Stories','📚 Seenaawwan'], nav_relax:['🌿 የመዝናኛ ክፍል','🌿 Calm Space','🌿 Iddoo Nagaa'],
+  nav_world:['🌍 የዓለም ጥበብ','🌍 World Wisdom','🌍 Ogummaa Addunyaa'], nav_love:['💌 የፍቅር መልእክት','💌 Love Messages','💌 Ergaa Jaalalaa'], nav_condolence:['🕊 ኃዘንና ማጽናኛ','🕊 Comfort','🕊 Gammachiisa'],
+  nav_quotes:['✨ ጥቅሶች','✨ Quotes','✨ Ibsawwan'], nav_riddles:['🧩 እንቆቅልሽ','🧩 Riddles','🧩 Hibboo'], nav_diary:['📝 ማስታወሻ','📝 Notes','📝 Yaadannoo'],
+  nav_settings:['⚙️ ቅንብርና ትውስታ','⚙️ Settings & Memory','⚙️ Qindaa\'inaafi Yaadannoo'], nav_profile:['👤 መገለጫ','👤 Profile','👤 Ibsa Koo'],
+  /* journey */
+  j_title:['🧭 የስሜት ጉዞዬ','🧭 My Emotional Journey','🧭 Imala Miiraa Koo'],
+  j_sub:['ዕለታዊ ምልከታ፣ ትናንሽ ተግባራት እና የሳምንት ማሰላሰል። ይህ ምርመራ ወይም ሕክምና አይደለም።','Daily check-ins, small activities and a weekly reflection. This is not a diagnosis or treatment.','Qorannoo guyyaa, hojiiwwan xixiqqaa fi yaada torbanii. Kun qorannoo yookaan yaalii miti.'],
+  j_new_msg:['🔄 ሌላ መልእክት','🔄 Another message','🔄 Ergaa biraa'],
+  j_checkin:['☀️ የዛሬ ስሜቴ','☀️ How I feel today','☀️ Miira Har\'aa'],
+  j_tags:['ምን እየተሰማህ ነው? (አማራጭ)','What is on your mind? (optional)','Maaltu sii yaadaa jira? (filannoo)'],
+  j_note:['አጭር ማስታወሻ (አማራጭ)','Short note (optional)','Yaadannoo gabaabaa (filannoo)'], j_note_ph:['ዛሬ ምን ተፈጠረ?','What happened today?','Har\'a maaltu ta\'e?'],
+  j_save:['✅ ዛሬን አስቀምጥ','✅ Save today','✅ Har\'a olkaa\'i'],
+  j_track_off:['የስሜት መከታተል ጠፍቷል።','Mood tracking is turned off.','Hordoffii miiraa cufameera.'], j_track_enable:['አብራ','Turn on','Banisi'],
+  j_goals:['🎯 ግቦቼ','🎯 My goals','🎯 Kaayyoowwan Koo'], j_goals_sub:['እስከ 4 ምረጥ፤ ተግባራትና ምክሮች ከነሱ ጋር ይስማማሉ።','Pick up to 4; activities and suggestions will follow them.','Hanga 4 filadhu; hojiiwwanii fi gorsi isaanitti aanu.'],
+  j_acts:['🌱 የዛሬ ተግባሮች','🌱 Today\'s activities','🌱 Hojiiwwan Har\'aa'],
+  j_timeline:['📈 የእድገት ታሪክ','📈 Progress timeline','📈 Seenaa Guddina'], j_empty:['ገና ምንም ምልከታ የለም። የዛሬን ስሜትህ በማስቀመጥ ጀምር።','No check-ins yet. Start by saving how you feel today.','Ammaaf qorannoon hin jiru. Miira har\'aa olkaa\'uun jalqabi.'],
+  j_week_btn:['📊 የሳምንት ማጠቃለያ','📊 Weekly reflection','📊 Cuunfaa Torbanii'], j_week_wait:['በማዘጋጀት ላይ…','Preparing…','Qophaa\'aa jira…'],
+  j_disclaimer:['ይህ ለራስ-ግንዛቤ የሚረዳ መሣሪያ ነው፤ የሕክምና ወይም የሥነ ልቦና ምርመራ አይሰጥም። ከባድ ስሜት ከቀጠለ ባለሙያ ወይም የምታምነውን ሰው አነጋግር።','This is a self-awareness tool, not medical or psychological advice. If heavy feelings continue, talk to a professional or someone you trust.','Kun meeshaa of-hubannoo ti; gorsa yaalaa miti. Yoo miirri ulfaataan itti fufe, ogeessa yookaan nama amantu haasofsiisi.'],
+  j_best:['ምርጥ ቀን','best day','guyyaa gaarii'], j_hard:['ከባዱ ቀን','hardest day','guyyaa ulfaataa'], j_avg:['አማካይ ስሜት','average mood','giddugaleessa'],
+  j_week_local:['ባለፉት {n} ቀናት {n} ምልከታዎችን አስቀምጠሃል፤ አማካይ ስሜትህ {avg}/5 ነው። {extra}ጥረትህ ይቆጠራል — በሚቀጥለው ሳምንትም ትናንሽ ተግባራትን ቀጥል።','In the last days you saved {n} check-ins; your average mood is {avg}/5. {extra}Your effort counts — keep up small activities next week.','Guyyoota darban qorannoo {n} olkaa\'atteetta; giddugaleessi miiraa {avg}/5 dha. {extra}Carraaqqiin kee ni lakkaa\'ama — torban itti aanu hojiiwwan xixiqqaa itti fufi.'],
+  j_week_few:['ገና በቂ መረጃ የለም። በየቀኑ ትንሽ ምልከታ ብታስቀምጥ የሳምንት ማጠቃለያ ይኖርሃል።','Not enough data yet. Save a short check-in each day and you will get a weekly reflection.','Ammaaf odeeffannoon gahaa hin jiru. Guyyaa guyyaan qorannoo gabaabaa olkaa\'i.'],
+  mood1:['በጣም ከባድ','Very hard','Baay\'ee ulfaataa'], mood2:['ከባድ','Hard','Ulfaataa'], mood3:['መካከለኛ','Okay','Giddugaleessa'], mood4:['ጥሩ','Good','Gaarii'], mood5:['በጣም ጥሩ','Great','Baay\'ee gaarii'],
+  tag_tired:['ድካም','Tired','Dhiphachuu'], tag_anxious:['ጭንቀት','Anxious','Yaaddoo'], tag_lonely:['ብቸኝነት','Lonely','Kophummaa'], tag_hopeful:['ተስፋ','Hopeful','Abdii'], tag_grateful:['ምስጋና','Grateful','Galata'], tag_angry:['ቁጣ','Angry','Aariin'], tag_calm:['መረጋጋት','Calm','Tasgabbii'], tag_proud:['ኩራት','Proud','Of-tuulummaa'],
+  g_calm:['መረጋጋት','Calm','Tasgabbii'], g_sleep:['እንቅልፍ','Better sleep','Rafuu'], g_selflove:['ራስን መውደድ','Self-love','Of-jaallachuu'], g_gratitude:['ምስጋና','Gratitude','Galateeffachuu'], g_social:['ግንኙነት','Connection','Hariiroo'], g_focus:['ትኩረት','Focus','Xiyyeeffannoo'], g_energy:['ጉልበት','Energy','Humna'], g_heal:['መፈወስ','Healing','Fayyuu'],
+  /* journal */
+  jn_title:['📔 የግል ስሜት ጆርናል','📔 Private Emotional Journal','📔 Jarnaalii Miiraa Dhuunfaa'], jn_private:['🔒 የግል','🔒 Private','🔒 Dhuunfaa'],
+  jn_sub:['የጻፍከው ለአንተ ብቻ ነው — በአካውንትህ ስር ብቻ ይቀመጣል፤ ማንም (አስተዳዳሪውም) አያየውም።','What you write is for you only — stored under your account; nobody (not even the admin) can read it.','Waan barreessitu kan kee qofa — jalatti olkaa\'ama; namni (bulchaanis) hin arguu.'],
+  jn_date:['ቀን','Date','Guyyaa'], jn_mood:['ስሜት (አማራጭ)','Mood (optional)','Miira (filannoo)'], jn_ttl:['ርዕስ (አማራጭ)','Title (optional)','Mata duree (filannoo)'], jn_text:['ጻፍ','Write','Barreessi'], jn_save:['አስቀምጥ','Save entry','Olkaa\'i'],
+  jn_new:['➕ አዲስ','➕ New','➕ Haaraa'], jn_search:['🔎 ፈልግ…','🔎 Search…','🔎 Barbaadi…'], jn_allmoods:['ሁሉም ስሜቶች','All moods','Miira hunda'], jn_all:['ሁሉንም ምረጥ','Select all','Hunda filadhu'],
+  jn_exp_txt:['⬇️ የተመረጡትን (TXT)','⬇️ Selected (TXT)','⬇️ Kan filatame (TXT)'], jn_exp_json:['⬇️ (JSON)','⬇️ (JSON)','⬇️ (JSON)'], jn_sel:['{n} ተመርጧል','{n} selected','{n} filatameera'],
+  jn_empty:['ምንም ግቤት የለም።','No entries.','Galmeen hin jiru.'], jn_reflect:['✨ AI ማሰላሰል','✨ AI reflection','✨ Yaada AI'], jn_reflecting:['በማሰላሰል ላይ…','Reflecting…','Yaaduu jira…'],
+  jn_reflect_ask:['ይህ ግቤት ለማሰላሰል ብቻ ወደ AI አገልግሎት ይላካል (አይቀመጥም፣ ለማንም አይታይም)። ይቀጥል?','This entry will be sent to the AI service only to produce a reflection (not stored there, not shown to anyone). Continue?','Galmeen kun yaada argachuuf qofa tajaajila AI-tti ergama (hin olkaa\'amu). Itti fufnaa?'],
+  jn_del_ask:['ይህ ግቤት ይሰረዛል። እርግጠኛ ነህ?','Delete this entry? This cannot be undone.','Galmeen kun ni haqama. Mirkanaa\'aa?'], jn_notitle:['(ርዕስ የለም)','(untitled)','(mata duree malee)'], jn_aiLabel:['AI ማሰላሰል፦','AI reflection:','Yaada AI:'],
+  mo_happy:['ደስተኛ','Happy','Gammadaa'], mo_calm:['የተረጋጋ','Calm','Tasgabbaa\'aa'], mo_grateful:['አመስጋኝ','Grateful','Galateeffataa'], mo_hopeful:['ተስፈኛ','Hopeful','Abdachiisaa'], mo_tired:['ደክሞኛል','Tired','Dadhabeera'], mo_anxious:['ተጨንቄያለሁ','Anxious','Yaadda\'eera'], mo_sad:['አዝኛለሁ','Sad','Gaddeera'], mo_angry:['ተናድጃለሁ','Angry','Aareera'], mo_lonely:['ብቸኝነት','Lonely','Kophaa\'eera'],
+  /* stories */
+  st_title:['📚 የታሪክ ማዛመጃ','📚 Story Matching','📚 Seenaa Wal-simsiisuu'], st_sub:['ስሜትህን ወይም ርዕስህን ንገረኝ፤ የሚስማማህን ታሪክ አመጣለሁ። እውነተኛና ልብ ወለድ በግልጽ ተለይተው ይታያሉ።','Tell me your feeling or topic and I will bring a fitting story. Real and fictional stories are clearly labelled.','Miira yookaan mata-duree kee natti himi; seenaa siif ta\'u siif fida. Seenaan dhugaa fi oduu addaan baafamee ibsama.'],
+  st_topic:['ርዕስ ምረጥ','Pick a theme','Mata-duree filadhu'], st_sit:['ሁኔታህን በአጭሩ (አማራጭ)','Your situation (optional)','Haala kee gabaabinaan (filannoo)'], st_sit_ph:['ለምሳሌ፦ ሥራ አጥቻለሁ እና ተስፋ እየቆረጥኩ ነው…','e.g. I lost my job and feel hopeless…','Fkn: Hojii dhabeera, abdii kutadheera…'],
+  st_kind:['የታሪክ አይነት','Story type','Gosa seenaa'], st_k_auto:['ለኔ ይምረጥ','Choose for me','Naaf filadhu'], st_k_real:['እውነተኛ ታሪክ','Real story','Seenaa dhugaa'], st_k_fiction:['ልብ ወለድ (በ AI የተፈጠረ)','Fiction (AI-written)','Oduu (AI barreesse)'],
+  st_go:['📖 ታሪክ ፈልግልኝ','📖 Find me a story','📖 Seenaa naaf barbaadi'], st_wait:['ታሪክ በመፈለግ ላይ…','Finding a story…','Seenaa barbaachaa jira…'],
+  st_real:['✅ እውነተኛ ታሪክ — ዝርዝሩን ከሌላ ምንጭ እንድታረጋግጥ እንመክራለን','✅ Real story — we recommend verifying details elsewhere','✅ Seenaa dhugaa — bal\'inaan iddoo biraatti mirkaneessi'], st_fic:['✍️ በ AI የተፈጠረ ልብ ወለድ — እውነተኛ ሰዎች አይደሉም','✍️ AI-written fiction — not real people','✍️ Oduu AI barreesse — namoota dhugaa miti'],
+  st_fav:['❤️ አስቀምጥ','❤️ Save','❤️ Olkaa\'i'], st_favs:['❤️ የተወደዱ ታሪኮች','❤️ Favorite stories','❤️ Seenaawwan Jaallataman'], st_nofav:['ገና የተቀመጠ ታሪክ የለም።','No saved stories yet.','Seenaan olkaa\'ame hin jiru.'], st_source:['ምንጭ ፍንጭ፦','Source hint:','Ibsa maddaa:'], st_lesson:['ትምህርት፦','Lesson:','Barumsa:'],
+  st_t_hope:['🌅 ተስፋ','🌅 Hope','🌅 Abdii'], st_t_love:['💞 ፍቅር','💞 Love','💞 Jaalala'], st_t_recovery:['🌱 ማገገም','🌱 Recovery','🌱 Fayyuu'], st_t_motivation:['🔥 ተነሳሽነት','🔥 Motivation','🔥 Kaka\'umsa'], st_t_life:['🧭 የሕይወት ትምህርት','🧭 Life lessons','🧭 Barnoota jireenyaa'], st_t_friend:['🤝 ጓደኝነት','🤝 Friendship','🤝 Michummaa'], st_t_grief:['🕊 ኃዘን','🕊 Grief','🕊 Gaddaa'],
+  /* settings */
+  se_lang:['🌐 ቋንቋ','🌐 Language','🌐 Afaan'], se_lang_sub:['ምናሌው፣ አዲሶቹ ክፍሎችና የ AI መልሶች በተመረጠው ቋንቋ ይሆናሉ። «በራስ-ሰር» ሲሆን AI ልክ እንደ ጥያቄህ ቋንቋ ይመልሳል።','Menu, new sections and AI replies follow the chosen language. With "Auto", the AI answers in the language you write in.','Tarreeffamni, kutaaleen haaraa fi deebiin AI afaan filatame hordofu. "Of-keessa" yoo ta\'e AI afaan barreessitu irratti deebisa.'],
+  l_auto:['በራስ-ሰር (የጻፍኩበት ቋንቋ)','Auto (match what I write)','Of-keessa (afaan barreessuu)'], l_am:['አማርኛ','አማርኛ (Amharic)','አማርኛ (Amharic)'], l_en:['English','English','English'], l_om:['Afaan Oromoo','Afaan Oromoo','Afaan Oromoo'],
+  se_persona:['🎭 የውይይት ስታይል','🎭 Conversation style','🎭 Akkaataa Haasaa'],
+  p_friend:['🤗 አሳቢ ጓደኛ','🤗 Caring Friend','🤗 Michuu Of-eeggannoo'], p_friend_d:['ሞቅ ያለ፣ ቅርብ፣ በጥሞና የሚያዳምጥ','Warm, close, truly listens','Ho\'aa, dhiʼeenya, qalbiidhaan dhaggeeffata'],
+  p_mentor:['🦉 ጠቢብ አማካሪ','🦉 Wise Mentor','🦉 Gorsaa Ogeessa'], p_mentor_d:['የተረጋጋ፣ ጥልቅ፣ ትልቁን ምስል የሚያሳይ','Calm, deep, shows the bigger picture','Tasgabbii, gad-fageenya qabu'],
+  p_romantic:['💞 የፍቅር ጉዳይ ረዳት','💞 Romantic Conversation Assistant','💞 Gargaaraa Haasaa Jaalalaa'], p_romantic_d:['በፍቅር ጉዳይ በአክብሮት ይረዳል፤ ፍቅረኛ አይሆንም፣ ጥገኝነትንም አያበረታታም','Respectfully helps with matters of the heart; never a partner, never encourages dependency','Waa\'ee jaalalaa kabajaan gargaara; jaalallee hin ta\'u, hirkattummaas hin jajjabeessu'],
+  p_coach:['🔥 አነሳሽ አሠልጣኝ','🔥 Motivational Coach','🔥 Leenjisaa Kakaasaa'], p_coach_d:['ጉልበት ያለው፣ ተግባራዊ፣ ትንሽ እርምጃ የሚያቀርብ','Energetic, practical, one small step','Humna qabu, hojii irratti xiyyeeffata'],
+  p_listener:['🌙 የተረጋጋ አድማጭ','🌙 Calm Listener','🌙 Dhaggeeffataa Tasgabbaa\'aa'], p_listener_d:['ቀስ ያለ፣ አጭር፣ ቦታ የሚሰጥ','Slow, brief, leaves space','Suuta, gabaabaa, iddoo kenna'],
+  se_faith:['🕊 እምነትና ባህል','🕊 Faith & culture','🕊 Amantaa fi aadaa'], se_faith_sub:['አማራጭ ነው፤ በፍጹም አይገደድም፤ ባልመረጥከው ጊዜ እምነትህን አልገምትም። በማንኛውም ጊዜ መቀየር ትችላለህ።','Optional, never forced; I will not assume your religion. You can change this any time.','Filannoodha, hin dirqamu; amantaa kee hin tilmaamu. Yeroo kamiyyuu geeddaruu dandeessa.'],
+  f_none:['— አልመረጥኩም (ገለልተኛ) —','— Not set (neutral) —','— Hin filanne (giddugaleessa) —'], f_christian:['ክርስትና','Christianity','Kiristaana'], f_muslim:['እስልምና','Islam','Islaamaa'], f_other:['ሌላ የእምነት አመለካከት','Other religious perspective','Amantaa biraa'], f_secular:['እምነት የሌለው አመለካከት','Non-religious perspective','Ilaalcha amantaa malee'], f_universal:['ገለልተኛ ሁለንተናዊ ድጋፍ','Neutral universal support','Deeggarsa waliigalaa giddugaleessa'],
+  se_faith_note:['(አማራጭ) ምን ብለን እንጥራው?','(optional) how would you describe it?','(filannoo) maal jennee waamnu?'], se_culture:['የኢትዮጵያ ባህላዊ ጥበብ (ምሳሌያዊ አነጋገር) አስገባ','Include Ethiopian cultural wisdom (proverbs)','Ogummaa aadaa Itoophiyaa (jecha-dhaaba) hammadhu'],
+  se_voice:['🔊 ድምፅ','🔊 Voice','🔊 Sagalee'], se_autospeak:['የአማካሪውን መልስ በራስ-ሰር አንብብ','Read counselor replies aloud automatically','Deebii gorsaa of-keessa dubbisi'], se_vlang:['የድምፅ ቋንቋ','Voice language','Afaan sagalee'], se_vsame:['እንደ ቋንቋ ቅንብሩ','Same as language setting','Akka qindaa\'ina afaanii'], se_vtest:['▶️ ድምፅ ሞክር','▶️ Test voice','▶️ Sagalee yaali'],
+  v_ok:['ድምፅ አለ፦ {v}','Voice found: {v}','Sagaleen argameera: {v}'], v_none:['በዚህ መሣሪያ ለዚህ ቋንቋ የንባብ ድምፅ አልተገኘም። Android ላይ፦ ቅንብር → Google የጽሑፍ-ወደ-ንግግር → ድምፆችን አውርድ። ለጊዜው በጽሑፍ መጠቀም ትችላለህ።','No text-to-speech voice for this language on this device. On Android: Settings → Google Text-to-speech → install voices. You can keep using text meanwhile.','Sagaleen dubbisuu afaan kanaaf meeshaa kana irratti hin argamne. Android: Qindaa\'ina → Google Text-to-speech → sagalee buufadhu.'],
+  v_nostt:['በዚህ browser ድምፅ-ወደ-ጽሑፍ አይሠራም (Chrome ይሞክሩ)፤ በጽሑፍ ጻፍ።','Speech-to-text is not available in this browser (try Chrome); please type.','Sagalee gara barreeffamaatti ugguramaan browser kana irratti hin hojjatu (Chrome yaali).'], v_listen:['እየሰማሁ ነው…','Listening…','Dhaggeeffachaa jira…'], v_denied:['ማይክሮፎን አልተፈቀደም','Microphone not allowed','Maayikiroofoonii hin eeyyamamne'], v_nospeech:['ምንም አልሰማሁም፤ እንደገና ሞክር','Did not hear anything; try again','Homaa hin dhaga\'in; irra deebi\'i'],
+  se_mem:['🧠 ትውስታ','🧠 Memory','🧠 Yaadannoo'], se_mem_sub:['አማካሪው አስፈላጊ የሆኑ የአንተን ታሪኮች እንዲያስታውስ ከፈቀድክ ብቻ ይሠራል። ምንም ነገር ያለ ፈቃድህ አይቀመጥም፤ ሁሉንም ማየት፣ ማረም፣ ማጥፋትና ማሰናከል ትችላለህ።','Works only if you allow the counselor to remember important details. Nothing is saved without your approval; you can view, edit, disable and delete everything.','Yoo eeyyamte qofa gorsaan seenaa barbaachisaa ni yaadata. Eeyyama malee homaa hin olkaa\'amu; hunda ilaaluu, gulaaluu, dhiisuu fi haquu dandeessa.'],
+  se_mem_on:['ትውስታን አብራ','Enable memory','Yaadannoo banisi'], se_mem_ph:['ማስታወስ የምትፈልገውን ጻፍ…','Write something to remember…','Waan yaadatamu barreessi…'], se_mem_add:['➕ ጨምር','➕ Add','➕ Dabali'], se_mem_empty:['ገና የተቀመጠ ትውስታ የለም።','No saved memories yet.','Yaadannoon olkaa\'ame hin jiru.'],
+  se_mem_consent:['አማካሪው ከውይይታችን አስፈላጊ ዝርዝሮችን እንዲያስታውስ ትፈቅዳለህ? በራሱ ምንም አይቀመጥም — ሁልጊዜ «አስቀምጥ» ብለህ ስታረጋግጥ ብቻ ይቀመጣል፤ የተቀመጡት ለአማካሪው ብቻ ይላካሉ፣ በማንኛውም ጊዜ ታጠፋቸዋለህ።','Allow the counselor to remember important details from our talks? Nothing is saved automatically — only when you tap "Save"; saved items are used only to help the counselor, and you can delete them any time.','Gorsaan waa\'ee barbaachisaa haasaa keenyaa akka yaadatu eeyyamtaa? Ofumaan homaa hin olkaa\'amu — "Olkaa\'i" yoo jette qofa; yeroo kamiyyuu haqxa.'],
+  se_mem_off_note:['ትውስታ ጠፍቷል','Memory is off','Yaadannoon cufameera'], se_mem_disabled:['ተሰናክሏል','disabled','dhoorkameera'],
+  se_data:['🗑 መረጃዬን አስተዳድር','🗑 Manage my data','🗑 Odeeffannoo koo bulchi'], se_data_sub:['ሁሉም የግል መረጃህ በአካውንትህ ስር ብቻ ነው። እዚህ ማጥፋት ትችላለህ (ከመሣሪያህም ከ Firestore-ም)።','All your private data lives only under your account. You can delete it here (from this device and from Firestore).','Odeeffannoon kee hunduu account kee jalatti qofa. Asitti haquu dandeessa.'],
+  se_wipe_journal:['ጆርናል አጥፋ','Delete journal','Jarnaalii haqi'], se_wipe_checkins:['የጉዞ መረጃ አጥፋ','Delete journey data','Odeeffannoo imalaa haqi'], se_wipe_favs:['የተወደዱ ታሪኮችን አጥፋ','Delete saved stories','Seenaawwan haqi'], se_wipe_all:['ሁሉንም (ትውስታ ጨምሮ) አጥፋ','Delete everything (incl. memory)','Hunda haqi (yaadannoo dabalatee)'],
+  se_wipe_ask:['ይህ ዳታ ከመሣሪያህና ከ Firestore ይጠፋል፤ መመለስ አይቻልም። እርግጠኛ ነህ?','This data will be deleted from this device and Firestore and cannot be recovered. Are you sure?','Odeeffannoon kun meeshaa kee fi Firestore irraa haqama; deebi\'uu hin danda\'u. Mirkanaa\'aa?'],
+  /* counselor */
+  cs_persona:['ስታይል','Style','Akkaataa'], cs_mic:['🎤','🎤','🎤'], cs_convo:['🎙 የድምፅ ውይይት','🎙 Voice chat','🎙 Haasaa Sagalee'], cs_play:['▶️','▶️','▶️'], cs_remember:['🧠 አስታውስ','🧠 Remember','🧠 Yaadadhu'], cs_mem_ask:['ማስታወስ የምትፈልገውን አርም ወይም አረጋግጥ፦','Edit or confirm what to remember:','Waan yaadatamu gulaali yookaan mirkaneessi:'],
+  cs_suggest:['🧠 ይህን ላስታውስ?','🧠 Remember this?','🧠 Kana yaadadhu?'], cs_sensitive:['⚠️ ስሱ ሊሆን ይችላል — ከፈለግህ ብቻ አስቀምጥ','⚠️ Possibly sensitive — save only if you want','⚠️ Dhokataa ta\'uu danda\'a — yoo barbaadde qofa'], cs_memon_hint:['ትውስታ ጠፍቷል — በ ቅንብር ማብራት ትችላለህ','Memory is off — enable it in Settings','Yaadannoon cufameera — Qindaa\'ina keessatti banuu dandeessa'],
+  /* calm */
+  cm_guided:['🧘 የተመራ ትንፋሽ','🧘 Guided breathing','🧘 Hafuura Qajeelfamaa'], cm_guided_sub:['ዘይቤ ምረጥ፣ ክቡን ተከተል። አማራጭ ሰዓት ቆጣሪ አለ።','Pick a pattern and follow the circle. Optional session timer.','Akkaataa filadhu, geengoo hordofi. Sa\'aatii filannoo ni jira.'],
+  cm_start:['▶️ ጀምር','▶️ Start','▶️ Jalqabi'], cm_stop:['⏹ አቁም','⏹ Stop','⏹ Dhaabi'], cm_inhale:['ወደ ውስጥ','Breathe in','Hafuura baafadhu'], cm_hold:['ያዝ','Hold','Qabadhu'], cm_exhale:['ወደ ውጭ','Breathe out','Hafuura gadi dhiisi'],
+  cm_p_box:['ሣጥን 4-4-4-4','Box 4-4-4-4','Saanduqa 4-4-4-4'], cm_p_478:['መዝናኛ 4-7-8','Relaxing 4-7-8','Boqonnaa 4-7-8'], cm_p_coh:['ተስማሚ 5-5','Coherent 5-5','Wal-simata 5-5'], cm_p_calm:['ማረጋጊያ 4-6','Calming 4-6','Tasgabbii 4-6'],
+  cm_t_none:['ያለ ሰዓት ቆጣሪ','No timer','Sa\'aatii malee'], cm_t_1:['1 ደቂቃ','1 min','Daqiiqaa 1'], cm_t_3:['3 ደቂቃ','3 min','Daqiiqaa 3'], cm_t_5:['5 ደቂቃ','5 min','Daqiiqaa 5'], cm_t_10:['10 ደቂቃ','10 min','Daqiiqaa 10'],
+  cm_done:['በጣም ጥሩ! ጊዜህ ተጠናቀቀ። ቀስ ብለህ ተመለስ።','Well done! Your session is complete. Come back slowly.','Baayyee gaarii! Yeroon xumurameera. Suuta deebi\'i.'],
+  cm_mind:['🧠 አጭር የአእምሮ ልምምድ','🧠 Short mindfulness sessions','🧠 Shaakala Yaadaa Gabaabaa'], cm_mind_sub:['ከ1-3 ደቂቃ የሚፈጁ የተመሩ ልምምዶች።','Guided exercises of 1-3 minutes.','Shaakalli qajeelfamaa daqiiqaa 1-3.'], cm_read:['ጮክ ብሎ ይነበብ','Read aloud','Sagalee ol-kaasii dubbisi'],
+  cm_aff:['🌸 አዎንታዊ ማረጋገጫዎች','🌸 Positive affirmations','🌸 Mirkaneessa Gaarii'], cm_next:['ቀጣይ','Next','Itti aanu'], cm_say:['🔊 አንብብ','🔊 Read','🔊 Dubbisi'], cm_ai:['✨ የሚያረጋጋ መልእክት','✨ Calming message','✨ Ergaa Tasgabbii'],
+  cm_acts:['🌿 የእረፍት እንቅስቃሴዎች','🌿 Relaxation activities','🌿 Sochii Boqonnaa'], cm_go:['▶ ጀምር','▶ Start','▶ Jalqabi']
+};
+/* ዕለታዊ ተግባራት (id, goals, [am,en,om]) */
+const MS_ACTS = [
+  {id:'a_breath', g:['calm','sleep','heal'], t:['3 ደቂቃ በዝግታ ትንፋሽ ውሰድ (የተረጋጋ ቦታ ውስጥ)','Take 3 minutes of slow breathing (Calm Space)','Daqiiqaa 3 hafuura suuta fudhadhu']},
+  {id:'a_water', g:['energy','focus','calm'], t:['አንድ ብርጭቆ ውሃ ጠጣ','Drink a glass of water','Gilaasii bishaan dhugi']},
+  {id:'a_walk', g:['energy','heal','calm','focus'], t:['10 ደቂቃ በእግር ተጓዝ፣ ስልክህን ተው','Walk for 10 minutes without your phone','Daqiiqaa 10 bakka bu\'ii telefoonii malee deemi']},
+  {id:'a_grat3', g:['gratitude','selflove','heal'], t:['ዛሬ የምታመሰግንባቸውን 3 ነገሮች ጻፍ','Write 3 things you are grateful for today','Waan har\'a galateeffattu 3 barreessi']},
+  {id:'a_kind', g:['selflove','heal'], t:['ለራስህ አንድ ደግ ቃል ተናገር፣ እንደ ጓደኛህ አነጋግረው','Say one kind sentence to yourself, as you would to a friend','Of keetti jecha gaarii tokko jedhi, akka michuutti']},
+  {id:'a_call', g:['social','gratitude'], t:['የምትወደውን ሰው ደውለህ ሰላም በለው','Call or message someone you care about','Nama jaallattu bilbili yookaan ergaa ergi']},
+  {id:'a_thank', g:['social','gratitude'], t:['ለአንድ ሰው ምስጋና የሚሆን አጭር መልእክት ላክ','Send a short thank-you message to someone','Namaaf ergaa galataa gabaabaa ergi']},
+  {id:'a_phone', g:['sleep','focus','calm'], t:['ከመተኛትህ 30 ደቂቃ በፊት ስልክህን አስቀምጥ','Put your phone away 30 minutes before bed','Daqiiqaa 30 utuu hin rafin telefoonii kaa\'i']},
+  {id:'a_one', g:['focus','energy'], t:['ዛሬ አንድ ብቻ ዋና ሥራ ምረጥና 25 ደቂቃ ብቻ ሥራበት','Pick ONE main task and work on it for 25 minutes','Hojii ijoo TOKKO filadhu daqiiqaa 25 itti hojjedhu']},
+  {id:'a_stretch', g:['energy','calm','sleep'], t:['አንገትህንና ትከሻህን ለ2 ደቂቃ ዘርጋ','Stretch your neck and shoulders for 2 minutes','Daqiiqaa 2 morma fi gatiittii diriirsi']},
+  {id:'a_sun', g:['energy','heal'], t:['ለ10 ደቂቃ ወደ ውጭ ወጥተህ ፀሐይና አየር ተቀበል','Step outside for 10 minutes of sunlight and fresh air','Daqiiqaa 10 ala baasii aduu fi qilleensa fudhadhu']},
+  {id:'a_write', g:['heal','selflove','calm'], t:['የሚያስጨንቅህን ነገር በጆርናል ጻፍ — አትፍረድበት','Write what is bothering you in the journal — without judging it','Waan si yaaddessu jarnaalii irratti barreessi']},
+  {id:'a_ground', g:['calm','focus'], t:['5-4-3-2-1፦ 5 የምታየው፣ 4 የምትነካው፣ 3 የምትሰማው፣ 2 የምታሸተው፣ 1 የምትቀምሰው','5-4-3-2-1: name 5 things you see, 4 you touch, 3 you hear, 2 you smell, 1 you taste','5-4-3-2-1: waan 5 argitu, 4 tuqxu, 3 dhagayxu, 2 hurrachuu, 1 dhandhamtu']},
+  {id:'a_early', g:['sleep','energy'], t:['ዛሬ ማታ በተለመደው ሰዓት ተኛ፣ ከካፌን ራቅ','Go to bed at your usual time tonight and avoid caffeine late','Halkan yeroo mala-qabeessa rafi, kaafeen hin dhugin']},
+  {id:'a_help', g:['social','selflove'], t:['ለአንድ ሰው ትንሽ ደግነት አድርግ','Do one small kind act for someone','Namaaf gaarummaa xiqqoo tokko godhi']},
+  {id:'a_proud', g:['selflove','gratitude'], t:['ዛሬ ያደረግከውን አንድ የምትኮራበት ነገር አስብ','Think of one thing you did today that you are proud of','Waan har\'a hojjatte kan itti boonu tokko yaadi']}
+];
+const MS_AFF = [
+  ['ዛሬ በቂ ነኝ፤ ሁሉን ማድረግ አይጠበቅብኝም።','I am enough today; I do not have to do everything.','Har\'a gahaadha; hunda hojjachuun na hin barbaachisu.'],
+  ['ይህ ስሜት ያልፋል፤ እኔ ግን እቆያለሁ።','This feeling will pass, and I will remain.','Miirri kun ni darba; ani garuu nan hafa.'],
+  ['በትንሽ እርምጃ እንኳን እየሄድኩ ነው።','Even small steps mean I am moving.','Utubaa xiqqaadhaanis deemaa jira.'],
+  ['ለራሴ ደግ መሆን እችላለሁ።','I can be kind to myself.','Of kootiif gaarii ta\'uu nan danda\'a.'],
+  ['ከስህተቶቼ እማራለሁ፤ ዋጋዬ አይቀንስም።','I learn from my mistakes; my worth is not reduced.','Dogoggora koo irraa nan baradha; gatiin koo hin hir\'atu.'],
+  ['ትንፋሽ እወስዳለሁ፤ አሁን ደህና ነኝ።','I breathe in; right now I am safe.','Hafuura nan fudhadha; amma nagaadha.'],
+  ['ብቻዬን አይደለሁም፤ ድጋፍ መጠየቅ ጥንካሬ ነው።','I am not alone; asking for support is strength.','Kophaa koo miti; deeggarsa gaafachuun cimina.'],
+  ['ዛሬ አንድ ጥሩ ነገር ማየት እችላለሁ።','Today I can notice one good thing.','Har\'a waan gaarii tokko arguu nan danda\'a.'],
+  ['ስሜቴ ተቀባይነት አለው።','My feelings are valid.','Miirri koo fudhatama qaba.'],
+  ['ቀስ በቀስ እየተሻለኝ ነው።','Little by little I am getting better.','Xiqqaa xiqqaan fooyya\'aa jira.']
+];
+/* የአእምሮ ልምምዶች፦ እርምጃ = [am,en,om, ሰከንድ] */
+const MS_SESSIONS = {
+  s_body:{n:['የሰውነት ምርመራ (2 ደቂቃ)','Body scan (2 min)','Sakatta\'iinsa qaamaa (daq. 2)'], steps:[
+    [['ምቹ ሁነህ ተቀመጥ። ዓይንህን ዝጋ ወይም ቁልቁል ተመልከት።','Sit comfortably. Close your eyes or soften your gaze.','Mijatti taa\'i. Ija cufi yookaan gadi ilaali.'],15],
+    [['ትኩረትህን ወደ እግሮችህ አምጣ። ምን ይሰማል? ዝም ብለህ አስተውል።','Bring attention to your feet. What do you notice? Just observe.','Xiyyeeffannaa miilla keetti fidi. Maal sitti dhaga\'ama? Ilaali qofa.'],25],
+    [['ወደ ሆድህና ደረትህ ውጣ። እያንዳንዱ ትንፋሽ እንዴት እንደሚሄድ ተከታተል።','Move to your belly and chest. Follow each breath.','Garaa fi laalaatti ol ba\'i. Hafuura tokko tokko hordofi.'],30],
+    [['ትከሻህና አንገትህ ላይ ያለውን ውጥረት ልቀቅ።','Release tension in your shoulders and neck.','Dhiphina gatiittii fi mormaa keessaa gadi dhiisi.'],25],
+    [['ሁለት ጥልቅ ትንፋሽ ውሰድ፤ ዓይንህን ቀስ ብለህ ክፈት።','Take two deep breaths and slowly open your eyes.','Hafuura gad-fagoo lama fudhadhu; ija suuta bani.'],15]]},
+  s_ground:{n:['5-4-3-2-1 መሬት መርገጥ (1 ደቂቃ)','5-4-3-2-1 grounding (1 min)','5-4-3-2-1 lafa tuquu (daq. 1)'], steps:[
+    [['5 የምታያቸውን ነገሮች በአእምሮህ ጥራ።','Name 5 things you can see.','Waan argitu 5 maqaa itti kenni.'],15],
+    [['4 የምትነካቸውን ነገሮች ስሜት።','Notice 4 things you can touch.','Waan tuqxu 4 hubadhu.'],12],
+    [['3 የምትሰማቸውን ድምፆች አዳምጥ።','Listen for 3 sounds.','Sagalee 3 dhaggeeffadhu.'],12],
+    [['2 የምታሸታቸውን ነገሮች አስተውል።','Notice 2 things you can smell.','Waan hurrachuu 2 hubadhu.'],10],
+    [['1 የምትቀምሰውን ነገር አስብ፤ አንድ ረጅም ትንፋሽ ውሰድ።','Notice 1 thing you taste; take one long breath.','Waan dhandhamtu 1 yaadi; hafuura dheeraa tokko fudhadhu.'],11]]},
+  s_grat:{n:['የምስጋና ደቂቃ (1 ደቂቃ)','Gratitude minute (1 min)','Daqiiqaa galataa (daq. 1)'], steps:[
+    [['አንድ ሰው አስብ፤ በሕይወትህ ውስጥ በመኖሩ የምታመሰግነውን።','Think of a person you are thankful to have in your life.','Nama jireenya kee keessa jiruuf galateeffattu tokko yaadi.'],20],
+    [['ዛሬ የሠራልህን አንድ ትንሽ ነገር አስብ።','Think of one small thing that went well today.','Waan xiqqaa har\'a siif gaarii ta\'e tokko yaadi.'],20],
+    [['ሰውነትህ የሚያደርግልህን አንድ ነገር አስብ፤ ለራስህ «አመሰግናለሁ» በል።','Think of something your body does for you; say "thank you" to yourself.','Waan qaamni kee siif godhu tokko yaadi; of keetti "galatoomi" jedhi.'],20]]}
+};
+const MS_RELAX = [
+  {id:'r_neck', min:2, t:['የአንገትና ትከሻ መዘርጋት','Neck & shoulder stretch','Diriirsa morma fi gatiittii'], d:['ቀስ ብለህ ጭንቅላትህን ወደ ጎን አዘንብል፣ ትከሻህን አሽከርክር።','Slowly tilt your head side to side and roll your shoulders.','Mataa gara cinaatti suuta gadi qabi, gatiittii naannessi.']},
+  {id:'r_pmr', min:3, t:['ቀስ በቀስ የጡንቻ መልቀቅ','Progressive muscle relaxation','Gadi-dhiisa maashaa'], d:['እያንዳንዱን የሰውነት ክፍል ለ5 ሰከንድ አጥብቅ፣ ከዚያ ልቀቅ።','Tense each body part for 5 seconds, then release.','Kutaa qaamaa hunda sekondii 5 cime, achiin gadi dhiisi.']},
+  {id:'r_eyes', min:1, t:['የዓይን እረፍት','Eye rest','Boqonnaa ija'], d:['ስክሪኑን ተው፤ ሩቅ ተመልከት፤ ዓይንህን በእጆችህ ሙቀት ሸፍን።','Look away from the screen to something far; cover your eyes with warm palms.','Iskiriinii irraa fageenya ilaali; ija harkaan ho\'aan haguugi.']},
+  {id:'r_hum', min:2, t:['የሚያረጋጋ ጩኸት (ማንጎራጎር)','Humming','Sagalee tasgabbii'], d:['አፍህን ዘግተህ በዝግታ አንጎራጉር፤ ንዝረቱን በደረትህ ተሰማ።','Hum slowly with your mouth closed; feel the vibration in your chest.','Afaan cufadhuu suuta sagalee godhi; raafama laalaa keessatti dhaga\'i.']},
+  {id:'r_tea', min:5, t:['ትኩስ መጠጥ በጥሞና','Mindful warm drink','Dhugaatii ho\'aa xiyyeeffannaadhaan'], d:['ሻይ ወይም ቡና ቀስ ብለህ ጠጣ፤ ሙቀቱንና ጣዕሙን አስተውል።','Sip tea or coffee slowly, noticing warmth and taste.','Shaayii yookaan buna suuta dhugi; ho\'a fi dhandhama hubadhu.']},
+  {id:'r_walk', min:5, t:['በጥሞና መራመድ','Mindful walking','Sochii xiyyeeffannaadhaan'], d:['ለ5 ደቂቃ እያንዳንዱን እርምጃ እየተሰማህ ተራመድ።','Walk for 5 minutes feeling each step.','Daqiiqaa 5 tarkaanfii hunda dhaga\'achaa deemi.']}
+];
+
+</script>
+<script>
+/* ===== MS2 core: ትውስታ · ጉዞ · ጆርናል · ታሪኮች · ቅንብር · የተረጋጋ ቦታ · ድምፅ · ቋንቋ ===== */
+const MS2 = (function(){
+  'use strict';
+  const PREF_DEF = {id:'main', lang:'auto', persona:'friend', faith:'', faithNote:'', culture:false, memoryOn:false, goals:[], moodTracking:true, autoSpeak:false, voiceLang:'same', weekly:null, daily:null};
+  const GOALS = ['calm','sleep','selflove','gratitude','social','focus','energy','heal'];
+  const TAGS = ['tired','anxious','lonely','hopeful','grateful','angry','calm','proud'];
+  const MOOD_EM = ['😞','😕','😐','🙂','😄'];
+  const JMOODS = {happy:'😊', calm:'😌', grateful:'🙏', hopeful:'🌅', tired:'😴', anxious:'😰', sad:'😔', angry:'😤', lonely:'🫂'};
+  const TOPICS = {hope:'st_t_hope', love:'st_t_love', recovery:'st_t_recovery', motivation:'st_t_motivation', life:'st_t_life', friend:'st_t_friend', grief:'st_t_grief'};
+  const STT = {am:'am-ET', en:'en-US', om:'om-ET'};
+  let LANG_UI = 'am', curTab = 'home', inited = false, _p = null;
+  const S = {turns:0, reflectOk:false, selected:new Set(), editing:null, mood:null, tags:[], storyTopic:'', lastStory:null};
+  const qs = (s, r) => (r || document).querySelector(s), qa = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const li = () => ({am:0, en:1, om:2})[LANG_UI] || 0;
+  const t = (k, v) => { const e = MS_D[k]; let s = e ? (e[li()] || e[0]) : k; if(v) Object.keys(v).forEach(x => { s = s.split('{' + x + '}').join(v[x]); }); return s; };
+  const pick = a => a[li()] || a[0];
+  const p2 = n => String(n).padStart(2, '0');
+  const dstr = d => d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+  const today = () => dstr(new Date());
+  const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const hash = s => { let h = 7; for(let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return h; };
+  const part = () => { const h = new Date().getHours(); return h < 12 ? 'morning' : h < 18 ? 'afternoon' : 'evening'; };
+  const fmtD = s => { try{ return new Date(s + 'T00:00:00').toLocaleDateString(LANG_UI === 'am' ? 'am-ET' : (LANG_UI === 'om' ? 'om-ET' : 'en-GB'), {weekday:'short', day:'numeric', month:'short', year:'numeric'}); }catch(e){ return s; } };
+  const off = () => !(window.CS_AI_URL !== undefined ? CS_AI_URL : '');
+
+  /* ---------- የተመሳሰለ ማከማቻ (በመሣሪያ ላይ መጀመሪያ፣ ከዚያ users/{uid}/… ባለቤት ብቻ) ---------- */
+  function mkColl(name){
+    const key = 'mindspace_v7_' + name, dkey = key + '_del'; let cache = null;
+    const rd = () => cache || (cache = store.get(key, []));
+    const wr = () => store.set(key, cache);
+    const ok = () => { try{ return cloudReady() && FB.docSet; }catch(e){ return false; } };
+    return {
+      name,
+      all: () => rd().slice(),
+      get: id => rd().find(x => x.id === id) || null,
+      put(o){
+        if(!o.id) o.id = newId(); o.updatedAt = Date.now();
+        const a = rd(), i = a.findIndex(x => x.id === o.id); if(i >= 0) a[i] = o; else a.push(o); wr();
+        if(ok()) withTimeout(FB.docSet(name, o.id, o), 15000).catch(e => console.warn('ms2 push', name, e && e.code));
+        return o;
+      },
+      del(id){
+        cache = rd().filter(x => x.id !== id); wr();
+        const d = store.get(dkey, []); d.push(id); store.set(dkey, d);
+        if(ok()) withTimeout(FB.docDel(name, id), 15000).then(() => store.set(dkey, store.get(dkey, []).filter(x => x !== id))).catch(e => console.warn('ms2 del', name, e && e.code));
+      },
+      async load(){
+        if(!ok() || !FB.colLoad) return false;
+        try{
+          const remote = await withTimeout(FB.colLoad(name), 20000), dels = new Set(store.get(dkey, [])), local = rd(), lm = new Map(local.map(x => [x.id, x]));
+          for(const r of remote){ if(dels.has(r.id)){ FB.docDel(name, r.id).catch(() => {}); continue; } const l = lm.get(r.id); if(!l || (r.updatedAt || 0) > (l.updatedAt || 0)) lm.set(r.id, r); }
+          const rm = new Map(remote.map(r => [r.id, r]));
+          for(const l of local){ const r = rm.get(l.id); if(!r || (l.updatedAt || 0) > (r.updatedAt || 0)) FB.docSet(name, l.id, l).catch(() => {}); }
+          cache = Array.from(lm.values()); wr(); return true;
+        }catch(e){ console.warn('ms2 load', name, e && (e.code || e.message)); return false; }
+      },
+      async clear(){ cache = []; wr(); store.set(dkey, []); if(ok() && FB.colClear) await withTimeout(FB.colClear(name), 30000); }
+    };
+  }
+  let C = null;
+  const P = () => _p || (_p = Object.assign({}, PREF_DEF, C.prefs.get('main') || {}));
+  const setP = patch => { _p = Object.assign({}, P(), patch, {id:'main'}); C.prefs.put(Object.assign({}, _p)); return _p; };
+
+  /* ---------- AI ጥሪ (በ /api/counsel — ቁልፍ በሰርቨር ብቻ) ---------- */
+  function ctxBase(){
+    const p = P();
+    return {lang:p.lang, persona:p.persona, faith:p.faith, faithNote:p.faithNote, culture:!!p.culture, goals:p.goals.map(g => t('g_' + g)), gender:(typeof csGen === 'function' ? csGen() : 'm')};
+  }
+  async function ai(body, timeout){
+    if(!CS_AI_URL) throw new Error('no-ai');
+    const tok = (window.FB && FB.idToken) ? await FB.idToken() : '';
+    const r = await withTimeout(fetch(CS_AI_URL, {method:'POST', headers:{'Content-Type':'application/json', 'Authorization':'Bearer ' + tok}, body:JSON.stringify(Object.assign(ctxBase(), body))}), timeout || 40000);
+    let j = {}; try{ j = await r.json(); }catch(e){}
+    if(!r.ok) throw new Error((j.error || r.status) + (j.detail ? ' · ' + String(j.detail).slice(0, 160) : ''));
+    return String(j.reply || '').trim();
+  }
+  const errTxt = e => t('err') + ' (' + String((e && e.message) || e).slice(0, 120) + ')';
+
+  /* ---------- ቋንቋ ---------- */
+  function applyI18n(root){
+    qa('[data-i18n]', root).forEach(e => { e.textContent = t(e.dataset.i18n); });
+    qa('[data-i18n-ph]', root).forEach(e => { e.placeholder = t(e.dataset.i18nPh); });
+    qa('[data-i18n-t]', root).forEach(e => { e.title = t(e.dataset.i18nT); });
+  }
+  function title(name){ const k = 'nav_' + name; return MS_D[k] ? t(k).replace(/^[^\p{L}\p{N}]+/u, '') : ''; }
+  function setUiLang(){
+    const l = P().lang; LANG_UI = (l === 'en' || l === 'om') ? l : 'am';
+    document.documentElement.lang = LANG_UI === 'am' ? 'am' : (LANG_UI === 'om' ? 'om' : 'en');
+    qa('.side-nav [data-tab]').forEach(b => { const k = 'nav_' + b.dataset.tab; if(MS_D[k]) b.textContent = t(k); });
+    applyI18n(document);
+    const tt = $('tab-title'); if(tt && title(curTab)) tt.textContent = title(curTab);
+    buildCsTools(); buildCalm(); fillSelects(); fillSettings();
+    if(curTab) onTab(curTab, true);
+  }
+  function optHtml(list, sel){ return list.map(o => '<option value="' + esc(o[0]) + '"' + (o[0] === sel ? ' selected' : '') + '>' + esc(o[1]) + '</option>').join(''); }
+  function fillSelects(){
+    const p = P();
+    const jm = [['', t('jn_allmoods')]].concat(Object.keys(JMOODS).map(k => [k, JMOODS[k] + ' ' + t('mo_' + k)]));
+    if($('jn-fmood')) $('jn-fmood').innerHTML = optHtml(jm, $('jn-fmood').value || '');
+    if($('jn-mood')) $('jn-mood').innerHTML = optHtml([['', '—']].concat(jm.slice(1)), $('jn-mood').value || '');
+    if($('st-kind')) $('st-kind').innerHTML = optHtml([['auto', t('st_k_auto')], ['real', t('st_k_real')], ['fiction', t('st_k_fiction')]], $('st-kind').value || 'auto');
+    if($('se-lang')) $('se-lang').innerHTML = optHtml([['auto', t('l_auto')], ['am', 'አማርኛ'], ['en', 'English'], ['om', 'Afaan Oromoo']], p.lang);
+    if($('se-faith')) $('se-faith').innerHTML = optHtml([['', t('f_none')], ['christian', t('f_christian')], ['muslim', t('f_muslim')], ['other', t('f_other')], ['secular', t('f_secular')], ['universal', t('f_universal')]], p.faith);
+    if($('se-vlang')) $('se-vlang').innerHTML = optHtml([['same', t('se_vsame')], ['am', 'አማርኛ'], ['en', 'English'], ['om', 'Afaan Oromoo']], p.voiceLang);
+    if($('cm-pattern')) $('cm-pattern').innerHTML = optHtml([['box', t('cm_p_box')], ['478', t('cm_p_478')], ['coh', t('cm_p_coh')], ['calm', t('cm_p_calm')]], $('cm-pattern').value || 'box');
+    if($('cm-timer')) $('cm-timer').innerHTML = optHtml([['0', t('cm_t_none')], ['60', t('cm_t_1')], ['180', t('cm_t_3')], ['300', t('cm_t_5')], ['600', t('cm_t_10')]], $('cm-timer').value || '0');
+  }
+
+  /* ---------- ትውስታ ---------- */
+  const toks = s => String(s || '').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(w => w.length >= 3);
+  function relevantMem(text){
+    const p = P(); if(!p.memoryOn) return [];
+    const all = C.mem.all().filter(m => m.enabled !== false && m.text); if(!all.length) return [];
+    const tx = String(text || '').toLowerCase();
+    const scored = all.map(m => { let s = 0; toks(m.text).forEach(w => { if(tx.includes(w.slice(0, Math.max(3, w.length - 1)))) s++; }); return {m, s}; });
+    const hit = scored.filter(x => x.s > 0).sort((a, b) => b.s - a.s || (b.m.createdAt || 0) - (a.m.createdAt || 0)).slice(0, 5).map(x => x.m.text);
+    if(hit.length) return hit;
+    return all.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 2).map(m => m.text);
+  }
+  function chatCtx(){
+    const log = (typeof cs !== 'undefined' && cs.log) ? cs.log : [];
+    const lastU = [...log].reverse().find(x => x.r === 'u');
+    const c = ctxBase(); c.mode = 'chat'; c.memories = relevantMem(lastU ? lastU.t : ''); return c;
+  }
+  function addMem(text, sensitive){
+    text = String(text || '').trim().slice(0, 200); if(!text) return false;
+    if(C.mem.all().some(m => m.text.toLowerCase() === text.toLowerCase())) return false;
+    C.mem.put({text, enabled:true, sensitive:!!sensitive, createdAt:Date.now()}); return true;
+  }
+  function renderMemList(){
+    const box = $('se-mem-list'); if(!box) return;
+    const list = C.mem.all().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    if(!list.length){ box.innerHTML = '<div class="ms-empty">' + esc(t('se_mem_empty')) + '</div>'; return; }
+    box.innerHTML = list.map(m => '<div class="ms-item" data-id="' + esc(m.id) + '"><div class="ms-meta">' + (m.sensitive ? '<span class="ms-badge warn">⚠️</span> ' : '') + esc(new Date(m.createdAt || Date.now()).toLocaleDateString()) + (m.enabled === false ? ' · ' + esc(t('se_mem_disabled')) : '') + '</div><p class="mem-t">' + esc(m.text) + '</p>' +
+      '<div class="ms-row"><label class="ms-sw" style="padding:0"><input type="checkbox" data-act="mem-en" ' + (m.enabled === false ? '' : 'checked') + '></label><button class="btn btn-secondary btn-sm" data-act="mem-edit" type="button">✏️ ' + esc(t('edit')) + '</button><button class="btn btn-danger btn-sm" data-act="mem-del" type="button">🗑 ' + esc(t('del')) + '</button></div></div>').join('');
+  }
+  async function turnMemory(on){
+    if(on){
+      const ok = await showModal({title:t('se_mem'), msg:t('se_mem_consent'), confirmText:t('yes'), cancelText:t('no')});
+      if(!ok){ if($('se-memon')) $('se-memon').checked = false; return; }
+    }
+    setP({memoryOn:on}); buildCsTools(); toast(t('saved'), 'ok');
+  }
+  /* ከውይይት የሚቀርቡ ትውስታዎች — ሁልጊዜ በተጠቃሚ ፈቃድ ብቻ */
+  function memCard(items){
+    const box = $('cs-memcard'); if(!box) return;
+    box.innerHTML = items.map((it, i) => '<div class="ms-item" data-i="' + i + '"><b>' + esc(t('cs_suggest')) + '</b>' + (it.sens ? '<div class="ms-err">' + esc(t('cs_sensitive')) + '</div>' : '') +
+      '<textarea class="ms-field" rows="2" maxlength="200" style="margin:8px 0">' + esc(it.text) + '</textarea><div class="ms-row"><button class="btn btn-sm" type="button" data-mc="save" data-sens="' + (it.sens ? 1 : 0) + '">💾 ' + esc(t('save')) + '</button><button class="btn btn-ghost btn-sm" type="button" data-mc="skip">✖ ' + esc(t('cancel')) + '</button></div></div>').join('');
+  }
+  async function extractMem(){
+    try{
+      const log = (cs.log || []).filter(x => x.r === 'u' || x.r === 'b').slice(-10).map(x => ({role:x.r === 'u' ? 'user' : 'assistant', content:String(x.t).slice(0, 500)}));
+      if(log.length < 3) return;
+      const out = await ai({mode:'extract', messages:log}, 30000), have = C.mem.all().map(m => m.text.toLowerCase());
+      const items = out.split('\n').map(l => l.trim()).map(l => /^([SN])\|\s*(.{4,200})$/.exec(l)).filter(Boolean).map(m => ({sens:m[1] === 'S', text:m[2].trim()})).filter(x => !have.includes(x.text.toLowerCase())).slice(0, 3);
+      if(items.length) memCard(items);
+    }catch(e){ console.warn('extract', e && e.message); }
+  }
+
+  /* ---------- ድምፅ ---------- */
+  const V = {rec:null, on:false, convo:false, speaking:false, last:null};
+  const vlang = () => { const p = P(); if(p.voiceLang && p.voiceLang !== 'same') return p.voiceLang; return p.lang !== 'auto' ? p.lang : 'am'; };
+  async function voicesReady(){
+    if(!('speechSynthesis' in window)) return [];
+    let vs = speechSynthesis.getVoices(); if(vs.length) return vs;
+    await new Promise(res => { try{ speechSynthesis.addEventListener('voiceschanged', () => res(), {once:true}); }catch(e){} setTimeout(res, 900); });
+    return speechSynthesis.getVoices();
+  }
+  const pickVoice = (vs, l) => vs.find(v => String(v.lang).toLowerCase().replace('_', '-').indexOf(l.toLowerCase()) === 0) || null;
+  function chunks(text){
+    const parts = String(text).replace(/\s+/g, ' ').match(/[^።.!?፧]+[።.!?፧]*/g) || [String(text)], out = []; let cur = '';
+    parts.forEach(p => { if((cur + p).length > 170 && cur){ out.push(cur.trim()); cur = p; } else cur += p; });
+    if(cur.trim()) out.push(cur.trim()); return out;
+  }
+  async function speak(text, opt){
+    opt = opt || {}; stopSpeak();
+    if(!('speechSynthesis' in window)){ toast(t('v_none'), 'warn', 6000); if(opt.onend) opt.onend(false); return false; }
+    const l = opt.lang || vlang(), vs = await voicesReady(), v = pickVoice(vs, l);
+    if(!v){ toast(t('v_none'), 'warn', 7000); if(opt.onend) opt.onend(false); return false; }
+    V.last = {text, lang:l}; V.speaking = true; const parts = chunks(text); let i = 0;
+    const next = () => {
+      if(i >= parts.length || !V.speaking){ const done = V.speaking; V.speaking = false; csBtns(); if(opt.onend) opt.onend(done); return; }
+      const u = new SpeechSynthesisUtterance(parts[i++]); u.voice = v; u.lang = v.lang; u.rate = 0.95;
+      u.onend = next; u.onerror = () => { V.speaking = false; csBtns(); if(opt.onend) opt.onend(false); };
+      speechSynthesis.speak(u);
+    };
+    csBtns(); next(); return true;
+  }
+  function stopSpeak(){ V.speaking = false; try{ if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){} csBtns(); }
+  function pauseSpeak(){ try{ if(speechSynthesis.speaking && !speechSynthesis.paused) speechSynthesis.pause(); else speechSynthesis.resume(); }catch(e){} }
+  const micOk = () => !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  function stopMic(){ try{ if(V.rec) V.rec.stop(); }catch(e){} V.on = false; csBtns(); }
+  function startMic(){
+    if(!micOk()){ toast(t('v_nostt'), 'warn', 5000); V.convo = false; csBtns(); return; }
+    stopSpeak(); const R = window.SpeechRecognition || window.webkitSpeechRecognition, r = new R(), inp = $('cs-input');
+    r.lang = STT[vlang()] || 'am-ET'; r.interimResults = true; r.continuous = false; r.maxAlternatives = 1;
+    const base = inp.value ? inp.value + ' ' : ''; let fin = '';
+    r.onresult = e => { let interim = ''; for(let i = e.resultIndex; i < e.results.length; i++){ const tr = e.results[i][0].transcript; if(e.results[i].isFinal) fin += tr; else interim += tr; } inp.value = base + fin + interim; inp.dispatchEvent(new Event('input')); };
+    r.onerror = e => { V.on = false; V.convo = V.convo && e.error === 'no-speech' ? V.convo : false; csBtns();
+      if(e.error === 'not-allowed' || e.error === 'service-not-allowed') toast(t('v_denied'), 'warn'); else if(e.error === 'no-speech') toast(t('v_nospeech'), 'warn'); else if(e.error === 'language-not-supported') toast(t('v_nostt'), 'warn', 5000); };
+    r.onend = () => { V.on = false; csBtns(); if(fin.trim() && V.convo) csSend(); };
+    V.rec = r; V.on = true; csBtns(); toast(t('v_listen'), '', 1500); try{ r.start(); }catch(e){ V.on = false; csBtns(); }
+  }
+  function csBtns(){
+    const m = $('cs-mic'); if(m){ m.classList.toggle('rec', V.on); m.title = t('v_listen'); }
+    const c = $('cs-vconvo'); if(c) c.classList.toggle('on', V.convo);
+  }
+  function afterReply(reply){
+    const p = P();
+    if(V.convo){ speak(reply, {onend: ok => { if(ok && V.convo) setTimeout(startMic, 400); }}); }
+    else if(p.autoSpeak) speak(reply);
+    S.turns++; if(p.memoryOn && S.turns >= 4){ S.turns = 0; extractMem(); }
+  }
+  /* የንባብ አዝራር በእያንዳንዱ የአማካሪ መልስ ላይ */
+  function decorateBubbles(){
+    qa('#cs-log .cs-row.b .cs-msg:not(.cs-typing)').forEach(m => {
+      if(m.dataset.sp) return; m.dataset.sp = '1';
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'cs-sp'; b.textContent = '🔊'; b.setAttribute('aria-label', 'read');
+      b.onclick = () => speak(m.firstChild ? m.textContent.replace('🔊', '') : '', {}); m.appendChild(b);
+    });
+  }
+
+  /* ---------- የአማካሪ መሣሪያዎች ---------- */
+  function buildCsTools(){
+    const box = $('cs-tools'); if(!box) return; const p = P();
+    box.innerHTML = '<select id="cs-persona" aria-label="' + esc(t('cs_persona')) + '">' + optHtml([['friend', t('p_friend')], ['mentor', t('p_mentor')], ['romantic', t('p_romantic')], ['coach', t('p_coach')], ['listener', t('p_listener')]], p.persona) + '</select>' +
+      '<select id="cs-lang" aria-label="language">' + optHtml([['auto', '🌐 ' + t('l_auto').split(' (')[0]], ['am', 'አማርኛ'], ['en', 'English'], ['om', 'Afaan Oromoo']], p.lang) + '</select>' +
+      '<button class="btn btn-ghost btn-sm" type="button" id="cs-vconvo" title="' + esc(t('cs_convo')) + '">' + esc(t('cs_convo')) + '</button>' +
+      '<button class="btn btn-ghost btn-sm" type="button" id="cs-vpause" title="⏸">⏸</button><button class="btn btn-ghost btn-sm" type="button" id="cs-vstop" title="⏹">⏹</button><button class="btn btn-ghost btn-sm" type="button" id="cs-vreplay" title="🔁">🔁</button>' +
+      '<button class="btn btn-ghost btn-sm" type="button" id="cs-remember">' + esc(t('cs_remember')) + '</button>' +
+      '<small class="muted">' + (p.memoryOn ? '🧠 ✓' : esc(t('cs_memon_hint'))) + '</small>';
+    csBtns();
+  }
+  function onCsToolsClick(e){
+    const id = e.target.closest('button') && e.target.closest('button').id;
+    if(id === 'cs-vconvo'){ V.convo = !V.convo; if(V.convo){ startMic(); } else { stopMic(); stopSpeak(); } csBtns(); }
+    else if(id === 'cs-vpause') pauseSpeak();
+    else if(id === 'cs-vstop'){ V.convo = false; stopMic(); stopSpeak(); csBtns(); }
+    else if(id === 'cs-vreplay'){ if(V.last) speak(V.last.text, {lang:V.last.lang}); else { const bots = qa('#cs-log .cs-row.b .cs-msg:not(.cs-typing)'); const m = bots[bots.length - 1]; if(m) speak(m.textContent.replace('🔊', '')); } }
+    else if(id === 'cs-remember'){
+      if(!P().memoryOn){ turnMemory(true).then(() => { if(P().memoryOn) memCardFromLast(); }); return; }
+      memCardFromLast();
+    }
+  }
+  function memCardFromLast(){ const lastU = [...((cs && cs.log) || [])].reverse().find(x => x.r === 'u'); memCard([{text:lastU ? String(lastU.t).slice(0, 200) : '', sens:false}]); }
+
+  /* ---------- ጉዞዬ ---------- */
+  const lastMood = () => { const a = C.checkins.all().filter(c => c.mood).sort((x, y) => y.date < x.date ? -1 : 1); return a.length ? a[0].mood : null; };
+  const ci0 = () => C.checkins.get(today()) || {id:today(), date:today(), mood:null, tags:[], note:'', done:[]};
+  function renderDaily(){
+    const box = $('j-daily'), p = P(), k = today();
+    const aff = MS_AFF[hash(k) % MS_AFF.length];
+    if(p.daily && p.daily.date === k && p.daily.lang === LANG_UI){ box.textContent = '💬 ' + p.daily.text; return; }
+    box.textContent = '💬 ' + pick(aff);
+    fetchDaily(false);
+  }
+  async function fetchDaily(force){
+    const k = today(), box = $('j-daily'); if(!CS_AI_URL) return;
+    try{
+      if(force){ box.innerHTML = '<span class="ms-load"></span>' + esc(t('j_week_wait')); }
+      const txt = await ai({mode:'daily', daily:{mood:lastMood(), part:part(), date:k}}, 30000);
+      if(txt){ setP({daily:{date:k, text:txt, lang:LANG_UI}}); if(curTab === 'journey') box.textContent = '💬 ' + txt; }
+    }catch(e){ if(force){ box.textContent = '💬 ' + pick(MS_AFF[(hash(k) + 1) % MS_AFF.length]); toast(errTxt(e), 'warn', 4500); } }
+  }
+  function renderCheckin(){
+    const p = P(), on = p.moodTracking; $('j-track-off').style.display = on ? 'none' : ''; $('j-checkin-body').style.display = on ? '' : 'none';
+    const ci = ci0(); S.mood = ci.mood; S.tags = (ci.tags || []).slice();
+    $('j-moods').innerHTML = MOOD_EM.map((e, i) => '<button type="button" role="radio" data-m="' + (i + 1) + '" class="' + (S.mood === i + 1 ? 'on' : '') + '" aria-checked="' + (S.mood === i + 1) + '"><span class="em">' + e + '</span>' + esc(t('mood' + (i + 1))) + '</button>').join('');
+    $('j-tags').innerHTML = TAGS.map(g => '<button type="button" class="ms-chip' + (S.tags.includes(g) ? ' on' : '') + '" data-tag="' + g + '">' + esc(t('tag_' + g)) + '</button>').join('');
+    $('j-note').value = ci.note || ''; $('j-save-state').textContent = ci.mood ? '✓ ' + t('saved') : '';
+  }
+  function renderGoals(){
+    const g = P().goals; $('j-goals').innerHTML = GOALS.map(k => '<button type="button" class="ms-chip' + (g.includes(k) ? ' on' : '') + '" data-goal="' + k + '">' + esc(t('g_' + k)) + '</button>').join('');
+  }
+  function todaysActs(){
+    const goals = P().goals, last = lastMood(), seed = today();
+    let pool = MS_ACTS.filter(a => !goals.length || a.g.some(x => goals.includes(x))); if(pool.length < 3) pool = MS_ACTS.slice();
+    pool = pool.map(a => ({a, h:hash(a.id + seed) + (last && last <= 2 && a.g.some(x => ['calm', 'heal', 'selflove', 'sleep'].includes(x)) ? -1e9 : 0)})).sort((x, y) => x.h - y.h).map(x => x.a);
+    return pool.slice(0, 3);
+  }
+  function renderActs(){
+    const ci = ci0(), done = ci.done || [];
+    $('j-acts').innerHTML = todaysActs().map(a => '<label class="ms-act' + (done.includes(a.id) ? ' done' : '') + '"><input type="checkbox" data-act-id="' + a.id + '"' + (done.includes(a.id) ? ' checked' : '') + '><span>' + esc(pick(a.t)) + '</span></label>').join('');
+  }
+  function renderTimeline(){
+    const box = $('j-tl'), on = P().moodTracking, all = C.checkins.all(), map = {}; all.forEach(c => { map[c.date] = c; });
+    $('j-week').style.display = on ? '' : 'none';
+    if(!on){ box.innerHTML = '<div class="ms-empty">' + esc(t('j_track_off')) + '</div>'; return; }
+    if(!all.some(c => c.mood)){ box.innerHTML = '<div class="ms-empty">' + esc(t('j_empty')) + '</div>'; return; }
+    let bars = ''; for(let i = 13; i >= 0; i--){ const d = new Date(); d.setDate(d.getDate() - i); const c = map[dstr(d)]; bars += '<i class="' + (c && c.mood ? '' : 'none') + '" style="height:' + (c && c.mood ? c.mood * 20 : 6) + '%" title="' + esc(dstr(d)) + (c && c.mood ? ' · ' + c.mood + '/5' : '') + '"></i>'; }
+    const rows = all.filter(c => c.mood).sort((a, b) => a.date < b.date ? 1 : -1).slice(0, 10).map(c => '<div class="ms-item"><div class="ms-meta">' + esc(fmtD(c.date)) + '</div><h4>' + MOOD_EM[c.mood - 1] + ' ' + esc(t('mood' + c.mood)) + (c.tags && c.tags.length ? ' · ' + esc(c.tags.map(x => t('tag_' + x)).join(', ')) : '') + '</h4>' + (c.note ? '<p>' + esc(c.note) + '</p>' : '') + '<div class="ms-meta">✅ ' + ((c.done || []).length) + '</div></div>').join('');
+    box.innerHTML = '<div class="ms-tl" aria-hidden="true">' + bars + '</div>' + rows;
+  }
+  function weekData(){
+    const out = [], map = {}; C.checkins.all().forEach(c => { map[c.date] = c; });
+    for(let i = 6; i >= 0; i--){ const d = new Date(); d.setDate(d.getDate() - i); const c = map[dstr(d)]; if(c && c.mood) out.push({date:dstr(d), mood:c.mood, done:(c.done || []).length, note:c.note || ''}); }
+    return out;
+  }
+  function localWeek(days){
+    const avg = days.reduce((s, d) => s + d.mood, 0) / days.length; const best = days.slice().sort((a, b) => b.mood - a.mood)[0], hard = days.slice().sort((a, b) => a.mood - b.mood)[0];
+    const extra = days.length > 1 && best.date !== hard.date ? t('j_best') + ': ' + fmtD(best.date) + ' (' + best.mood + '/5), ' + t('j_hard') + ': ' + fmtD(hard.date) + ' (' + hard.mood + '/5). ' : '';
+    return t('j_week_local', {n:days.length, avg:avg.toFixed(1), extra});
+  }
+  async function weekly(){
+    const box = $('j-week-out'); box.style.display = ''; const days = weekData();
+    if(days.length < 2){ box.textContent = t('j_week_few'); return; }
+    const wk = today(); const p = P();
+    if(p.weekly && p.weekly.date === wk && p.weekly.lang === LANG_UI && p.weekly.n === days.length){ box.textContent = p.weekly.text; return; }
+    box.innerHTML = '<span class="ms-load"></span>' + esc(t('j_week_wait'));
+    let txt = ''; try{ txt = await ai({mode:'summary', week:{days}}, 40000); }catch(e){ console.warn('weekly', e && e.message); }
+    if(!txt) txt = localWeek(days); else setP({weekly:{date:wk, text:txt, lang:LANG_UI, n:days.length}});
+    box.textContent = txt;
+  }
+  function saveCheckin(){
+    if(!S.mood){ toast(t('mood3') + '?', 'warn'); return; }
+    const ci = ci0(); ci.mood = S.mood; ci.tags = S.tags.slice(); ci.note = $('j-note').value.trim().slice(0, 280); C.checkins.put(ci);
+    $('j-save-state').textContent = '✓ ' + t('saved'); toast(t('saved'), 'ok'); renderTimeline(); renderActs();
+  }
+  function renderJourney(){ renderDaily(); renderCheckin(); renderGoals(); renderActs(); renderTimeline(); $('j-week-out').style.display = 'none'; }
+
+  /* ---------- ጆርናል ---------- */
+  function renderJournal(){
+    const q = ($('jn-q').value || '').trim().toLowerCase(), fm = $('jn-fmood').value, mo = $('jn-fmonth').value;
+    let list = C.journal.all().filter(e => (!q || (e.title + ' ' + e.text).toLowerCase().includes(q)) && (!fm || e.mood === fm) && (!mo || String(e.date).startsWith(mo)));
+    list.sort((a, b) => a.date < b.date ? 1 : a.date > b.date ? -1 : (b.updatedAt || 0) - (a.updatedAt || 0));
+    const ids = new Set(C.journal.all().map(e => e.id)); S.selected.forEach(id => { if(!ids.has(id)) S.selected.delete(id); });
+    $('jn-list').innerHTML = list.length ? list.map(e => '<div class="ms-item" data-id="' + esc(e.id) + '"><div class="ms-row"><input type="checkbox" data-act="jn-sel" ' + (S.selected.has(e.id) ? 'checked' : '') + ' aria-label="select"><div class="ms-meta">' + esc(fmtD(e.date)) + (e.mood ? ' · ' + JMOODS[e.mood] + ' ' + esc(t('mo_' + e.mood)) : '') + '</div></div><h4>' + esc(e.title || t('jn_notitle')) + '</h4><p>' + esc(String(e.text).length > 420 ? String(e.text).slice(0, 420) + '…' : e.text) + '</p>' +
+      (e.aiReflection ? '<div class="ms-ref"><b>' + esc(t('jn_aiLabel')) + '</b> ' + esc(e.aiReflection) + '</div>' : '') +
+      '<div class="ms-row" style="margin-top:8px"><button class="btn btn-secondary btn-sm" data-act="jn-edit" type="button">✏️ ' + esc(t('edit')) + '</button><button class="btn btn-secondary btn-sm" data-act="jn-ai" type="button">' + esc(t('jn_reflect')) + '</button><button class="btn btn-danger btn-sm" data-act="jn-del" type="button">🗑 ' + esc(t('del')) + '</button></div></div>').join('') : '<div class="ms-empty">' + esc(t('jn_empty')) + '</div>';
+    const n = S.selected.size; $('jn-sel-n').textContent = n ? t('jn_sel', {n}) : ''; $('jn-exp-txt').disabled = $('jn-exp-json').disabled = !n; $('jn-all').checked = list.length > 0 && list.every(e => S.selected.has(e.id));
+  }
+  function openEditor(e){
+    S.editing = e ? e.id : null; $('jn-editor').style.display = ''; $('jn-date').value = e ? e.date : today(); $('jn-mood').value = e ? (e.mood || '') : ''; $('jn-ttl').value = e ? (e.title || '') : ''; $('jn-text').value = e ? e.text : '';
+    $('jn-text').focus(); $('jn-editor').scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  function saveEntry(){
+    const text = $('jn-text').value.trim(); if(!text){ toast('✍️', 'warn'); return; }
+    const old = S.editing ? C.journal.get(S.editing) : null;
+    C.journal.put({id:old ? old.id : undefined, date:$('jn-date').value || today(), mood:$('jn-mood').value || '', title:$('jn-ttl').value.trim().slice(0, 80), text:text.slice(0, 8000), aiReflection:old ? (old.aiReflection || '') : '', createdAt:old ? old.createdAt : Date.now()});
+    $('jn-editor').style.display = 'none'; S.editing = null; toast(t('saved'), 'ok'); renderJournal();
+  }
+  async function reflectEntry(id){
+    const e = C.journal.get(id); if(!e) return;
+    if(!S.reflectOk){ const ok = await showModal({title:t('jn_reflect'), msg:t('jn_reflect_ask'), confirmText:t('yes'), cancelText:t('no')}); if(!ok) return; S.reflectOk = true; }
+    toast(t('jn_reflecting'), '', 2500);
+    try{ const txt = await ai({mode:'reflect', entry:{text:e.text, mood:e.mood ? t('mo_' + e.mood) : ''}}, 40000); if(txt){ e.aiReflection = txt; C.journal.put(e); renderJournal(); } }
+    catch(er){ toast(errTxt(er), 'warn', 5000); }
+  }
+  function download(name, mime, data){ const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], {type:mime + ';charset=utf-8'})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500); }
+  function exportSel(kind){
+    const list = C.journal.all().filter(e => S.selected.has(e.id)).sort((a, b) => a.date < b.date ? -1 : 1); if(!list.length) return;
+    if(kind === 'json') download('mind-space-journal.json', 'application/json', JSON.stringify(list.map(e => ({date:e.date, mood:e.mood, title:e.title, text:e.text, aiReflection:e.aiReflection || ''})), null, 2));
+    else download('mind-space-journal.txt', 'text/plain', list.map(e => e.date + (e.mood ? ' · ' + t('mo_' + e.mood) : '') + '\n' + (e.title ? e.title + '\n' : '') + '\n' + e.text + (e.aiReflection ? '\n\n[AI] ' + e.aiReflection : '')).join('\n\n----------\n\n'));
+  }
+
+  /* ---------- ታሪኮች ---------- */
+  function renderStories(){
+    $('st-topics').innerHTML = Object.keys(TOPICS).map(k => '<button type="button" class="ms-chip' + (S.storyTopic === k ? ' on' : '') + '" data-topic="' + k + '">' + esc(t(TOPICS[k])) + '</button>').join('');
+    renderFavs();
+  }
+  function parseStory(txt){
+    let type = 'FICTION', ttl = '', hint = []; const body = [];
+    txt.split('\n').forEach(l => { let m;
+      if((m = /^\s*TYPE\s*:\s*(REAL|FICTION)/i.exec(l))) type = m[1].toUpperCase();
+      else if((m = /^\s*TITLE\s*:\s*(.+)/i.exec(l))) ttl = m[1].trim();
+      else if((m = /^\s*(source hint|ምንጭ ፍንጭ|ibsa maddaa)\s*[:：]\s*(.+)/i.exec(l))) hint.push(m[2].trim());
+      else body.push(l); });
+    return {type, title:ttl, body:body.join('\n').trim(), hint:hint.join(' ')};
+  }
+  function storyHtml(s, fav){
+    return '<div class="ms-item"><span class="ms-badge ' + (s.type === 'REAL' ? 'real' : 'fic') + '">' + esc(s.type === 'REAL' ? t('st_real') : t('st_fic')) + '</span><h4 style="margin-top:8px">' + esc(s.title || '') + '</h4><p>' + esc(s.body) + '</p>' + (s.hint ? '<div class="ms-meta">' + esc(t('st_source')) + ' ' + esc(s.hint) + '</div>' : '') +
+      '<div class="ms-row" style="margin-top:8px">' + (fav ? '<button class="btn btn-secondary btn-sm" type="button" data-sa="read" data-id="' + esc(s.id) + '">🔊</button><button class="btn btn-danger btn-sm" type="button" data-sa="unfav" data-id="' + esc(s.id) + '">🗑 ' + esc(t('del')) + '</button>' : '<button class="btn btn-sm" type="button" data-sa="fav">' + esc(t('st_fav')) + '</button><button class="btn btn-secondary btn-sm" type="button" data-sa="readcur">🔊</button>') + '</div></div>';
+  }
+  async function findStory(){
+    const sit = $('st-sit').value.trim(), kind = $('st-kind').value;
+    if(!S.storyTopic && !sit){ toast(t('st_topic'), 'warn'); return; }
+    const out = $('st-out'); out.innerHTML = '<div class="ms-box"><span class="ms-load"></span>' + esc(t('st_wait')) + '</div>'; $('st-go').disabled = true;
+    const theme = S.storyTopic ? (MS_D[TOPICS[S.storyTopic]][1].replace(/^[^\p{L}]+/u, '')) : '';
+    try{
+      const txt = await ai({mode:'story', story:{theme, situation:sit, kind}}, 45000), s = parseStory(txt);
+      if(!s.body){ throw new Error('empty'); } s.lang = LANG_UI; S.lastStory = s; out.innerHTML = storyHtml(s, false);
+    }catch(e){ out.innerHTML = '<div class="ms-box ms-err">' + esc(errTxt(e)) + '</div>'; }
+    $('st-go').disabled = false;
+  }
+  function renderFavs(){
+    const f = C.favs.all().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    $('st-favs').innerHTML = f.length ? f.map(s => storyHtml(s, true)).join('') : '<div class="ms-empty">' + esc(t('st_nofav')) + '</div>';
+  }
+
+  /* ---------- ቅንብር ---------- */
+  function fillSettings(){
+    const p = P(); fillSelectsOnly(p);
+    if($('se-persona')) $('se-persona').innerHTML = ['friend', 'mentor', 'romantic', 'coach', 'listener'].map(k => '<label class="' + (p.persona === k ? 'on' : '') + '"><input type="radio" name="se-p" value="' + k + '"' + (p.persona === k ? ' checked' : '') + '> <b>' + esc(t('p_' + k)) + '</b><small>' + esc(t('p_' + k + '_d')) + '</small></label>').join('');
+    if($('se-faith-note')){ $('se-faith-note').style.display = p.faith === 'other' ? '' : 'none'; $('se-faith-note').value = p.faithNote || ''; }
+    if($('se-culture')) $('se-culture').checked = !!p.culture; if($('se-autospeak')) $('se-autospeak').checked = !!p.autoSpeak; if($('se-memon')) $('se-memon').checked = !!p.memoryOn;
+    renderMemList(); voiceInfo();
+  }
+  function fillSelectsOnly(p){ ['se-lang', 'se-faith', 'se-vlang'].forEach(() => {}); }
+  async function voiceInfo(){
+    const el = $('se-vinfo'); if(!el) return; const vs = await voicesReady(), v = pickVoice(vs, vlang());
+    el.textContent = v ? t('v_ok', {v:v.name}) : t('v_none'); el.style.color = v ? '' : 'var(--danger,#b91c1c)';
+  }
+  async function wipe(what){
+    const ok = await showModal({title:t('se_data'), msg:t('se_wipe_ask'), confirmText:t('del'), cancelText:t('cancel'), danger:true}); if(!ok) return;
+    try{
+      if(what === 'journal' || what === 'all') await C.journal.clear();
+      if(what === 'checkins' || what === 'all'){ await C.checkins.clear(); setP({daily:null, weekly:null}); }
+      if(what === 'favs' || what === 'all') await C.favs.clear();
+      if(what === 'all'){ await C.mem.clear(); await C.prefs.clear(); _p = null; }
+      toast(t('deleted'), 'ok'); setUiLang(); renderMemList();
+    }catch(e){ toast(errTxt(e), 'warn', 5000); }
+  }
+
+  /* ---------- የተረጋጋ ቦታ ---------- */
+  const PAT = {box:[4, 4, 4, 4], '478':[4, 7, 8, 0], coh:[5, 5, 0, 0], calm:[4, 6, 0, 0]};
+  const B = {tm:null, on:false}, M = {tm:null, i:0, left:0, tot:0, el:0, s:null}, R = {};
+  function buildCalm(){
+    if($('cm-sessions')) $('cm-sessions').innerHTML = Object.keys(MS_SESSIONS).map(k => '<button type="button" class="ms-chip" data-sess="' + k + '">' + esc(pick(MS_SESSIONS[k].n)) + '</button>').join('');
+    const a = MS_AFF[(hash(today()) + (R.aff || 0)) % MS_AFF.length]; if($('cm-aff') && !R.custom) $('cm-aff').textContent = pick(a);
+    if($('cm-acts')) $('cm-acts').innerHTML = MS_RELAX.map(x => '<div class="ms-act"><div style="flex:1"><b>' + esc(pick(x.t)) + '</b><div class="ms-meta" style="color:var(--muted);font-size:.88rem">' + esc(pick(x.d)) + '</div></div><button class="btn btn-secondary btn-sm" type="button" data-relax="' + x.id + '" data-min="' + x.min + '">' + esc(t('cm_go')) + ' ' + x.min + '′</button></div>').join('');
+    if($('cm-go')) $('cm-go').textContent = B.on ? t('cm_stop').replace('⏹ ', '⏹ ') : t('cm_start'); if($('cm-go') && B.on) $('cm-go').textContent = t('cm_stop');
+    if($('cm-sstop')) $('cm-sstop').textContent = t('cm_stop');
+  }
+  function breathStop(msg){
+    if(B.tm){ clearInterval(B.tm); B.tm = null; } B.on = false; const c = $('cm-circle'); if(c) c.style.transform = 'scale(.62)';
+    if($('cm-go')) $('cm-go').textContent = t('cm_start'); if($('cm-phase')) $('cm-phase').textContent = ''; if($('cm-time')) $('cm-time').textContent = msg || '';
+  }
+  function breathStart(){
+    if(B.on){ breathStop(''); return; }
+    try{ if(typeof stopBreathing === 'function') stopBreathing(); }catch(e){}
+    const pat = PAT[$('cm-pattern').value] || PAT.box, total = Number($('cm-timer').value) || 0, names = ['cm_inhale', 'cm_hold', 'cm_exhale', 'cm_hold'], circle = $('cm-circle');
+    let ph = 0, left = 0, elapsed = 0; B.on = true; $('cm-go').textContent = t('cm_stop');
+    const begin = () => {
+      let guard = 0; while(!pat[ph % 4] && guard++ < 4) ph++; const dur = pat[ph % 4]; left = dur; const k = names[ph % 4];
+      $('cm-phase').textContent = t(k);
+      if(k === 'cm_inhale'){ circle.style.transitionDuration = dur + 's'; circle.style.transform = 'scale(1)'; } else if(k === 'cm_exhale'){ circle.style.transitionDuration = dur + 's'; circle.style.transform = 'scale(.62)'; }
+    };
+    circle.style.transitionDuration = '0.01s'; circle.style.transform = 'scale(.62)'; begin();
+    B.tm = setInterval(() => {
+      elapsed++; left--;
+      if(total && elapsed >= total && left <= 0){ breathStop(t('cm_done')); return; }
+      if(left <= 0){ ph++; begin(); }
+      $('cm-time').textContent = (total ? Math.max(0, total - elapsed) + 's · ' : '') + Math.max(left, 0) + '…';
+    }, 1000);
+  }
+  function sessStop(){ if(M.tm){ clearInterval(M.tm); M.tm = null; } if($('cm-session-box')) $('cm-session-box').style.display = 'none'; stopSpeak(); }
+  function sessStart(key){
+    sessStop(); const s = MS_SESSIONS[key]; if(!s) return; M.s = s; M.i = -1; M.tot = s.steps.reduce((a, x) => a + x[1], 0); M.el = 0; M.left = 0;
+    $('cm-session-box').style.display = ''; const next = () => {
+      M.i++; if(M.i >= s.steps.length){ sessStop(); toast(t('cm_done'), 'ok', 4500); return; }
+      const st = s.steps[M.i]; M.left = st[1]; const txt = pick(st[0]); $('cm-step').textContent = txt; if($('cm-read').checked) speak(txt);
+    }; next();
+    M.tm = setInterval(() => { M.el++; M.left--; $('cm-sbar').style.width = Math.min(100, M.el / M.tot * 100) + '%'; if(M.left <= 0) next(); }, 1000);
+  }
+  function relaxTimer(btn){
+    const id = btn.dataset.relax; if(R[id]){ clearInterval(R[id].tm); delete R[id]; btn.textContent = t('cm_go') + ' ' + btn.dataset.min + '′'; return; }
+    let left = Number(btn.dataset.min) * 60; btn.textContent = '⏹ ' + Math.floor(left / 60) + ':' + p2(left % 60);
+    R[id] = {tm:setInterval(() => { left--; if(left <= 0){ clearInterval(R[id].tm); delete R[id]; btn.textContent = t('cm_go') + ' ' + btn.dataset.min + '′'; toast(t('cm_done'), 'ok', 4000); return; } btn.textContent = '⏹ ' + Math.floor(left / 60) + ':' + p2(left % 60); }, 1000)};
+  }
+  function calmStop(){ breathStop(''); sessStop(); Object.keys(R).forEach(k => { if(R[k] && R[k].tm) clearInterval(R[k].tm); delete R[k]; }); buildCalm(); stopSpeak(); }
+  async function affAi(){
+    const el = $('cm-aff'); R.custom = true; el.innerHTML = '<span class="ms-load"></span>';
+    try{ el.textContent = await ai({mode:'calm', daily:{mood:lastMood(), part:part(), date:today()}}, 30000); }catch(e){ R.custom = false; buildCalm(); toast(errTxt(e), 'warn', 4500); }
+  }
+
+  /* ---------- ክስተቶች ---------- */
+  function onTab(name, rerender){
+    curTab = name; const tt = $('tab-title'); if(tt && title(name)) tt.textContent = title(name);
+    if(name !== 'counsel'){ V.convo = false; stopMic(); stopSpeak(); csBtns(); }
+    if(name === 'journey') renderJourney(); else if(name === 'journal') renderJournal(); else if(name === 'stories') renderStories(); else if(name === 'settings'){ fillSettings(); }
+    else if(name === 'relax'){ buildCalm(); } else if(name === 'counsel') buildCsTools();
+  }
+  function bind(){
+    document.addEventListener('click', e => {
+      const g = sel => e.target.closest(sel);
+      let b;
+      if((b = g('#j-moods [data-m]'))){ S.mood = Number(b.dataset.m); qa('#j-moods button').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-checked', on); }); }
+      else if((b = g('#j-tags [data-tag]'))){ const k = b.dataset.tag, i = S.tags.indexOf(k); if(i >= 0) S.tags.splice(i, 1); else S.tags.push(k); b.classList.toggle('on'); }
+      else if((b = g('#j-goals [data-goal]'))){ const k = b.dataset.goal, a = P().goals.slice(), i = a.indexOf(k); if(i >= 0) a.splice(i, 1); else if(a.length < 4) a.push(k); else { toast('≤ 4', 'warn'); return; } setP({goals:a}); renderGoals(); renderActs(); }
+      else if(g('#j-save')) saveCheckin();
+      else if(g('#j-daily-new')) fetchDaily(true);
+      else if(g('#j-week')) weekly();
+      else if(g('#j-track-on')){ setP({moodTracking:true}); renderJourney(); }
+      else if(g('#jn-new')) openEditor(null);
+      else if(g('#jn-cancel')){ $('jn-editor').style.display = 'none'; S.editing = null; }
+      else if(g('#jn-save')) saveEntry();
+      else if(g('#jn-exp-txt')) exportSel('txt'); else if(g('#jn-exp-json')) exportSel('json');
+      else if((b = g('#jn-list [data-act]'))){
+        const id = b.closest('[data-id]').dataset.id, a = b.dataset.act;
+        if(a === 'jn-edit') openEditor(C.journal.get(id));
+        else if(a === 'jn-ai') reflectEntry(id);
+        else if(a === 'jn-del'){ showModal({title:t('del'), msg:t('jn_del_ask'), confirmText:t('del'), cancelText:t('cancel'), danger:true}).then(ok => { if(ok){ C.journal.del(id); S.selected.delete(id); renderJournal(); } }); }
+      }
+      else if((b = g('#st-topics [data-topic]'))){ S.storyTopic = S.storyTopic === b.dataset.topic ? '' : b.dataset.topic; qa('#st-topics button').forEach(x => x.classList.toggle('on', x.dataset.topic === S.storyTopic)); }
+      else if(g('#st-go')) findStory();
+      else if((b = g('[data-sa]'))){
+        const a = b.dataset.sa;
+        if(a === 'fav' && S.lastStory){ const s = Object.assign({}, S.lastStory, {createdAt:Date.now()}); delete s.id; C.favs.put(s); toast(t('saved'), 'ok'); renderFavs(); }
+        else if(a === 'readcur' && S.lastStory) speak(S.lastStory.title + '. ' + S.lastStory.body, {lang:S.lastStory.lang});
+        else if(a === 'read'){ const s = C.favs.get(b.dataset.id); if(s) speak(s.title + '. ' + s.body, {lang:s.lang}); }
+        else if(a === 'unfav'){ C.favs.del(b.dataset.id); renderFavs(); }
+      }
+      else if((b = g('#se-mem-list [data-act]'))){
+        const row = b.closest('[data-id]'), id = row.dataset.id, a = b.dataset.act, m = C.mem.get(id); if(!m) return;
+        if(a === 'mem-del'){ C.mem.del(id); renderMemList(); }
+        else if(a === 'mem-edit'){ const p = row.querySelector('.mem-t'); p.outerHTML = '<textarea class="ms-field mem-e" rows="2" maxlength="200">' + esc(m.text) + '</textarea>'; b.dataset.act = 'mem-ok'; b.textContent = '💾 ' + t('save'); }
+        else if(a === 'mem-ok'){ const v = row.querySelector('.mem-e').value.trim(); if(v){ m.text = v.slice(0, 200); C.mem.put(m); } renderMemList(); }
+      }
+      else if(g('#se-mem-add')){ const i = $('se-mem-new'); if(addMem(i.value, false)){ i.value = ''; renderMemList(); toast(t('saved'), 'ok'); } }
+      else if((b = g('[data-wipe]'))) wipe(b.dataset.wipe);
+      else if(g('#se-vtest')) speak(pick(MS_AFF[0]));
+      else if((b = g('#cs-memcard [data-mc]'))){
+        const row = b.closest('.ms-item');
+        if(b.dataset.mc === 'save'){ const v = row.querySelector('textarea').value; const go = () => { if(addMem(v, b.dataset.sens === '1')) toast(t('saved'), 'ok'); row.remove(); }; if(b.dataset.sens === '1') showModal({title:t('cs_suggest'), msg:t('cs_sensitive'), confirmText:t('save'), cancelText:t('cancel')}).then(ok => { if(ok) go(); }); else go(); }
+        else row.remove();
+      }
+      else if(g('#cm-go')) breathStart();
+      else if((b = g('#cm-sessions [data-sess]'))) sessStart(b.dataset.sess);
+      else if(g('#cm-sstop')) sessStop();
+      else if(g('#cm-aff-next')){ R.aff = (R.aff || 0) + 1; R.custom = false; buildCalm(); }
+      else if(g('#cm-aff-say')) speak($('cm-aff').textContent);
+      else if(g('#cm-aff-ai')) affAi();
+      else if((b = g('[data-relax]'))) relaxTimer(b);
+      else if(g('#cs-mic')){ if(V.on) stopMic(); else startMic(); }
+      else onCsToolsClick(e);
+    });
+    document.addEventListener('change', e => {
+      const el = e.target;
+      if(el.matches('#j-moods,#j-tags')) return;
+      if(el.matches('[data-act-id]')){ const ci = ci0(), i = (ci.done || []).indexOf(el.dataset.actId); ci.done = ci.done || []; if(el.checked && i < 0) ci.done.push(el.dataset.actId); if(!el.checked && i >= 0) ci.done.splice(i, 1); C.checkins.put(ci); el.closest('.ms-act').classList.toggle('done', el.checked); renderTimeline(); }
+      else if(el.id === 'jn-all'){ qa('#jn-list [data-id]').forEach(r => { const id = r.dataset.id; if(el.checked) S.selected.add(id); else S.selected.delete(id); }); renderJournal(); }
+      else if(el.matches('[data-act="jn-sel"]')){ const id = el.closest('[data-id]').dataset.id; if(el.checked) S.selected.add(id); else S.selected.delete(id); renderJournal(); }
+      else if(el.id === 'jn-fmood' || el.id === 'jn-fmonth') renderJournal();
+      else if(el.matches('[data-act="mem-en"]')){ const m = C.mem.get(el.closest('[data-id]').dataset.id); if(m){ m.enabled = el.checked; C.mem.put(m); renderMemList(); } }
+      else if(el.id === 'se-lang' || el.id === 'cs-lang'){ setP({lang:el.value}); setUiLang(); toast(t('saved'), 'ok'); }
+      else if(el.name === 'se-p' || el.id === 'cs-persona'){ setP({persona:el.value}); fillSettings(); buildCsTools(); toast(t('saved'), 'ok'); }
+      else if(el.id === 'se-faith'){ setP({faith:el.value}); fillSettings(); }
+      else if(el.id === 'se-faith-note') setP({faithNote:el.value.trim().slice(0, 40)});
+      else if(el.id === 'se-culture') setP({culture:el.checked});
+      else if(el.id === 'se-autospeak') setP({autoSpeak:el.checked});
+      else if(el.id === 'se-vlang'){ setP({voiceLang:el.value}); voiceInfo(); }
+      else if(el.id === 'se-memon') turnMemory(el.checked);
+    });
+    document.addEventListener('input', e => { if(e.target.id === 'jn-q') renderJournal(); });
+    document.addEventListener('keydown', e => { if(e.key === 'Enter' && e.target.id === 'se-mem-new'){ e.preventDefault(); $('se-mem-add').click(); } });
+    if('speechSynthesis' in window){ try{ speechSynthesis.addEventListener('voiceschanged', voiceInfo); }catch(e){} }
+    const log = $('cs-log'); if(log) new MutationObserver(decorateBubbles).observe(log, {childList:true});
+    window.addEventListener('pagehide', () => { try{ stopSpeak(); }catch(e){} });
+  }
+  function init(){
+    if(inited) return; inited = true;
+    C = {prefs:mkColl('prefs'), mem:mkColl('memories'), checkins:mkColl('checkins'), journal:mkColl('journal'), favs:mkColl('favStories')};
+    const mic = $('cs-mic'); if(mic && !micOk()){ mic.title = t('v_nostt'); mic.style.opacity = .5; }
+    bind(); setUiLang(); decorateBubbles();
+    /* ከደመናው ማመሳሰል (ባለቤቱ ብቻ ያያል) */
+    Promise.all(Object.keys(C).map(k => C[k].load())).then(() => { _p = null; setUiLang(); }).catch(() => {});
+  }
+  return {init, onTab, title, chatCtx, afterReply, calmStop, t, P, _t:{C:() => C, ai, parseStory, relevantMem, todaysActs, localWeek}};
+})();
+
+window.MS2 = MS2;
 </script>
 <script type="module">
 /* ===== Firebase layer: Auth + Firestore ===== */
@@ -3317,6 +4265,10 @@ FB.ready = (async () => {
     FB.chatSave = async (id, c) => { const u = auth.currentUser; if(!u) throw new Error('no-user');
       await S.setDoc(S.doc(db, 'users', u.uid, 'chats', String(id)), clean({ title: String(c.title || '').slice(0, 80), log: (c.log || []).slice(-150), st: c.st || null, updatedAt: S.serverTimestamp() })); };
     FB.chatDelete = async (id) => { const u = auth.currentUser; if(!u) throw new Error('no-user'); await S.deleteDoc(S.doc(db, 'users', u.uid, 'chats', String(id))); };
+    FB.colLoad = async (sub) => (await S.getDocs(mine(sub))).docs.map(d => Object.assign({}, d.data(), {id: d.id}));
+    FB.docSet = async (sub, id, o) => { const u = auth.currentUser; if(!u) throw new Error('no-user'); await S.setDoc(S.doc(db, 'users', u.uid, sub, String(id)), clean(o)); };
+    FB.docDel = async (sub, id) => { const u = auth.currentUser; if(!u) throw new Error('no-user'); await S.deleteDoc(S.doc(db, 'users', u.uid, sub, String(id))); };
+    FB.colClear = async (sub) => { const docs = (await S.getDocs(mine(sub))).docs; for(let i = 0; i < docs.length; i += 400){ const b = S.writeBatch(db); docs.slice(i, i + 400).forEach(d => b.delete(d.ref)); await b.commit(); } };
     FB.adminUsers = async (n) => {
       const snap = await S.getDocs(S.query(S.collection(db, 'users'), S.orderBy('lastActive', 'desc'), S.limit(n || 200)));
       return snap.docs.map(d => { const x = d.data(); return { uid: d.id, name: x.name || '', email: x.email || '', role: x.role || 'user', createdAt: ms(x.createdAt), lastActive: ms(x.lastActive) }; });
