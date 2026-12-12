@@ -677,6 +677,16 @@ h2.section-title::before{content:"";width:5px;height:1.2em;border-radius:4px;bac
           <div class="tbl-wrap"><table class="tbl imp-tbl"><thead><tr><th></th><th>ምድብ</th><th>ይዘት</th><th>ስሜት / ርዕስ</th><th>ሁኔታ</th></tr></thead><tbody id="imp-body"></tbody></table></div>
           <div class="imp-actions" style="justify-content:center"><button class="btn btn-ghost btn-sm" type="button" id="imp-more" onclick="impMore()" style="display:none"></button></div>
         </div>
+              <div class="card" id="lv-card" style="margin-top:18px">
+          <h2 class="section-title">💌 የፍቅር መልእክቶች ጫን <small id="lv-total" class="muted" style="font-weight:400"></small></h2>
+          <p class="care-note" style="margin-top:0">የፍቅር መልእክት JSON ፋይል (<code>items[].content.am / en</code>) ጫን። ወደ Firestore ይገባል፤ በ <b>love.html</b> ላይ ለሁሉም ተጠቃሚ ይታያል። የተደጋገሙት አይገቡም (አንድ ጽሑፍ አንድ ጊዜ ብቻ)።</p>
+          <div class="quick">
+            <label class="btn btn-secondary" style="cursor:pointer">📂 ፋይል ምረጥ<input type="file" id="lv-file" accept=".json,application/json" style="display:none"></label>
+            <button class="btn" type="button" id="lv-go" disabled>⬆️ ወደ Firestore አስገባ</button>
+            <button class="btn btn-ghost" type="button" id="lv-del">🗑 የገቡትን ሁሉ አጥፋ</button>
+          </div>
+          <div id="lv-msg" class="muted" style="margin-top:10px"></div>
+        </div>
       </div>
       <div id="section-feedback" class="page-section">
         <div class="card"><h2 class="section-title">የተላኩ ሐሳቦች <small id="fbk-count" class="muted"></small></h2><div id="fbk-list"></div></div>
@@ -937,7 +947,7 @@ function showTab(name){
   if(!ADM_TABS[name]) name = 'overview';
   document.querySelectorAll('.page-section').forEach(s => s.classList.toggle('active', s.id === 'section-' + name));
   document.querySelectorAll('.side-nav [data-tab]').forEach(b => b.classList.toggle('on', b.dataset.tab === name));
-  $('tab-title').textContent = ADM_TABS[name]; window.scrollTo(0, 0);
+  $('tab-title').textContent = ADM_TABS[name]; window.scrollTo(0, 0); if(name === 'import'){ try{ lvRefresh(); }catch(e){} }
 }
 function tally(events, type){ const m = {}; events.filter(e => e.type === type).forEach(e => { m[e.value] = (m[e.value] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1]); }
 function bars(id, rows, label){
@@ -1151,6 +1161,52 @@ function flatten(node, hint, out, depth){
     flatten(val, h, out, depth + 1);
   }
 }
+
+
+/* ---- የፍቅር መልእክቶች → Firestore (loveMessages) ---- */
+const LV = { list: [], existing: new Set() };
+async function lvRefresh(){
+  try{ const r = await withTimeout(FB.loveLoad(), 20000); LV.existing = new Set(r.map(x => x.id)); $('lv-total').textContent = '(በ Firestore፦ ' + r.length + ')'; }
+  catch(e){ $('lv-total').textContent = ''; $('lv-msg').textContent = '⚠️ ዝርዝር ማንበብ አልተቻለም (' + (e.code || e.message) + ') — firestore.rules መታተሙን አረጋግጥ'; }
+}
+function lvParse(text){
+  let j; try{ j = JSON.parse(String(text).replace(/^\uFEFF/, '')); }catch(e){ return { err: 'ትክክለኛ JSON አይደለም' }; }
+  const arr = Array.isArray(j) ? j : (j && Array.isArray(j.items) ? j.items : null); if(!arr) return { err: '«items» ዝርዝር አልተገኘም' };
+  const hasCat = arr.some(x => x && typeof x === 'object' && x.category), out = [], seen = new Set(); let skipped = 0, dup = 0;
+  for(const x of arr.slice(0, 3000)){
+    let am = '', en = '';
+    if(typeof x === 'string') am = x;
+    else if(x && typeof x === 'object'){
+      if(hasCat && !/love|romantic/i.test(String(x.category) + ' ' + (x.tags || []).join(' '))){ skipped++; continue; }
+      const c = x.content; if(c && typeof c === 'object'){ am = c.am || ''; en = c.en || ''; } else if(typeof c === 'string') am = c; else { am = x.am || x.text || ''; en = x.en || ''; }
+    }
+    am = String(am || '').trim().slice(0, 600); en = String(en || '').trim().slice(0, 600);
+    if(am.length + en.length < 8){ skipped++; continue; }
+    const id = 'lv-' + hash53(normKey(am + '|' + en));
+    if(seen.has(id) || LV.existing.has(id)){ dup++; continue; } seen.add(id); out.push({ id, am, en });
+  }
+  return { out, skipped, dup };
+}
+document.addEventListener('DOMContentLoaded', () => {
+  const f = $('lv-file'); if(!f) return;
+  f.addEventListener('change', async e => {
+    const file = e.target.files && e.target.files[0]; e.target.value = ''; if(!file) return;
+    if(file.size > 3 * 1024 * 1024){ $('lv-msg').textContent = 'ፋይሉ ከ3MB በላይ ነው'; return; }
+    await lvRefresh(); const r = lvParse(await file.text());
+    if(r.err){ $('lv-msg').textContent = '⚠️ ' + r.err; LV.list = []; $('lv-go').disabled = true; return; }
+    LV.list = r.out; $('lv-go').disabled = !r.out.length;
+    $('lv-msg').textContent = 'ለማስገባት ዝግጁ፦ ' + r.out.length + ' · የተደጋገሙ/ቀድሞ ያሉ፦ ' + r.dup + ' · የተዘለሉ (የፍቅር ያልሆኑ)፦ ' + r.skipped;
+  });
+  $('lv-go').addEventListener('click', async () => {
+    if(!LV.list.length) return; $('lv-go').disabled = true;
+    try{ const n = await withTimeout(FB.loveImport(LV.list), 60000); toast('✅ ' + n + ' የፍቅር መልእክት ገብቷል', 'ok'); LV.list = []; $('lv-msg').textContent = '✅ ' + n + ' ገብተዋል። love.html ላይ ለሁሉም ይታያሉ።'; await lvRefresh(); }
+    catch(e){ $('lv-msg').textContent = '❌ አልተሳካም፦ ' + (e.code || e.message) + ' — firestore.rules ን አትመሃል?'; $('lv-go').disabled = false; }
+  });
+  $('lv-del').addEventListener('click', async () => {
+    if(!confirm('በ Firestore ያሉትን ሁሉንም የገቡ የፍቅር መልእክቶች ልሰርዝ? (በ love.html ውስጥ የተካተቱት 120 አይነኩም)')) return;
+    try{ const n = await withTimeout(FB.loveClear(), 60000); toast(n + ' ተሰርዟል', 'ok'); await lvRefresh(); }catch(e){ $('lv-msg').textContent = '❌ ' + (e.code || e.message); }
+  });
+});
 
 /* ---- Mind-Space ባለ 2 ቋንቋ ይዘት ፋይል (items[].content.en/am + category) ---- */
 const BI_MAP = {
@@ -1526,6 +1582,21 @@ FB.ready = (async () => {
         await batch.commit(); n += part.length; if(onProgress) onProgress(part.length);
       }
       return n;
+    };
+    FB.loveLoad = async () => (await S.getDocs(S.query(S.collection(db, 'loveMessages'), S.limit(3000)))).docs.map(d => ({ id: d.id, ...d.data() }));
+    FB.loveImport = async (list) => {
+      let n = 0;
+      for(let i = 0; i < list.length; i += 400){
+        const batch = S.writeBatch(db), part = list.slice(i, i + 400);
+        part.forEach(x => batch.set(S.doc(db, 'loveMessages', x.id), { am: x.am, en: x.en, source: 'import', createdAt: S.serverTimestamp() }));
+        await batch.commit(); n += part.length;
+      }
+      return n;
+    };
+    FB.loveClear = async () => {
+      const docs = (await S.getDocs(S.query(S.collection(db, 'loveMessages'), S.limit(3000)))).docs;
+      for(let i = 0; i < docs.length; i += 400){ const b = S.writeBatch(db); docs.slice(i, i + 400).forEach(d => b.delete(d.ref)); await b.commit(); }
+      return docs.length;
     };
     FB.adminAddAdvice = async (item) => { await S.addDoc(S.collection(db, 'advice'), { ...item, createdAt: S.serverTimestamp() }); };
     FB.adminAddWorld = async (q) => { const id = 'custom-' + Date.now(); await S.setDoc(S.doc(db, 'worldQuotes', id), { ...q, createdAt: S.serverTimestamp() }); return id; };
