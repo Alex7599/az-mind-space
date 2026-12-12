@@ -105,10 +105,15 @@ input[type=text],input[type=search],textarea{background:var(--input);color:var(-
 .sound-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .sound-btn.on{background:var(--success)}
 .vol{width:100%}
-.bubble-area{position:relative;height:240px;border-radius:var(--radius-md);background:linear-gradient(180deg,#dbeafe,#e0e7ff);overflow:hidden;border:1px solid var(--border);margin-bottom:10px;touch-action:manipulation}
+.bubble-area{position:relative;height:300px;border-radius:var(--radius-md);background:linear-gradient(180deg,#dbeafe,#e0e7ff);overflow:hidden;border:1px solid var(--border);margin-bottom:10px;touch-action:manipulation}
 [data-theme=dark] .bubble-area{background:linear-gradient(180deg,#172554,#1e1b4b)}
 .bubble{position:absolute;bottom:-60px;border-radius:50%;border:2px solid rgba(255,255,255,.8);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(147,197,253,.35));cursor:pointer;animation:floatUp linear forwards}
-@keyframes floatUp{to{transform:translateY(-330px)}}
+@keyframes floatUp{to{transform:translateY(-400px)}}
+.bubble{display:flex;align-items:center;justify-content:center;font-weight:800;color:#1e3a8a;user-select:none;-webkit-user-select:none;font-family:inherit}
+[data-theme=dark] .bubble{color:#e0e7ff}
+.bb-over{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;background:rgba(15,23,60,.72);color:#fff;padding:14px;z-index:5}
+.bb-over.on{display:flex}.bb-over b{font-size:1.2rem}
+.bb-opts{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.bb-opts select{padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-family:inherit}
 .pop{animation:popA .2s forwards!important}
 @keyframes popA{to{transform:scale(1.5);opacity:0}}
 .ground-step{font-size:1.1rem;line-height:1.7;min-height:60px;margin-bottom:12px}
@@ -628,10 +633,15 @@ textarea.ms-field{min-height:110px;resize:vertical;line-height:1.7}
       </div>
       <div class="card" id="tool-bubbles">
         <h2 class="section-title">🫧 አረፋ ፍነዳ</h2>
-        <div class="bubble-area" id="bubble-area"></div>
+        <p class="muted" style="margin:0 0 8px;font-size:.9rem">አረፋዎቹን ንካ፤ ፊደላቸውን ይጠራሉ። ሳይነኩ ከላይ ካመለጡ ልብ ትጠፋለች። ደረጃው እየከበደ ይሄዳል።</p>
+        <div class="bb-opts"><select id="bubble-mode" aria-label="ፊደል"><option value="all">ሀ + A ሁሉም</option><option value="am">ሀ አማርኛ</option><option value="en">A English</option><option value="none">ያለ ፊደል</option></select>
+          <label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="bubble-voice" checked> 🔊 ድምፅ</label></div>
+        <div style="position:relative"><div class="bubble-area" id="bubble-area"></div><div class="bb-over" id="bubble-over"></div></div>
         <div class="quote-actions-row" style="align-items:center;margin:0">
           <button class="btn btn-sm" id="bubble-btn" onclick="toggleBubbles()">▶️ ጀምር</button>
           <span class="chip" style="background:var(--soft2);color:var(--text);border-color:var(--border2)">ፈንድተዋል፡ <b id="bubble-score">0</b></span>
+          <span class="chip" style="background:var(--soft2);color:var(--text);border-color:var(--border2)">ደረጃ <b id="bubble-lvl">1</b></span>
+          <span id="bubble-lives" aria-label="ልቦች">❤️❤️❤️</span>
         </div>
       </div>
       <div class="card" id="tool-ground">
@@ -2226,18 +2236,60 @@ function setVolume(v){
   if(soundGain){ soundGain.gain.value = soundKind === 'rain' ? soundVol*0.5 : soundVol; }
 }
 
-/* bubbles */
-let bubbleTimer = null, bubbleScore = 0;
-function toggleBubbles(){ bubbleTimer ? stopBubbles() : startBubbles(); }
-function startBubbles(){ track('tool','bubbles'); $('bubble-btn').textContent = '⏹ አቁም'; spawnBubble(); bubbleTimer = setInterval(spawnBubble, 650); }
-function stopBubbles(){ if(bubbleTimer){ clearInterval(bubbleTimer); bubbleTimer = null; } const a = $('bubble-area'); if(a) a.innerHTML = ''; const b = $('bubble-btn'); if(b) b.textContent = '▶️ ጀምር'; }
+/* bubbles — ፊደል የሚጠሩ አረፋዎች፤ ደረጃ እየከበደ፣ ልብ ሲያልቅ ሽንፈት */
+const BB_AM = 'ሀለሐመሠረሰሸቀበተቸኀነኘአከወዐዘዠየደጀገጠጨጰጸፀፈፐ'.split('');
+const BB_EN = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const BB_NOTES = [523.25, 587.33, 659.25, 783.99, 880, 1046.5];
+let bubbleTimer = null, bubbleScore = 0, bbLives = 3, bbLevel = 1, bbOn = false, bbCtx = null;
+function bbAudio(){ try{ const AC = window.AudioContext || window.webkitAudioContext; if(!AC) return null; if(!bbCtx) bbCtx = new AC(); if(bbCtx.state === 'suspended') bbCtx.resume(); return bbCtx; }catch(e){ return null; } }
+function bbTone(f, dur, vol, when, sweep){
+  const c = bbAudio(); if(!c) return; const t = c.currentTime + (when || 0);
+  const o = c.createOscillator(), g = c.createGain(); o.type = 'sine';
+  o.frequency.setValueAtTime(f, t); if(sweep) o.frequency.exponentialRampToValueAtTime(f * sweep, t + dur * .6);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.05);
+}
+function bbPopSound(){ const f = BB_NOTES[Math.floor(Math.random() * BB_NOTES.length)]; bbTone(f, .55, .11, 0, 1.25); bbTone(f * 2, .35, .03, 0.01); }
+function bbSay(ch){
+  const v = $('bubble-voice'); if(!v || !v.checked || !('speechSynthesis' in window)) return;
+  try{ speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(ch); u.lang = /[ሀ-፿]/.test(ch) ? 'am-ET' : 'en-US'; u.rate = .85; speechSynthesis.speak(u); }catch(e){}
+}
+function bbLivesUi(){ const l = $('bubble-lives'); if(l) l.textContent = '❤️'.repeat(Math.max(0, bbLives)) + '🖤'.repeat(Math.max(0, 3 - bbLives)); const x = $('bubble-lvl'); if(x) x.textContent = bbLevel; const sc = $('bubble-score'); if(sc) sc.textContent = bubbleScore; }
+function toggleBubbles(){ bbOn ? stopBubbles() : startBubbles(); }
+function startBubbles(){
+  track('tool','bubbles'); bbAudio(); bubbleScore = 0; bbLives = 3; bbLevel = 1; bbOn = true; bbLivesUi();
+  const o = $('bubble-over'); if(o) o.classList.remove('on'); const a = $('bubble-area'); if(a) a.innerHTML = '';
+  $('bubble-btn').textContent = '⏹ አቁም'; spawnBubble(); bbSchedule();
+}
+function bbSchedule(){ if(!bbOn) return; bubbleTimer = setTimeout(() => { spawnBubble(); bbSchedule(); }, Math.max(520, 1500 - (bbLevel - 1) * 140)); }
+function stopBubbles(){
+  bbOn = false; if(bubbleTimer){ clearTimeout(bubbleTimer); bubbleTimer = null; }
+  const a = $('bubble-area'); if(a) a.innerHTML = ''; const b = $('bubble-btn'); if(b) b.textContent = '▶️ ጀምር';
+  try{ if('speechSynthesis' in window) speechSynthesis.cancel(); }catch(e){}
+}
+function bbOver(){
+  bbOn = false; if(bubbleTimer){ clearTimeout(bubbleTimer); bubbleTimer = null; }
+  const a = $('bubble-area'); if(a) a.innerHTML = ''; $('bubble-btn').textContent = '▶️ እንደገና';
+  bbTone(523.25, .7, .09, 0); bbTone(392, .9, .09, .25); bbTone(329.63, 1.1, .08, .5);
+  const o = $('bubble-over'); o.innerHTML = '<b>💙 ጥሩ ሞክረሃል!</b><span>ደረጃ ' + bbLevel + ' ደረስክ · ' + bubbleScore + ' አረፋ ፈነዳ</span><button class="btn btn-sm" type="button" onclick="startBubbles()">🔁 እንደገና ሞክር</button>'; o.classList.add('on');
+}
 function spawnBubble(){
-  const area = $('bubble-area'), size = 34 + Math.random()*40, b = document.createElement('div');
-  b.className = 'bubble'; b.style.width = b.style.height = size+'px';
-  b.style.left = Math.random()*(Math.max(area.clientWidth - size, 10))+'px';
-  b.style.animationDuration = (4 + Math.random()*3)+'s';
-  const pop = () => { if(b.classList.contains('pop')) return; b.classList.add('pop'); bubbleScore++; $('bubble-score').textContent = bubbleScore; setTimeout(()=>b.remove(), 200); };
-  b.addEventListener('pointerdown', pop); b.addEventListener('animationend', e => { if(e.animationName === 'floatUp') b.remove(); });
+  const area = $('bubble-area'); if(!area) return;
+  const size = Math.max(48, 80 - (bbLevel - 1) * 4) + Math.random() * 14, b = document.createElement('div');
+  const mode = ($('bubble-mode') || {}).value || 'all'; let ch = '';
+  if(mode === 'am') ch = BB_AM[Math.floor(Math.random() * BB_AM.length)];
+  else if(mode === 'en') ch = BB_EN[Math.floor(Math.random() * BB_EN.length)];
+  else if(mode === 'all') ch = Math.random() < .5 ? BB_AM[Math.floor(Math.random() * BB_AM.length)] : BB_EN[Math.floor(Math.random() * BB_EN.length)];
+  b.className = 'bubble'; b.style.width = b.style.height = size + 'px'; b.style.fontSize = (size * .46) + 'px'; b.textContent = ch;
+  b.style.left = Math.random() * (Math.max(area.clientWidth - size, 10)) + 'px';
+  b.style.animationDuration = Math.max(3.2, 9 - (bbLevel - 1) * .65) + 's';
+  const pop = () => {
+    if(!bbOn || b.classList.contains('pop')) return; b.classList.add('pop'); bubbleScore++;
+    const nl = 1 + Math.floor(bubbleScore / 8); if(nl !== bbLevel){ bbLevel = nl; bbTone(783.99, .4, .07, .1); bbTone(1046.5, .5, .07, .25); toast('ደረጃ ' + bbLevel + ' 🎉', 'ok', 1200); }
+    bbLivesUi(); bbPopSound(); if(ch) bbSay(ch); setTimeout(() => b.remove(), 200);
+  };
+  b.addEventListener('pointerdown', pop);
+  b.addEventListener('animationend', e => { if(e.animationName !== 'floatUp') return; const missed = !b.classList.contains('pop'); b.remove(); if(missed && bbOn){ bbLives--; bbLivesUi(); bbTone(261.63, .35, .06, 0); if(bbLives <= 0) bbOver(); } });
   area.appendChild(b);
 }
 
