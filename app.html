@@ -513,6 +513,7 @@ textarea.ms-field{min-height:110px;resize:vertical;line-height:1.7}
       <button type="button" data-tab="settings">⚙️ ቅንብር</button>
       <button type="button" data-tab="profile">👤 መገለጫ</button>
       <a class="nav-link" href="guide.html">📖 መመሪያ</a>
+      <a class="nav-link" id="admin-nav" href="admin.html" style="display:none">🛡 የአስተዳዳሪ ገጽ</a>
     </nav>
     <div class="side-foot">
       <small style="color:var(--muted);text-align:center">AZ Web Studio</small>
@@ -3474,7 +3475,7 @@ function startApp(s){
   const name = displayName(s);
   $('chip-name').textContent = name; $('chip-i').textContent = [...name][0] || 'ተ'; $('greet-name').textContent = name;
   $('greet-date').textContent = new Date().toLocaleDateString('am-ET', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
-  if(s.role === 'admin') $('admin-link').style.display = '';
+  if(s.role === 'admin'){ $('admin-link').style.display = ''; const an = $('admin-nav'); if(an) an.style.display = 'flex'; }
   try{ const pd=document.getElementById('diag-box'); if(pd) pd.innerHTML='UID፦ <code style="user-select:all;word-break:break-all">'+esc(s.user.uid)+'</code><br>Role፦ <b>'+esc(String(s.role))+'</b>'+(s.profileError?'<br>⚠️ የንባብ ስህተት፦ '+esc(String(s.profileError)):'')+(s.dbError?'<br>⚠️ የጽሕፈት ስህተት፦ '+esc(String(s.dbError)):''); }catch(e){}
   /* ቀዩ ማስጠንቀቂያ ከመነሻ ገጽ ተወግዷል፤ ዝርዝሩ በ መገለጫ → የመለያ መረጃ ውስጥ ይታያል */
   favorites = store.get(K.fav, []);
