@@ -309,6 +309,7 @@ h2.section-title{font-size:1.25rem;color:var(--primary);margin-bottom:16px;paddi
 /* app + admin shell: data-tab sidebar (collapses to a top strip on mobile, no drawer) */
 .shell{display:grid;grid-template-columns:252px 1fr;min-height:100vh}
 .side{background:var(--card);border-right:1px solid var(--border);padding:18px 14px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.nav-burger{display:none;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--border);background:var(--soft);color:var(--text);font-size:1.7rem;line-height:1;cursor:pointer;font-family:inherit}
 .side-nav{display:flex;flex-direction:column;gap:2px}
 .side-nav button{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border-radius:10px;border:none;background:none;color:var(--muted);font-family:inherit;font-size:.95rem;font-weight:600;cursor:pointer}
 .side-nav button:hover{background:var(--soft2);color:var(--text)}
@@ -326,8 +327,11 @@ h2.section-title{font-size:1.25rem;color:var(--primary);margin-bottom:16px;paddi
   .shell{grid-template-columns:1fr}
   .side{position:sticky;top:0;z-index:30;height:auto;flex-direction:row;align-items:center;padding:8px 10px;gap:10px;overflow-x:auto;border-right:none;border-bottom:1px solid var(--border)}
   .side .brand small,.side .brand b,.side-foot{display:none}
-  .side-nav{flex-direction:row;gap:2px}
-  .side-nav button{white-space:nowrap;padding:8px 12px}
+  .side{overflow:visible}
+  .nav-burger{display:grid}
+  .side-nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:2px;background:var(--card);border-bottom:1px solid var(--border);box-shadow:0 14px 28px rgba(0,0,0,.28);padding:8px 10px 12px;max-height:calc(100vh - 64px);overflow-y:auto}
+  .side.open .side-nav{display:flex}
+  .side-nav button{padding:12px 14px;font-size:1rem}
   .topbar{position:static;padding:12px 16px}.content{padding:18px 14px 56px}
   .user-chip span{display:none}.user-chip{padding:5px}
 }
@@ -483,7 +487,8 @@ textarea.ms-field{min-height:110px;resize:vertical;line-height:1.7}
 <body>
 <div class="boot" id="boot"><div class="boot-box"><div class="brand-mark" style="margin:0 auto 12px">ማ</div><div class="dots">በመጫን ላይ…</div></div></div>
 <div class="shell" id="shell" style="visibility:hidden">
-  <aside class="side">
+  <aside class="side" id="side">
+    <button type="button" class="nav-burger" id="nav-burger" aria-label="ማውጫ" aria-expanded="false">≡</button>
     <a class="brand" href="index.html"><span class="brand-mark">ማ</span><span><b>Mind-Space</b><small>የአእምሮ ማረፊያ</small></span></a>
     <nav class="side-nav" aria-label="የአባላት ማውጫ">
       <button type="button" data-tab="home" class="on">🏠 የኔ ቦታ</button>
@@ -3361,6 +3366,12 @@ function cloudStart(){ cloudSyncNotes(); cloudLoadChats(); }
 /* ===== member app shell ===== */
 const TAB_TITLES = {home:'የኔ ቦታ', counsel:'አማካሪ', relax:'የመዝናኛ ክፍል', world:'የዓለም ጥበብ', love:'የፍቅር መልእክት', condolence:'የኃዘን መግለጫ', quotes:'ጥቅሶች', riddles:'እንቆቅልሽ', diary:'ማስታወሻ', profile:'መገለጫ', journey:'የኔ ጉዞ', journal:'ጆርናል', stories:'ታሪኮች', settings:'ቅንብር'};
 let appSession = null, hbTimer = null;
+document.addEventListener('click', e => {
+  const sd = document.getElementById('side'); if(!sd) return;
+  const bg = document.getElementById('nav-burger');
+  if(e.target.closest('#nav-burger')){ const o = sd.classList.toggle('open'); bg.setAttribute('aria-expanded', o); bg.textContent = o ? '✕' : '≡'; }
+  else if(sd.classList.contains('open') && (e.target.closest('.side-nav [data-tab]') || !e.target.closest('#side'))){ sd.classList.remove('open'); bg.setAttribute('aria-expanded', false); bg.textContent = '≡'; }
+});
 function showTab(name){
   if(!TAB_TITLES[name]) name = 'home';
   if(name !== 'relax'){ try{ stopBreathing(); stopBubbles(); stopSound(); }catch(e){} try{ window.MS2 && MS2.calmStop(); }catch(e){} }
