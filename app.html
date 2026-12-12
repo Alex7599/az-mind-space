@@ -312,6 +312,8 @@ h2.section-title{font-size:1.25rem;color:var(--primary);margin-bottom:16px;paddi
 .nav-burger{display:none;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--border);background:var(--soft);color:var(--text);font-size:1.7rem;line-height:1;cursor:pointer;font-family:inherit}
 .side-nav{display:flex;flex-direction:column;gap:2px}
 .side-nav button{display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;border-radius:10px;border:none;background:none;color:var(--muted);font-family:inherit;font-size:.95rem;font-weight:600;cursor:pointer}
+.side-nav .nav-link{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--muted);font-weight:600;font-size:.95rem;text-decoration:none}
+.side-nav .nav-link:hover{background:var(--soft2);color:var(--text)}
 .side-nav button:hover{background:var(--soft2);color:var(--text)}
 .side-nav button.on{background:var(--soft2);color:var(--primary);box-shadow:inset 3px 0 0 var(--saffron)}
 .side-foot{margin-top:auto;display:flex;flex-direction:column;gap:8px}
@@ -505,6 +507,7 @@ textarea.ms-field{min-height:110px;resize:vertical;line-height:1.7}
       <button type="button" data-tab="diary">📝 ማስታወሻ</button>
       <button type="button" data-tab="settings">⚙️ ቅንብር</button>
       <button type="button" data-tab="profile">👤 መገለጫ</button>
+      <a class="nav-link" href="guide.html">📖 መመሪያ</a>
     </nav>
     <div class="side-foot">
       <small style="color:var(--muted);text-align:center">AZ Web Studio</small>
